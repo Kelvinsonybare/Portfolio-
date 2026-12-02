@@ -1,0 +1,148 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { createMetadata } from "@/lib/metadata";
+import { getAdjacentProject, getProjectBySlug, getProjects, getRelatedProjects } from "@/lib/projects";
+import { ProjectCover } from "@/components/projects/ProjectCover";
+import { ProjectCard } from "@/components/projects/ProjectCard";
+import { CaseStudySection } from "@/components/projects/CaseStudySection";
+import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/content/site";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+// Only pre-rendered slugs exist; anything else is a 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getProjects().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) return { title: "Project not found" };
+  return createMetadata({
+    title: project.title,
+    description: project.description,
+    path: `/work/${project.slug}`,
+    type: "article",
+    image: project.cover?.src,
+  });
+}
+
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+
+  const related = getRelatedProjects(project, 2);
+  const next = getAdjacentProject(project);
+
+  const facts = [
+    { label: "Role", value: project.role },
+    project.client && { label: "Client", value: project.client },
+    { label: "Year", value: project.year },
+    project.timeline && { label: "Timeline", value: project.timeline },
+    project.team && { label: "Team", value: project.team },
+  ].filter(Boolean) as { label: string; value: string }[];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.description,
+    url: `${site.url}/work/${project.slug}`,
+    creator: { "@type": "Person", name: site.name },
+  };
+
+  return (
+    <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <header className="container-page pb-12 pt-10 md:pb-16 md:pt-16">
+        <nav aria-label="Breadcrumb" className="mb-10 md:mb-16">
+          <Link href="/work" className="group label inline-flex items-center gap-2 text-muted hover:text-fg">
+            <ArrowLeft aria-hidden className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+            All work
+          </Link>
+        </nav>
+
+        <p className="label mb-6 flex flex-wrap gap-x-4 gap-y-1 text-accent">
+          {project.categories.map((c) => (
+            <span key={c}>{c}</span>
+          ))}
+        </p>
+        <h1 className="max-w-5xl text-h1 font-medium text-balance">{project.title}</h1>
+
+        <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:gap-8">
+          <p className="text-lead md:col-span-7">{project.intro}</p>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 md:col-span-4 md:col-start-9">
+            {facts.map((f) => (
+              <div key={f.label} className="border-t border-line pt-3">
+                <dt className="label text-muted">{f.label}</dt>
+                <dd className="mt-1.5">{f.value}</dd>
+              </div>
+            ))}
+            {project.disciplines && (
+              <div className="col-span-2 border-t border-line pt-3">
+                <dt className="label text-muted">Disciplines</dt>
+                <dd className="mt-1.5">{project.disciplines.join(", ")}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+        {project.liveUrl && (
+          <div className="mt-10">
+            <ButtonLink href={project.liveUrl} variant="secondary" icon="external">
+              Visit live site
+            </ButtonLink>
+          </div>
+        )}
+      </header>
+
+      <div className="container-page">
+        <ProjectCover project={project} priority sizes="(min-width: 1408px) 1328px, 100vw" />
+      </div>
+
+      <div className="container-page">
+        {project.sections.map((section, i) => (
+          <CaseStudySection key={section.id} section={section} index={i} />
+        ))}
+      </div>
+
+      {next && (
+        <section aria-label="Next project" className="container-page mt-8">
+          <Link
+            href={`/work/${next.slug}`}
+            className="group flex flex-col gap-4 border-y border-line py-10 md:flex-row md:items-center md:justify-between md:py-14"
+          >
+            <span className="label text-muted">Next project</span>
+            <span className="flex items-center gap-4 text-h1 font-medium transition-colors group-hover:text-accent">
+              {next.title}
+              <ArrowRight aria-hidden className="size-8 shrink-0 transition-transform duration-500 group-hover:translate-x-2 md:size-12" />
+            </span>
+          </Link>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="container-page mt-20 md:mt-32">
+          <div className="label mb-10 flex gap-3 border-t border-line pt-4 text-muted">
+            <h2 id="related-heading">Related projects</h2>
+          </div>
+          <ul className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+            {related.map((p) => (
+              <li key={p.slug}>
+                <ProjectCard project={p} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}

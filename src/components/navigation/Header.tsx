@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { navItems, site } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { ThemeToggle } from "./ThemeToggle";
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  // Close the mobile menu on navigation.
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-50 transition-[background-color,border-color] duration-300",
+        scrolled || open ? "border-b border-line bg-bg/85 backdrop-blur-md" : "border-b border-transparent",
+      )}
+    >
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+      >
+        Skip to content
+      </a>
+      <div className="container-page flex h-16 items-center justify-between md:h-20">
+        <Link href="/" className="group flex items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight" aria-label={`${site.name}, home`}>
+          <span className="inline-block size-2 translate-y-[-1px] rounded-full bg-accent transition-transform duration-500 group-hover:scale-150" aria-hidden />
+          {site.name}
+        </Link>
+
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative rounded-full px-4 py-2 text-[0.9375rem] transition-colors",
+                  active ? "text-fg" : "text-muted hover:text-fg",
+                )}
+              >
+                {item.label}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-x-4 -bottom-0.5 h-px origin-left bg-accent transition-transform duration-500 ease-out-expo",
+                    active ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
+              </Link>
+            );
+          })}
+          <ThemeToggle className="ml-2" />
+        </nav>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+            className="relative inline-flex size-11 items-center justify-center rounded-full hover:bg-surface"
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            <span aria-hidden className="relative block h-3 w-5">
+              <span className={cn("absolute left-0 h-px w-5 bg-fg transition-all duration-300", open ? "top-1.5 rotate-45" : "top-0")} />
+              <span className={cn("absolute left-0 h-px w-5 bg-fg transition-all duration-300", open ? "top-1.5 -rotate-45" : "top-3")} />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="container-page h-[calc(100dvh-4rem)] overflow-y-auto pb-10 md:hidden"
+      >
+        <nav aria-label="Mobile" className="flex flex-col border-t border-line pt-6">
+          {[{ label: "Home", href: "/" }, ...navItems].map((item) => {
+            const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn("border-b border-line py-4 text-h2 font-medium", active ? "text-accent" : "text-fg")}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <a href={`mailto:${site.email}`} className="mt-8 inline-block text-muted link-underline">
+          {site.email}
+        </a>
+      </div>
+    </header>
+  );
+}
