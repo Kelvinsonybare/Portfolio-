@@ -7,13 +7,11 @@ export const corporateWebsites: Project = {
   title: "Corporate Websites",
   description: "Responsive, CMS-driven websites built around clear business objectives.",
   intro:
-    "A body of website work for organisations that needed their site to do a job: explain what they do, earn trust, and be easy for their own teams to keep up to date.",
+    "Websites for Activedge Technologies, Brandcery Groups and Lighthouse NG — organisations that needed their site to do a job: explain what they do, earn trust, and be easy for their own teams to keep up to date.",
   categories: ["Web Design"],
-  year: "TODO: Year range",
-  role: "Web Designer & Developer", // TODO: confirm
-  team: "TODO",
-  timeline: "TODO",
-  disciplines: ["Web design", "Responsive layouts", "CMS implementation", "Performance"],
+  year: "2019 — Present",
+  role: "Web Designer",
+  disciplines: ["Web design", "Visual identity", "Responsive layouts", "CMS implementation (WordPress, Webflow, Framer)"],
   tint: "#1c2a4a",
   // gallery: [{ src: "/images/projects/corporate-websites/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   featured: true,
@@ -26,7 +24,7 @@ export const corporateWebsites: Project = {
       heading: "A website is an operational tool",
       body: [
         "For most organisations the website is the first serious conversation with a prospective customer, partner or hire. It also has to be maintained by people who aren't designers.",
-        "TODO: Which organisations (with permission) or which kinds of organisations was this work for?",
+        "These sites span a fintech and software company, a brand and creative agency, and a creative studio, each at a different stage and with a different goal.",
       ],
     },
     {
@@ -43,20 +41,31 @@ export const corporateWebsites: Project = {
       id: "role",
       eyebrow: "My role",
       heading: "Design through to build",
-      body: ["TODO: What you designed, what you built, and which CMS/stack you used."],
+      body: [
+        "I designed the sites and their visual systems, working in WordPress, Webflow and Framer.",
+        "TODO: Say which platform each site used, and what you built yourself versus handed to developers.",
+      ],
     },
     {
       id: "solution",
       eyebrow: "Selected sites",
-      heading: "TODO: Show 2–4 sites",
-      body: ["TODO: A short paragraph per site — goal, approach, result."],
+      heading: "Three sites, three different jobs",
+      list: [
+        "Activedge Technologies (2022 — present): redesigned and relaunched the company website to improve usability and engagement.",
+        "Brandcery Groups (2021): designed the corporate website together with a full visual identity system.",
+        "Lighthouse NG (2019 — 2020): relaunched a secure, responsive website.",
+      ],
+      body: ["TODO: Add screenshots and live links for each site (the liveUrl field and images in /public/images/projects/corporate-websites)."],
       imageLayout: "grid",
     },
     {
       id: "outcomes",
       eyebrow: "Outcomes",
       heading: "Impact",
-      body: ["TODO: Real results only (e.g. performance scores you measured, client feedback you can quote with permission)."],
+      body: [
+        "At Brandcery, the new website and identity supported the company positioning that attracted investment from AWS and PeachTech Lab (Washington DC).",
+        "TODO: Add any measured results for the Activedge and Lighthouse NG sites.",
+      ],
     },
     {
       id: "lessons",

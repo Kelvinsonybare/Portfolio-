@@ -9,8 +9,8 @@ export const site = {
   role: "Product Designer & Design Engineer",
   /** Canonical URL. Override per environment with NEXT_PUBLIC_SITE_URL. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kelvinsonybare.vercel.app",
-  location: "TODO: City, Country",
-  email: "hello@kelvinsonybare.com", // TODO: confirm the professional email address
+  location: "Nigeria", // from CV (phone code, university); confirm city if you want it shown
+  email: "kelvinsonybare@gmail.com",
   availability: "Open to product design and design engineering roles, and selected freelance projects.", // TODO: confirm
   resume: {
     href: "/resume/kelvin-sonybare-resume.pdf",
@@ -20,11 +20,11 @@ export const site = {
     "Kelvin Sonybare is a Product Designer and Design Engineer creating intuitive digital products, thoughtful interfaces, and scalable design systems.",
 } as const;
 
+// Only real profiles go here; an unknown URL would ship as a broken link.
+// TODO: add LinkedIn (required by the PDR) and any other profiles.
 export const socials: SocialLink[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/TODO" },
-  { label: "GitHub", href: "https://github.com/TODO" },
-  { label: "Dribbble", href: "https://dribbble.com/TODO" },
-  { label: "X", href: "https://x.com/TODO" },
+  { label: "Linktree — live projects", href: "https://linktr.ee/bysonybare" },
+  { label: "GitHub", href: "https://github.com/Kelvinsonybare" },
 ];
 
 export const navItems = [
@@ -60,25 +60,47 @@ export const capabilities = [
   },
 ];
 
-/** Most recent first. */
+/** Most recent first. Source: Kelvin's CV (2026). */
 export const experience: ExperienceItem[] = [
   {
-    role: "TODO: Role title",
-    company: "TODO: Company",
-    period: "TODO: 20XX — Present",
-    summary: "TODO: One or two sentences on scope and what you owned.",
+    role: "Creative Lead · Web & Product Designer",
+    company: "Activedge Technologies Ltd",
+    period: "Feb 2022 — Present",
+    summary:
+      "Lead product design strategy and a team of designers. Directed design for the Introspec, PayEdge and TBWA Concept projects, designed an in-house logistics app, relaunched the company website, and built the design team's hiring framework. Increased company revenue by 60% through improved UX strategy and product optimisation.",
   },
   {
-    role: "TODO: Role title",
-    company: "TODO: Company",
-    period: "TODO: 20XX — 20XX",
-    summary: "TODO: One or two sentences on scope and what you owned.",
+    role: "Creative Designer · Web Designer (Remote)",
+    company: "Shelze Professional Services",
+    period: "Jul 2021 — Jun 2023",
+    summary:
+      "Developed and maintained brand style guides for internal and client projects, and delivered branding, illustration and UI design across industries alongside product managers, developers and marketing teams.",
   },
   {
-    role: "TODO: Role title",
-    company: "TODO: Company",
-    period: "TODO: 20XX — 20XX",
-    summary: "TODO: One or two sentences on scope and what you owned.",
+    role: "Creative Designer · UI Designer",
+    company: "Brandcery Groups Ltd",
+    period: "Jul 2021 — Nov 2021",
+    summary:
+      "Designed the corporate website and full visual identity system, supporting company positioning that attracted investment from AWS and PeachTech Lab (Washington DC). Delivered client projects worth up to $7,000 within three months.",
+  },
+  {
+    role: "Creative Designer · Motion Designer",
+    company: "Luvanex Builds Limited",
+    period: "Jul 2021 — Nov 2021",
+    summary: "Creative and motion design.",
+  },
+  {
+    role: "Creative Designer · Motion Designer",
+    company: "Lighthouse NG",
+    period: "Dec 2019 — Sep 2020",
+    summary:
+      "Led a multidisciplinary creative team of designers, photographers and videographers. Relaunched a secure, responsive website and reduced media and print production costs by 75%.",
+  },
+  {
+    role: "Design Intern",
+    company: "CcHub",
+    period: "Oct 2018 — Sep 2019",
+    summary: "Created logos for startups and campaigns, and design work for print and digital sales and marketing.",
   },
 ];
 
@@ -87,7 +109,7 @@ export const about = {
     "I work where product thinking, visual design and code meet. I like taking a messy problem, finding its structure, and turning it into an interface that feels obvious, then making sure it holds up as a system once it's built.",
   intro: [
     "I'm a Product Designer and Design Engineer. My work covers the whole path from an unclear problem to a shipped interface: framing the problem, mapping flows, designing the interface, and building or specifying it so it survives contact with real code.",
-    "TODO: Add a short, personal paragraph — how you got into design, the kind of teams you've worked with, and what you're looking for next.",
+    "Over six years I've designed for fintech and SaaS companies. Today I'm Creative Lead at Activedge Technologies, where I lead product design strategy and a team of designers. Before that I worked across brand identity, web and motion design for agencies and startups, starting as a design intern at CcHub. I also mentor creatives and run design training for teams and volunteers.",
   ],
   principles: [
     {
@@ -118,9 +140,24 @@ export const about = {
     "Brand & visual identity",
     "Web3 product design",
     "AI-powered product experiences",
+    "Motion design",
+    "Design team leadership",
   ],
-  // TODO: confirm this list reflects the tools you actually use day to day.
-  tools: ["Figma", "FigJam", "Framer", "Webflow", "React", "Next.js", "TypeScript", "Tailwind CSS", "Git", "Notion"],
+  // Source: Kelvin's CV (2026).
+  tools: [
+    "Figma",
+    "Adobe Creative Suite",
+    "Adobe XD",
+    "After Effects",
+    "CorelDRAW",
+    "Framer",
+    "Webflow",
+    "WordPress",
+    "JavaScript",
+    "React (learning)",
+    "Claude Code",
+    "Cursor",
+  ],
 };
 
 export const contactCta = {

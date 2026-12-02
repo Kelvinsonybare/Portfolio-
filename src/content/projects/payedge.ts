@@ -7,12 +7,12 @@ export const payedge: Project = {
   title: "PayEdge",
   description: "Product, brand and website design for a business-facing fintech platform.",
   intro:
-    "PayEdge is a fintech product for businesses. The work spanned the product experience, the brand, and the marketing website — three surfaces that needed to feel like one trustworthy company.",
+    "PayEdge is a business-facing fintech product from Activedge Technologies, where I directed its design as Creative Lead. The work spanned the product experience, the brand, and the website — three surfaces that needed to feel like one trustworthy company.",
   categories: ["Product Design", "Brand Identity", "Web Design"],
   year: "TODO: Year",
-  role: "Product & Brand Designer", // TODO: confirm exact title
-  client: "PayEdge", // TODO: confirm permission to name and show this work
-  team: "TODO: e.g. Founder, 2 engineers, product manager",
+  role: "Design Lead",
+  client: "Activedge Technologies", // TODO: confirm permission to show PayEdge screens publicly
+  team: "Activedge design team (led by Kelvin) — TODO: add engineers and other collaborators",
   timeline: "TODO: e.g. 4 months",
   disciplines: ["Product design", "Brand identity", "Website design", "Design system"],
   tint: "#1f3a2e",
@@ -51,7 +51,10 @@ export const payedge: Project = {
       id: "role",
       eyebrow: "My role",
       heading: "What I owned",
-      body: ["TODO: Describe exactly what you were responsible for, and what others on the team owned."],
+      body: [
+        "As Creative Lead at Activedge Technologies I directed the design of PayEdge and led the designers working on it.",
+        "TODO: Describe what you designed hands-on versus directed, and what engineers and product owned.",
+      ],
     },
     {
       id: "process",
