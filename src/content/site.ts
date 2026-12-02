@@ -8,7 +8,7 @@ export const site = {
   name: "Kelvin Sonybare",
   role: "Product Designer & Design Engineer",
   /** Canonical URL. Override per environment with NEXT_PUBLIC_SITE_URL. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kelvinsonybare.com", // TODO: confirm final domain
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kelvinsonybare.vercel.app",
   location: "TODO: City, Country",
   email: "hello@kelvinsonybare.com", // TODO: confirm the professional email address
   availability: "Open to product design and design engineering roles, and selected freelance projects.", // TODO: confirm

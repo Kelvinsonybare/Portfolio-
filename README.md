@@ -52,7 +52,7 @@ Do not publish projects without permission to show them, and do not add outcomes
 ## Deploying to Vercel
 
 1. Push this repository to GitHub and import it at vercel.com/new (framework is detected automatically).
-2. Set the environment variable `NEXT_PUBLIC_SITE_URL` to the final domain (e.g. `https://kelvinsonybare.com`). It drives canonical URLs, the sitemap and social previews.
+2. Set the environment variable `NEXT_PUBLIC_SITE_URL` to the live URL (currently `https://kelvinsonybare.vercel.app`; update it if you add a custom domain). It drives canonical URLs, the sitemap and social previews.
 3. Add the custom domain under Project → Settings → Domains and follow the DNS instructions.
 4. After deploying, check `/sitemap.xml`, `/robots.txt`, and paste a page URL into a social-preview checker to confirm the Open Graph image.
 
