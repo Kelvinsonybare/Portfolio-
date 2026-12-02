@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -9,6 +10,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CaseStudySection } from "@/components/projects/CaseStudySection";
 import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
+import { ContentText } from "@/components/ui/ContentText";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: project.description,
     path: `/work/${project.slug}`,
     type: "article",
-    image: project.cover?.src,
+    image: project.cover?.src ?? null,
   });
 }
 
@@ -84,7 +86,7 @@ export default async function CaseStudyPage({ params }: Props) {
             {facts.map((f) => (
               <div key={f.label} className="border-t border-line pt-3">
                 <dt className="label text-muted">{f.label}</dt>
-                <dd className="mt-1.5">{f.value}</dd>
+                <dd className="mt-1.5"><ContentText>{f.value}</ContentText></dd>
               </div>
             ))}
             {project.disciplines && (
@@ -113,6 +115,33 @@ export default async function CaseStudyPage({ params }: Props) {
           <CaseStudySection key={section.id} section={section} index={i} />
         ))}
       </div>
+
+      {project.gallery && project.gallery.length > 0 && (
+        <section aria-labelledby="gallery-heading" className="container-page py-12 md:py-20">
+          <h2 id="gallery-heading" className="label mb-8 border-t border-line pt-4 text-muted">
+            Gallery
+          </h2>
+          <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
+            {project.gallery.map((img) => (
+              <li key={img.src}>
+                <figure>
+                  <div className="overflow-hidden bg-surface">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                  {img.caption && <figcaption className="mt-3 text-sm text-muted">{img.caption}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {next && (
         <section aria-label="Next project" className="container-page mt-8">

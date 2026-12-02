@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { getFeaturedProjects } from "@/lib/projects";
-import Link from "next/link";
 
-export const metadata = { title: "Page not found", robots: { index: false } };
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false },
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   const projects = getFeaturedProjects(3);

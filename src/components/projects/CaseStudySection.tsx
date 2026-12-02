@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CaseStudySection as Section } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
+import { ContentText } from "@/components/ui/ContentText";
 
 /** Renders any combination of body copy, list, callout and images. */
 export function CaseStudySection({ section, index }: { section: Section; index: number }) {
@@ -19,11 +20,11 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
         </div>
         <div className="md:col-span-8 lg:col-span-7">
           <h2 id={headingId} className="text-h3 font-medium text-balance md:text-h2">
-            {heading}
+            <ContentText>{heading}</ContentText>
           </h2>
           {body?.map((p, i) => (
             <p key={i} className="prose-measure mt-5 text-lead text-muted first-of-type:mt-6">
-              {p}
+              <ContentText>{p}</ContentText>
             </p>
           ))}
           {list && list.length > 0 && (
@@ -31,7 +32,7 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
               {list.map((item, i) => (
                 <li key={i} className="flex gap-4 py-4">
                   <span className="label mt-1 text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <span>{item}</span>
+                  <span><ContentText>{item}</ContentText></span>
                 </li>
               ))}
             </ul>

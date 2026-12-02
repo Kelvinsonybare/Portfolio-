@@ -3,6 +3,8 @@
 Personal portfolio for Kelvin Sonybare, Product Designer & Design Engineer.
 Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Lucide · Vercel.
 
+Requirements live in [`PDR.md`](./PDR.md), the source of truth for scope and design decisions.
+
 ## Run locally
 
 ```bash
@@ -37,11 +39,13 @@ npm run check:content  # lists every TODO placeholder still in the content
    cover: { src: "/images/projects/payedge/cover.jpg", alt: "…", width: 2400, height: 1500 },
    ```
    Without a `cover`, a generated typographic cover is shown using `tint`.
-5. Case-study `sections` are flexible: each can have any mix of `body`, `list`, `callout` and `images` (`imageLayout: "full" | "grid"`). Include only the sections a project needs.
+5. Optional `gallery` images render after the case study in a two-up grid.
+6. Case-study `sections` are flexible: each can have any mix of `body`, `list`, `callout` and `images` (`imageLayout: "full" | "grid"`). Include only the sections a project needs.
 
 ## Before launch
 
-Run `npm run check:content`. Every `TODO` must be replaced with real information:
+Any content string that starts with `TODO` renders on the site with a dashed accent
+marker, so unfinished copy is obvious in the browser. Run `npm run check:content` to list them all. Every `TODO` must be replaced with real information:
 the email address, social URLs, location, experience, the three case studies, and the resume PDF.
 Do not publish projects without permission to show them, and do not add outcomes or metrics that can't be backed up.
 

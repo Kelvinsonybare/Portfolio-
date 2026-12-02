@@ -5,6 +5,7 @@ import { ContactCta } from "@/components/sections/ContactCta";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { ContentText } from "@/components/ui/ContentText";
 
 export const metadata = createMetadata({
   title: "About",
@@ -24,7 +25,7 @@ export default function AboutPage() {
           <div className="space-y-6 text-lead md:col-span-7">
             {about.intro.map((p, i) => (
               <p key={i} className={i > 0 ? "text-muted" : undefined}>
-                {p}
+                <ContentText>{p}</ContentText>
               </p>
             ))}
           </div>
@@ -36,7 +37,7 @@ export default function AboutPage() {
               </div>
               <div className="border-t border-line pt-3">
                 <dt className="label text-muted">Based in</dt>
-                <dd className="mt-1.5">{site.location}</dd>
+                <dd className="mt-1.5"><ContentText>{site.location}</ContentText></dd>
               </div>
               <div className="border-t border-line pt-3">
                 <dt className="label text-muted">Availability</dt>

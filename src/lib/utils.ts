@@ -12,3 +12,7 @@ export function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
 
+/** Content strings beginning with "TODO" are placeholders awaiting real content. */
+export function isPlaceholder(text: string): boolean {
+  return text.trimStart().startsWith("TODO");
+}

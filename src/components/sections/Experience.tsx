@@ -1,6 +1,7 @@
 import { experience, site } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ButtonLink } from "@/components/ui/Button";
+import { ContentText } from "@/components/ui/ContentText";
 
 interface ExperienceProps {
   index?: string;
@@ -26,12 +27,12 @@ export function Experience({ index = "03", showResume = true }: ExperienceProps)
       <ol className="border-b border-line">
         {experience.map((item, i) => (
           <li key={i} className="grid gap-2 border-t border-line py-6 md:grid-cols-12 md:gap-8 md:py-8">
-            <p className="label pt-1 text-muted md:col-span-3">{item.period}</p>
+            <p className="label pt-1 text-muted md:col-span-3"><ContentText>{item.period}</ContentText></p>
             <div className="md:col-span-4">
-              <h3 className="text-lg font-medium">{item.role}</h3>
-              <p className="text-muted">{item.company}</p>
+              <h3 className="text-lg font-medium"><ContentText>{item.role}</ContentText></h3>
+              <p className="text-muted"><ContentText>{item.company}</ContentText></p>
             </div>
-            <p className="text-muted md:col-span-5">{item.summary}</p>
+            <p className="text-muted md:col-span-5"><ContentText>{item.summary}</ContentText></p>
           </li>
         ))}
       </ol>

@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ProjectCover } from "./ProjectCover";
+import { ContentText } from "@/components/ui/ContentText";
 
 interface ProjectCardProps {
   project: Project;
@@ -44,7 +45,7 @@ export function ProjectCard({ project, size = "default", priority, headingLevel 
         <dl className={cn("label mt-3 flex flex-wrap gap-x-6 gap-y-1 text-muted", large && "md:col-span-5 md:mt-2 md:justify-end md:text-right")}>
           <div className="flex gap-2">
             <dt className="sr-only">Role</dt>
-            <dd>{project.role}</dd>
+            <dd><ContentText>{project.role}</ContentText></dd>
           </div>
           <div className="flex gap-2">
             <dt className="sr-only">Category</dt>
@@ -52,7 +53,7 @@ export function ProjectCard({ project, size = "default", priority, headingLevel 
           </div>
           <div className="flex gap-2">
             <dt className="sr-only">Year</dt>
-            <dd>{project.year}</dd>
+            <dd><ContentText>{project.year}</ContentText></dd>
           </div>
         </dl>
       </div>

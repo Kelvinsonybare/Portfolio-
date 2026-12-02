@@ -15,6 +15,7 @@ export const nigeriaEmergencyAlert: Project = {
   timeline: "TODO",
   disciplines: ["Product thinking", "UX architecture", "Mobile interface design", "Prototyping"],
   tint: "#5a1a0f",
+  // gallery: [{ src: "/images/projects/nigeria-emergency-alert/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   featured: true,
   order: 2,
   published: true,

@@ -15,6 +15,7 @@ export const corporateWebsites: Project = {
   timeline: "TODO",
   disciplines: ["Web design", "Responsive layouts", "CMS implementation", "Performance"],
   tint: "#1c2a4a",
+  // gallery: [{ src: "/images/projects/corporate-websites/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   featured: true,
   order: 3,
   published: true,

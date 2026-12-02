@@ -57,6 +57,8 @@ export interface Project {
   timeline?: string;
   disciplines?: string[];
   cover?: ProjectImage;
+  /** Extra images shown as a gallery after the case-study sections. */
+  gallery?: ProjectImage[];
   /** Colour used by the generated cover when no image is provided. */
   tint?: string;
   sections: CaseStudySection[];
