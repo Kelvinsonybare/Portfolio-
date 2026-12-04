@@ -67,7 +67,7 @@ export interface CaseStudySection {
   calloutCite?: string;
   images?: ProjectImage[];
   /** "full" = one wide image per row, "grid" = two-up, "grid-3" = three-up (portrait posts) */
-  imageLayout?: "full" | "grid" | "grid-3";
+  imageLayout?: "full" | "grid" | "grid-3" | "carousel";
 }
 
 export interface ProjectFact {

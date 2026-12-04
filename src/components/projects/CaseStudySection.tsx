@@ -123,7 +123,36 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
         </div>
       </Reveal>
 
-      {images && images.length > 0 && (
+      {images && images.length > 0 && imageLayout === "carousel" && (
+        // Swipeable strip for ordered slides (e.g. a social carousel). Keyboard: focus it, then use arrow keys.
+        <div
+          role="region"
+          aria-label={`${heading} — ${images.length} slides, scroll horizontally`}
+          tabIndex={0}
+          className="-mx-4 mt-10 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:mt-16 md:scroll-px-0 md:gap-6 md:px-0"
+        >
+          {images.map((img, i) => (
+            <figure key={img.src} className="w-[72%] shrink-0 snap-start sm:w-[44%] lg:w-[30%]">
+              <div className="overflow-hidden bg-surface">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  width={img.width}
+                  height={img.height}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 44vw, 72vw"
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="label mt-3 text-muted">
+                {String(i + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+                {img.caption ? ` · ${img.caption}` : ""}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {images && images.length > 0 && imageLayout !== "carousel" && (
         <div
           className={cn(
             "mt-10 grid gap-4 md:mt-16 md:gap-6",
