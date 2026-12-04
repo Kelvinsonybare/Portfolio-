@@ -62,6 +62,8 @@ export interface CaseStudySection {
   comparisons?: Comparison[];
   /** Pull-quote / highlighted statement */
   callout?: string;
+  /** Attribution shown under the callout, e.g. who said it. */
+  calloutCite?: string;
   images?: ProjectImage[];
   /** "full" = one wide image per row, "grid" = two-up on larger screens */
   imageLayout?: "full" | "grid";

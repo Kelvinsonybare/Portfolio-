@@ -6,7 +6,7 @@ import { ContentText } from "@/components/ui/ContentText";
 
 /** Renders any combination of body copy, list, steps, titled items, callout and images. */
 export function CaseStudySection({ section, index }: { section: Section; index: number }) {
-  const { id, eyebrow, heading, body, list, items, steps, stepsLabel, highlightLastStep = true, swatches, comparisons, callout, images, imageLayout = "full" } =
+  const { id, eyebrow, heading, body, list, items, steps, stepsLabel, highlightLastStep = true, swatches, comparisons, callout, calloutCite, images, imageLayout = "full" } =
     section;
   const headingId = `section-${id}`;
 
@@ -115,7 +115,10 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
             </div>
           )}
           {callout && (
-            <blockquote className="mt-10 border-l-2 border-accent pl-6 text-h3 font-medium text-balance">{callout}</blockquote>
+            <figure className="mt-10 border-l-2 border-accent pl-6">
+              <blockquote className="text-h3 font-medium text-balance">{callout}</blockquote>
+              {calloutCite && <figcaption className="label mt-4 text-muted">{calloutCite}</figcaption>}
+            </figure>
           )}
         </div>
       </Reveal>

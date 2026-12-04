@@ -1,94 +1,158 @@
 import type { Project } from "@/lib/types";
 
-// Draft case study. Framing is generic to the domain; every factual claim about
-// Kelvin's work, decisions and results is marked TODO and must come from him.
+// Sources: payedge.co (home, About, Platform Features, the three audience pages
+// and Industries, read December 2026) and Kelvin's CV (Creative Lead at
+// Activedge Technologies, where he directed design for PayEdge). Product facts
+// describe PayEdge as the live site states them; no metrics are added.
 export const payedge: Project = {
   slug: "payedge",
   title: "PayEdge",
-  description: "Product, brand and website design for a business-facing fintech platform.",
+  subtitle: "Digital supply chain finance for African businesses",
+  description:
+    "Design for PayEdge, a digital supply chain finance platform that connects African buyers, suppliers and funders to unlock cash flow.",
   intro:
-    "PayEdge is a business-facing fintech product from Activedge Technologies, where I directed its design as Creative Lead. The work spanned the product experience, the brand, and the website — three surfaces that needed to feel like one trustworthy company.",
+    "PayEdge is a digital supply chain finance platform built for African businesses. It connects buyers, suppliers and funders to reduce costs, strengthen supply chains and fuel growth. As Creative Lead at Activedge Technologies, I directed its design across the product, the brand and the website.",
   categories: ["Product Design", "Brand Identity", "Web Design"],
   year: "TODO: Year",
-  role: "Design Lead",
-  client: "Activedge Technologies", // TODO: confirm permission to show PayEdge screens publicly
-  team: "Activedge design team (led by Kelvin) — TODO: add engineers and other collaborators",
-  timeline: "TODO: e.g. 4 months",
-  disciplines: ["Product design", "Brand identity", "Website design", "Design system"],
+  role: "Design Lead — product, brand and website",
+  client: "Activedge Technologies",
+  team: "Activedge design team, led by Kelvin",
+  status: "Live",
+  disciplines: ["Product design", "Brand identity", "Website design", "Content structure"],
   tint: "#1f3a2e",
   liveUrl: "https://payedge.co",
-  // cover: { src: "/images/projects/payedge/cover.jpg", alt: "…", width: 2400, height: 1500 },
-  // gallery: [{ src: "/images/projects/payedge/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
+  cover: {
+    src: "/images/projects/payedge/cover.jpg",
+    alt: "The PayEdge homepage: the headline “Unlock Cash Flow, Power Growth” over a photo of a business meeting, with entry points for buyers, suppliers and funders.",
+    width: 2400,
+    height: 1500,
+  },
   featured: true,
   order: 1,
   published: true,
   sections: [
     {
-      id: "background",
-      eyebrow: "Background",
-      heading: "Money is a trust problem first",
-      body: [
-        "Businesses choosing a payments or finance tool are handing over something critical. Before they evaluate features, they're asking whether the company looks credible, stable and clear about what it does.",
-        "TODO: Describe PayEdge's context — who it serves, what stage the company was at, and why this work started.",
-      ],
-    },
-    {
       id: "problem",
-      eyebrow: "Problem",
-      heading: "TODO: State the core problem in one sentence",
-      body: ["TODO: What wasn't working for users or the business? Keep it specific to PayEdge."],
-    },
-    {
-      id: "objectives",
-      eyebrow: "Objectives",
-      heading: "What the work needed to achieve",
-      list: [
-        "TODO: Objective 1 (e.g. communicate the product clearly to business decision-makers)",
-        "TODO: Objective 2",
-        "TODO: Objective 3",
-      ],
-    },
-    {
-      id: "role",
-      eyebrow: "My role",
-      heading: "What I owned",
+      eyebrow: "The problem",
+      heading: "Africa's businesses are waiting to get paid",
       body: [
-        "As Creative Lead at Activedge Technologies I directed the design of PayEdge and led the designers working on it.",
-        "TODO: Describe what you designed hands-on versus directed, and what engineers and product owned.",
+        "Across Nigeria and the continent, small and medium businesses deliver value every day but wait 60–120 days for payment. Corporates face strained working capital. Banks find lending to small businesses too risky.",
+        "PayEdge bridges that gap with supply chain finance, automation and digital technology, helping businesses unlock cash flow, reduce financing costs, and strengthen the relationships between suppliers, buyers and funders.",
+      ],
+      callout: "Access to affordable working capital is the key to unlocking Africa's growth.",
+    },
+    {
+      id: "audiences",
+      eyebrow: "Audiences",
+      heading: "One platform, three very different customers",
+      body: [
+        "A procurement leader, a small supplier and a bank want different things from the same platform. The site gives each one its own entry point: the homepage hero rotates through a message for each, and each has a dedicated solutions page written around their problem.",
+      ],
+      items: [
+        {
+          title: "Buyers — CFOs and procurement leaders",
+          body: "Smarter working capital, stronger supply chains. Unlock working capital through early payment, earn early-settlement discounts, and strengthen suppliers by paying them faster.",
+        },
+        {
+          title: "Suppliers — MSMEs and vendors",
+          body: "Faster access to cash, freedom to grow. Unlock the cash tied up in invoices and access affordable financing backed by trade relationships, without heavy collateral.",
+        },
+        {
+          title: "Funders — banks and investors",
+          body: "Lower-risk, profitable financing. Use real supply chain data to fund suppliers tied to reputable corporate buyers, and diversify with invoice-backed opportunities.",
+        },
       ],
     },
     {
-      id: "process",
-      eyebrow: "Process",
-      heading: "How the work came together",
-      body: ["TODO: Walk through the key phases — research, exploration, iteration, handoff — with real artefacts."],
-      // images: [{ src: "/images/projects/payedge/process-1.jpg", alt: "…", width: 1600, height: 1000 }],
-      imageLayout: "grid",
+      id: "platform",
+      eyebrow: "The platform",
+      heading: "Smart tools to unlock cash flow",
+      body: [
+        "PayEdge is designed as a digital ecosystem rather than a single tool: secure, AI-driven, and built for the realities of African markets.",
+      ],
+      items: [
+        {
+          title: "Digital onboarding & eKYC",
+          body: "Businesses get verified quickly through digital onboarding and electronic Know Your Customer checks.",
+        },
+        {
+          title: "Invoice financing & factoring",
+          body: "Suppliers can sell invoices at a discount for instant cash instead of waiting 60–120 days.",
+        },
+        {
+          title: "Payables finance",
+          body: "Dynamic discounting and reverse factoring let buyers pay suppliers early in exchange for discounts.",
+        },
+        {
+          title: "Instant payments & collections",
+          body: "Real-time transactions between buyers, suppliers and funders replace long settlement cycles.",
+        },
+        {
+          title: "ERP & core banking integrations",
+          body: "Connects to corporate ERP systems and core banking platforms without disrupting existing workflows.",
+        },
+        {
+          title: "AI & automation",
+          body: "Machine learning supports risk analysis, approvals and reconciliation, reducing human error.",
+        },
+      ],
+      images: [
+        {
+          src: "/images/projects/payedge/features.jpg",
+          alt: "The PayEdge Key Features section: four cards for digital onboarding and eKYC, invoice financing and factoring, payables finance, and instant payments and collections.",
+          width: 1800,
+          height: 1125,
+          caption: "Platform features on payedge.co",
+        },
+      ],
     },
     {
-      id: "decisions",
-      eyebrow: "Key decisions",
-      heading: "Decisions that shaped the outcome",
-      list: ["TODO: Decision and the reasoning behind it", "TODO: Decision and the reasoning behind it"],
+      id: "trust",
+      eyebrow: "Trust & security",
+      heading: "Finance only works if people trust it",
+      body: [
+        "For a platform moving money between companies and banks, trust is part of the product. Security and compliance are presented up front rather than buried in a footer.",
+      ],
+      list: [
+        "GDPR and PCI DSS certification",
+        "Two-factor authentication",
+        "Role-based access controls",
+        "Dispute resolution and customer support",
+      ],
     },
     {
-      id: "solution",
-      eyebrow: "Solution",
-      heading: "The final experience",
-      body: ["TODO: Show and describe the shipped product, brand and website."],
-      imageLayout: "full",
+      id: "industries",
+      eyebrow: "Industries",
+      heading: "Built for Africa's leading industries",
+      body: [
+        "Every industry has its own supply chain and financing challenges, so PayEdge speaks to each sector directly: FMCG, telecoms, oil and gas, health care, the public sector, utilities and financial services.",
+      ],
+      images: [
+        {
+          src: "/images/projects/payedge/industries.jpg",
+          alt: "The Industries We Serve section on payedge.co, listing FMCG, Telecoms, Oil & Gas, Health Care, Public Sector, Utilities and Financial Services, above a partner quote and a featured story.",
+          width: 1800,
+          height: 1125,
+          caption: "Industries, partner testimonial and featured story on the homepage",
+        },
+      ],
     },
     {
-      id: "outcomes",
-      eyebrow: "Outcomes",
-      heading: "Impact",
-      body: ["TODO: Only real, verifiable outcomes. If there are no metrics, describe qualitative results honestly."],
+      id: "website",
+      eyebrow: "The website",
+      heading: "A site that explains, then converts",
+      body: [
+        "Supply chain finance is unfamiliar to many of the people it helps, so the website does a lot of explaining. It is organised around the questions each visitor brings: solutions by audience, platform features, industries, and a company story with the mission and vision.",
+        "Thought leadership (PayEdge Insights and The Float newsletter) and a detailed FAQ answer the rest, and every path ends at the same action: book a demo.",
+      ],
     },
     {
-      id: "lessons",
-      eyebrow: "Lessons",
-      heading: "What I'd carry forward",
-      body: ["TODO: One or two honest reflections."],
+      id: "partners",
+      eyebrow: "What partners say",
+      heading: "A new model of partnership",
+      callout:
+        "“The PayEdge team have not just built an amazing Digital Supply Chain Finance platform — they are enabling a new model of partnership between banks, corporates, and SMEs.”",
+      calloutCite: "Strategic Partner Executive, quoted on payedge.co",
     },
   ],
 };
