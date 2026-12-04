@@ -1,5 +1,6 @@
 import { createMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Experience } from "@/components/sections/Experience";
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Marquee />
       <SelectedWork />
       <Capabilities />
       <Experience />

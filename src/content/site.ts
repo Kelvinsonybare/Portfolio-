@@ -64,6 +64,19 @@ export const hero = {
   secondaryCta: { label: "About me", href: "/about" },
 };
 
+/** Disciplines shown in the scrolling strip under the hero (PDR §2.2). */
+export const marquee = [
+  "Product Design",
+  "UI/UX Design",
+  "Design Systems",
+  "Web Design",
+  "Design Engineering",
+  "Frontend Development",
+  "Brand & Visual Design",
+  "Web3 Product Design",
+  "AI-powered Product Experiences",
+];
+
 export const capabilities = [
   {
     title: "Product Design",

@@ -67,6 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <article>
+      <div aria-hidden className="scroll-progress" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <header className="container-page pb-12 pt-10 md:pb-16 md:pt-16">
@@ -119,7 +120,7 @@ export default async function CaseStudyPage({ params }: Props) {
       </header>
 
       <div className="container-page">
-        <ProjectCover project={project} priority sizes="(min-width: 1408px) 1328px, 100vw" />
+        <ProjectCover project={project} priority zoomOnScroll sizes="(min-width: 1408px) 1328px, 100vw" />
       </div>
 
       <div className="container-page">

@@ -12,6 +12,8 @@ interface ProjectCoverProps {
   className?: string;
   /** Hover zoom when inside a link card. */
   interactive?: boolean;
+  /** Gentle zoom as the cover scrolls away (case-study header). */
+  zoomOnScroll?: boolean;
 }
 
 /**
@@ -19,12 +21,13 @@ interface ProjectCoverProps {
  * image is set or the image fails to load. Always holds a fixed aspect ratio
  * so it never causes layout shift.
  */
-export function ProjectCover({ project, sizes, priority, className, interactive }: ProjectCoverProps) {
+export function ProjectCover({ project, sizes, priority, className, interactive, zoomOnScroll }: ProjectCoverProps) {
   const [failed, setFailed] = useState(false);
   const hasImage = project.cover && !failed;
 
   return (
     <div className={cn("relative aspect-[16/10] overflow-hidden bg-surface", className)}>
+      <div className="cover-clip absolute inset-0">
       {hasImage ? (
         <Image
           src={project.cover!.src}
@@ -35,12 +38,14 @@ export function ProjectCover({ project, sizes, priority, className, interactive 
           onError={() => setFailed(true)}
           className={cn(
             "object-cover",
+            zoomOnScroll && "scroll-zoom",
             interactive && "transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.03]",
           )}
         />
       ) : (
         <GeneratedCover project={project} interactive={interactive} />
       )}
+      </div>
     </div>
   );
 }

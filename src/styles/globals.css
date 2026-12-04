@@ -134,6 +134,54 @@
   }
 }
 
+/* ---------- Texture ---------- */
+/* Film grain over the whole page. An SVG noise tile on an oversized fixed
+   layer, nudged in steps so it shimmers like film; transform only, so it
+   stays on the compositor. Purely decorative and never intercepts input. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 100;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity, 0.07);
+  animation: grain 1.2s steps(6) infinite;
+}
+:root[data-theme="dark"] body::after {
+  --grain-opacity: 0.11;
+  filter: invert(1);
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Slow-drifting accent glow behind the hero. */
+.hero-glow {
+  position: absolute;
+  pointer-events: none;
+  width: min(70vw, 900px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at center, var(--accent) 0%, transparent 62%);
+  opacity: 0.1;
+  filter: blur(60px);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+:root[data-theme="dark"] .hero-glow {
+  opacity: 0.16;
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-8%, 6%, 0) scale(1.08); }
+  100% { transform: translate3d(6%, -4%, 0) scale(0.96); }
+}
+
 /* ---------- Motion ---------- */
 /* Reveal-on-scroll: elements start visible; JS adds .reveal-armed only when
    motion is allowed, so no content is ever hidden if JS fails. */
@@ -150,15 +198,17 @@
   transform: none;
 }
 
-/* Route-change fade (app/template.tsx) */
+/* Route-change blur-fade (app/template.tsx) */
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
+    filter: blur(6px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: blur(0);
   }
 }
 .page-transition {
@@ -179,7 +229,121 @@
   animation: draw 2.2s var(--ease-out-expo) 0.3s both;
 }
 
+/* Hero headline: each word rises out of its own mask. */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders inside the mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.word-rise {
+  display: inline-block;
+  animation: word-rise 1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+@keyframes word-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.fade-up {
+  animation: page-in 1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Image unveil: covers inside a reveal wipe up from the bottom. */
+.reveal-armed .cover-clip {
+  clip-path: inset(14% 0 0 0);
+  transform: scale(1.06);
+  transition:
+    clip-path 1.2s var(--ease-out-expo),
+    transform 1.6s var(--ease-out-expo);
+}
+.reveal-armed.is-visible .cover-clip {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+/* Section rule draws in from the left. */
+.rule-draw {
+  position: relative;
+}
+.rule-draw::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left;
+}
+.reveal-armed .rule-draw::before {
+  transform: scaleX(0);
+  transition: transform 1.4s var(--ease-out-expo) 0.1s;
+}
+.reveal-armed.is-visible .rule-draw::before {
+  transform: scaleX(1);
+}
+
+/* Infinite capabilities strip. Content is duplicated; the copy is aria-hidden. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Reading progress and cover zoom on case studies, driven by scroll
+   position in CSS (no JS). Browsers without scroll timelines show nothing. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 60;
+    background: var(--accent);
+    transform-origin: left;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  .scroll-zoom {
+    animation: scroll-zoom linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes scroll-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  body::after,
+  .hero-glow,
+  .marquee-track,
+  .scroll-zoom {
+    animation: none !important;
+  }
+  .reveal-armed .cover-clip {
+    clip-path: none;
+    transform: none;
+  }
+  .reveal-armed .rule-draw::before {
+    transform: none;
+  }
   *,
   *::before,
   *::after {

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
 
 interface SectionHeaderProps {
   index?: string;
@@ -13,8 +14,8 @@ interface SectionHeaderProps {
 /** Editorial section heading: mono index + label over a rule, then a large title. */
 export function SectionHeader({ index, eyebrow, title, id, action, className }: SectionHeaderProps) {
   return (
-    <div className={cn("mb-10 md:mb-16", className)}>
-      <div className="label flex items-center gap-3 border-t border-line pt-4 text-muted">
+    <Reveal className={cn("mb-10 md:mb-16", className)}>
+      <div className="rule-draw label flex items-center gap-3 pt-4 text-muted">
         {index && <span className="text-accent">{index}</span>}
         <span>{eyebrow}</span>
       </div>
@@ -24,6 +25,6 @@ export function SectionHeader({ index, eyebrow, title, id, action, className }: 
         </h2>
         {action}
       </div>
-    </div>
+    </Reveal>
   );
 }
