@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="container-page relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center pb-24 pt-12 md:min-h-[calc(100svh-5rem)] md:pb-32 md:pt-16">
       <div aria-hidden className="pointer-events-none absolute -top-24 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
-        <GrainGlow x="76%" xSm="70%" />
+        <GrainGlow x="58%" />
       </div>
       <div className="fade-up label mb-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-muted md:mb-14">
         <span className="flex items-center gap-2">

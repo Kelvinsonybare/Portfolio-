@@ -174,90 +174,48 @@ body::after {
 }
 
 /* Grainy gradient glow: warm light rising from the bottom of a section, with
-   film grain and a faint grid living only inside the light. The whole layer
-   dissolves at its edges (no hard cut where the section ends). */
+   film grain and a faint grid living only inside the light. */
 .grain-glow {
-  /* --glow-x: horizontal centre on desktop; --glow-x-sm on small screens */
-  --gx: var(--glow-x-sm, var(--glow-x, 50%));
   position: absolute;
   pointer-events: none;
   inset: auto -10% 0 -10%;
-  height: 115%;
+  height: 135%;
   z-index: -1;
-  opacity: var(--glow-strength, 0.72);
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
-}
-@media (min-width: 768px) {
-  .grain-glow {
-    --gx: var(--glow-x, 50%);
-  }
+  opacity: var(--glow-strength, 0.85);
 }
 :root:not([data-theme="dark"]) .grain-glow {
-  --glow-strength: 0.42;
+  --glow-strength: 0.55;
 }
 .grain-glow__light {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    30% 52% at var(--gx) 92%,
-    #ffcf6b 0%,
-    #ff8a1f 22%,
-    #ec4a1c 45%,
-    rgb(190 35 15 / 0.45) 66%,
-    rgb(120 20 10 / 0.12) 82%,
-    transparent 100%
-  );
-  filter: blur(28px);
-  transform-origin: var(--gx) 92%;
-  animation: glow-breathe 10s ease-in-out infinite alternate;
+  background:
+    radial-gradient(38% 62% at var(--glow-x, 35%) 100%, #ffd36b 0%, #ff8a1f 24%, #f0461b 48%, rgb(200 30 10 / 0.55) 68%, transparent 84%);
+  filter: blur(18px);
+  transform-origin: var(--glow-x, 35%) 100%;
+  animation: glow-breathe 9s ease-in-out infinite alternate;
 }
 .grain-glow__grain,
 .grain-glow__grid {
   position: absolute;
   inset: 0;
-  -webkit-mask-image: radial-gradient(30% 50% at var(--gx) 92%, #000 0%, rgb(0 0 0 / 0.6) 50%, transparent 85%);
-  mask-image: radial-gradient(30% 50% at var(--gx) 92%, #000 0%, rgb(0 0 0 / 0.6) 50%, transparent 85%);
+  -webkit-mask-image: radial-gradient(40% 64% at var(--glow-x, 35%) 100%, #000 0%, #000 55%, transparent 82%);
+  mask-image: radial-gradient(40% 64% at var(--glow-x, 35%) 100%, #000 0%, #000 55%, transparent 82%);
 }
 .grain-glow__grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 .grain-glow__grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
   background-size: 72px 72px;
 }
-/* Orb variant: a round pool of light centred in its box (used behind a button). */
-.grain-glow--orb {
-  inset: 0;
-  height: auto;
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-.grain-glow--orb .grain-glow__light {
-  background: radial-gradient(
-    circle closest-side at 50% 50%,
-    #ffcf6b 0%,
-    #ff8a1f 20%,
-    #ec4a1c 42%,
-    rgb(190 35 15 / 0.4) 64%,
-    rgb(120 20 10 / 0.1) 84%,
-    transparent 100%
-  );
-  transform-origin: 50% 50%;
-}
-.grain-glow--orb .grain-glow__grain,
-.grain-glow--orb .grain-glow__grid {
-  -webkit-mask-image: radial-gradient(circle closest-side at 50% 50%, #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 95%);
-  mask-image: radial-gradient(circle closest-side at 50% 50%, #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 95%);
-}
-
 @keyframes glow-breathe {
   from { transform: scale(1) translateY(0); }
-  to { transform: scale(1.06) translateY(-1.5%); }
+  to { transform: scale(1.07) translateY(-2%); }
 }
 
 /* Large circular arrow button. */
