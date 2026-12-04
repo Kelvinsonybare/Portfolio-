@@ -1,7 +1,7 @@
 import type { Project } from "@/lib/types";
 
 // Content supplied by Kelvin: his SafeNG project write-up and the SafeNG Brand
-// Guidelines v1.0 (November 2026). Links (live demo, source) are left unset
+// Guidelines v1.0 (November 2026), which he designed. Links (live demo, source) are left unset
 // until he provides the URLs; the case study renders without them.
 export const safeng: Project = {
   slug: "safeng",
@@ -13,7 +13,7 @@ export const safeng: Project = {
     "SafeNG is a responsive web application designed to help communities share, discover, and verify safety-related incidents in real time. The platform combines incident reporting, verification workflows, safety updates, and location-based awareness into a single experience that prioritises trust, privacy, and accessibility.",
   categories: ["Product Design", "Brand Identity", "Web Design"],
   year: "2026",
-  role: "Product Design · UI/UX Design · Frontend Development",
+  role: "Product Design · Brand Identity · UI/UX Design · Frontend Development",
   timeline: "Concept MVP",
   status: "Live prototype",
   stack: ["HTML", "CSS", "JavaScript", "Responsive design"],
@@ -95,7 +95,7 @@ export const safeng: Project = {
       heading: "Safety is a shared effort",
       body: [
         "Every Nigerian deserves to know what is happening around them and to be able to act early. SafeNG connects people, communities and responders through verified reports.",
-        "The identity is documented in a 25-page brand guideline covering strategy, logo, colour, typography, iconography, the map pin system, applications, voice and motion. Four values guide every decision, from the words in an alert to the colour of a pin.",
+        "I designed the SafeNG brand and documented it in a 25-page brand guideline covering strategy, logo, colour, typography, iconography, the map pin system, applications, voice and motion. Four values guide every decision, from the words in an alert to the colour of a pin.",
       ],
       items: [
         { title: "Verified", body: "We check before we confirm. Trust is our product." },
