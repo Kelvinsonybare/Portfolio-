@@ -1,5 +1,6 @@
 export const PROJECT_CATEGORIES = [
   "Product Design",
+  "UI Design",
   "Web Design",
   "Design Systems",
   "Brand Identity",

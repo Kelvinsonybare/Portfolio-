@@ -19,8 +19,8 @@ export const corporateWebsites: Project = {
     width: 2400,
     height: 1500,
   },
-  featured: true,
-  order: 5,
+  featured: false,
+  order: 8,
   published: true,
   sections: [
     {
