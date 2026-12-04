@@ -21,7 +21,7 @@ export const safeng: Project = {
   tint: "#0B4D2A", // SafeNG Verified Green
   liveUrl: "https://safeng.vercel.app",
   liveLabel: "View live demo",
-  // repoUrl: "https://github.com/Kelvinsonybare/…",  // TODO: add the GitHub repository URL
+  // repoUrl: "https://github.com/Kelvinsonybare/…",  // add if the code is public
   cover: {
     src: "/images/projects/safeng/cover.jpg",
     alt: "The SafeNG home screen: “Know what's happening. Stay one step ahead.” beside a live safety overview map, with nearby incidents and an emergency contacts panel below.",
@@ -133,6 +133,26 @@ export const safeng: Project = {
         },
         { title: "The signal arc", body: "The alert being shared outward, to neighbours and to responders." },
       ],
+      imageLayout: "grid",
+      images: [
+        { src: "/images/projects/safeng/logo-explained.jpg", alt: "The SafeNG logo explained: a green map pin with a white check, a red live-alert badge and a signal arc, numbered one to four, above the SafeNG wordmark on Verified Green.", width: 1800, height: 1088 },
+        { src: "/images/projects/safeng/construction.jpg", alt: "The SafeNG symbol on its 120-unit construction grid, with measurements for the pin, check, badge, gap and signal arc.", width: 1800, height: 1088 },
+      ],
+    },
+    {
+      id: "logo-system",
+      eyebrow: "Logo system",
+      heading: "Six lockups, six colourways, legible at 16 px",
+      body: [
+        "The horizontal logo is the default; a descriptor version, a stacked logo, the symbol alone, the wordmark and an app icon cover every other shape of space. The wordmark is drawn from Poppins Bold outlines: “Safe” is the promise, “NG” is the place.",
+        "Full colour leads, with two-colour, one-colour, reverse, black and white versions for every print process. A small-size test keeps the badge readable down to 24 px; below that the symbol drops its signal arc.",
+      ],
+      images: [
+        { src: "/images/projects/safeng/logo-suite.jpg", alt: "The SafeNG logo suite: primary logo, logo with descriptor, stacked logo, symbol, wordmark and app icon.", width: 1800, height: 1088 },
+        { src: "/images/projects/safeng/colour-versions.jpg", alt: "SafeNG colour versions: full colour, two-colour and one-colour on light grounds, and reverse, black and white versions.", width: 1800, height: 1088 },
+        { src: "/images/projects/safeng/small-size.jpg", alt: "The SafeNG small-size test: the horizontal logo at 180, 120 and 96 points, and the symbol at 64, 40, 24 and 16 pixels beside the app icon.", width: 1800, height: 1088 },
+      ],
+      imageLayout: "grid",
     },
     {
       id: "system",
@@ -153,6 +173,25 @@ export const safeng: Project = {
       stepsLabel: "Map pin states",
       highlightLastStep: false,
       steps: ["Live, unverified: red badge on", "Verified: check, no badge", "Resolved: grey, archived"],
+      images: [
+        { src: "/images/projects/safeng/map-pins.jpg", alt: "The SafeNG map pin system on a map grid: pins in category colours for security, accident, fire, missing person, obstruction and congestion, with live, verified and resolved states.", width: 1800, height: 1088 },
+      ],
+    },
+    {
+      id: "applications",
+      eyebrow: "Applications",
+      heading: "The product is the brand",
+      body: [
+        "On the map the mark becomes the pin, the check becomes the verified state, and red is kept for the moment that matters. The same few moves carry onto cards, volunteer badges, signage and campaigns: the symbol large and alone, the wordmark in one colour, a Verified Green ground.",
+        "Motion confirms, it never alarms: the check draws in, the badge pops once, the arc fades, all in under 800 ms.",
+      ],
+      imageLayout: "grid",
+      images: [
+        { src: "/images/projects/safeng/app.jpg", alt: "SafeNG app screens: a map with verified pins and a report card, a “What did you see?” category picker, and a “Report sent” confirmation on Verified Green.", width: 1800, height: 1088 },
+        { src: "/images/projects/safeng/stationery.jpg", alt: "SafeNG stationery and signage: business card front and back, a community volunteer ID badge, and “See something? Report it.” signage.", width: 1800, height: 1088 },
+        { src: "/images/projects/safeng/campaign.jpg", alt: "SafeNG campaign layouts: a “Know before you go. Verified reports.” billboard and three square social posts.", width: 1800, height: 1088 },
+        { src: "/images/projects/safeng/motion.jpg", alt: "SafeNG logo motion in four frames: the pin appears, the check draws in at 300 ms, the badge pops at 450 ms and the arc fades in at 700 ms.", width: 1800, height: 1088 },
+      ],
     },
     {
       id: "voice",

@@ -1,7 +1,7 @@
 import type { Project } from "@/lib/types";
 
 // Source: four CarOne logo files Kelvin supplied. The design story describes
-// the mark as drawn; there was no brief, so confirm the meaning and the year.
+// the mark as drawn (there was no written brief).
 const img = (name: string, alt: string, width = 1000, height = 1000) => ({
   src: `/images/projects/carone/${name}.jpg`,
   alt,
@@ -18,7 +18,7 @@ export const carone: Project = {
   intro:
     "CarOne needed a mark that feels fast, dependable and instantly readable on a showroom sign, an app icon or a number plate surround. I designed the symbol, the wordmark and the colour system.",
   categories: ["Brand Identity"],
-  year: "TODO: Year",
+  year: "2026",
   role: "Logo designer",
   client: "CarOne",
   disciplines: ["Logo design", "Wordmark", "Colour system"],

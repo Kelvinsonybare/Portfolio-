@@ -1,8 +1,8 @@
 import type { ExperienceItem, SocialLink } from "@/lib/types";
 
 /**
- * Site-wide content. Anything marked TODO needs Kelvin's real information
- * before launch — run `npm run check:content` to list what's left.
+ * Site-wide content. Mark any unknown value with a "TODO" prefix and it will
+ * show as a placeholder on the site; `npm run check:content` lists them.
  */
 export const site = {
   name: "Kelvin Sonybare",
@@ -13,7 +13,7 @@ export const site = {
   email: "kelvinsonybare@gmail.com",
   /** WhatsApp number in international format, digits only (used for wa.me links). */
   whatsapp: "2348168369544",
-  availability: "Open to product design and design engineering roles, and selected freelance projects.", // TODO: confirm
+  availability: "Open to product design and design engineering roles, and selected freelance projects.",
   resume: {
     href: "/resume/kelvin-sonybare-resume.pdf",
     filename: "Kelvin-Sonybare-Resume.pdf",

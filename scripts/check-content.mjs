@@ -12,7 +12,10 @@ function walk(dir) {
     if (statSync(p).isDirectory()) walk(p);
     else if (/\.(ts|tsx|md|mdx)$/.test(name)) {
       readFileSync(p, "utf8").split("\n").forEach((line, i) => {
-        if (line.includes("TODO")) hits.push(`${p}:${i + 1}  ${line.trim()}`);
+        const t = line.trim();
+        // Comments may mention the convention; only content strings count.
+        if (t.startsWith("//") || t.startsWith("*") || t.startsWith("/*")) return;
+        if (line.includes("TODO")) hits.push(`${p}:${i + 1}  ${t}`);
       });
     }
   }

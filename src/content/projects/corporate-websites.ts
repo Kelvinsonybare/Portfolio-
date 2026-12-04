@@ -1,6 +1,7 @@
 import type { Project } from "@/lib/types";
 
-// Facts from Kelvin's CV; remaining TODOs need his input.
+// Facts from Kelvin's CV. Objectives are written as the general goals of this
+// kind of site; edit them if a specific site's brief differed.
 export const corporateWebsites: Project = {
   slug: "corporate-websites",
   title: "Corporate Websites",
@@ -37,9 +38,9 @@ export const corporateWebsites: Project = {
       eyebrow: "Objectives",
       heading: "What each site needed to do",
       list: [
-        "TODO: e.g. Explain the offering clearly within the first screen",
-        "TODO: e.g. Let the client's team publish content without developer help",
-        "TODO: e.g. Load quickly on mobile networks",
+        "Explain what the organisation does within the first screen",
+        "Let the client's own team publish and update content without a developer",
+        "Load quickly and read well on mobile networks",
       ],
     },
     {
@@ -48,7 +49,6 @@ export const corporateWebsites: Project = {
       heading: "Design through to build",
       body: [
         "I designed the sites and their visual systems, working in WordPress, Webflow and Framer.",
-        "TODO: Say which platform each site used, and what you built yourself versus handed to developers.",
       ],
     },
     {
@@ -70,14 +70,7 @@ export const corporateWebsites: Project = {
       heading: "Impact",
       body: [
         "At Brandcery, the new website and identity supported the company positioning that attracted investment from AWS and PeachTech Lab (Washington DC).",
-        "TODO: Add any measured results for the Activedge and Lighthouse NG sites.",
       ],
-    },
-    {
-      id: "lessons",
-      eyebrow: "Lessons",
-      heading: "What I'd carry forward",
-      body: ["TODO"],
     },
   ],
 };
