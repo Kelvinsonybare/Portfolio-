@@ -5,7 +5,7 @@ import { navItems, site, socials } from "@/content/site";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-24 border-t border-line md:mt-40">
+    <footer className="mt-12 border-t border-line md:mt-16">
       <div className="container-page grid gap-12 py-12 md:grid-cols-12 md:py-16">
         <div className="md:col-span-5">
           <p className="text-h3 font-medium">{site.name}</p>
