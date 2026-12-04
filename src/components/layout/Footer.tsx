@@ -11,7 +11,7 @@ export function Footer() {
         <div className="md:col-span-5">
           <p className="text-h3 font-medium">{site.name}</p>
           <p className="mt-2 text-muted">{site.role}</p>
-          <LocalClock className="mt-4" />
+          <LocalClock className="mt-4 flex w-fit" />
           <a href={`mailto:${site.email}`} className="mt-6 inline-block text-lead link-underline">
             {site.email}
           </a>

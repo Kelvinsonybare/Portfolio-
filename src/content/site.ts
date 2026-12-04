@@ -147,10 +147,39 @@ export const experience: ExperienceItem[] = [
 export const about = {
   preview:
     "I work where product thinking, visual design and code meet. I like taking a messy problem, finding its structure, and turning it into an interface that feels obvious, then making sure it holds up as a system once it's built.",
+  /** About page headline; words in *asterisks* use the italic accent serif. */
+  headline:
+    "A multidisciplinary creative shaping brands, digital products and web experiences that feel clear, useful and *impossible to ignore.*",
   intro: [
-    "I'm a Product Designer and Design Engineer. My work covers the whole path from an unclear problem to a shipped interface: framing the problem, mapping flows, designing the interface, and building or specifying it so it survives contact with real code.",
-    "Over six years I've designed for fintech and SaaS companies. Today I'm Creative Lead at Activedge Technologies, where I lead product design strategy and a team of designers. Before that I worked across brand identity, web and motion design for agencies and startups, starting as a design intern at CcHub. I also mentor creatives and run design training for teams and volunteers.",
+    "I'm a multidisciplinary creative and digital product professional, working across product design, UI/UX, creative direction, web design and development, and digital strategy. I combine creative thinking, technology and business understanding to turn complex ideas into functional, intuitive, user-centred digital experiences.",
+    "My career grew from visual communication and brand design into product design, UX, web development and digital product innovation. Over six years I've designed for fintech and SaaS companies. Today I'm Creative Lead at Activedge Technologies, where I lead product design strategy and a team of designers. I started as a design intern at CcHub, and I also mentor creatives and run design training for teams and volunteers.",
   ],
+  /** How Kelvin works, in order. */
+  process: [
+    { title: "Understand the problem", body: "Start from what is actually broken, for whom, and why it matters to the business." },
+    { title: "Research user needs", body: "Talk to and observe the people the product serves before deciding anything." },
+    { title: "Map user journeys", body: "Lay out the paths people take, and where they get stuck." },
+    { title: "Wireframe", body: "Find the structure and flow before any visual polish." },
+    { title: "Design the interface", body: "Turn the structure into clear, consistent screens built on a system." },
+    { title: "Prototype", body: "Make it clickable early, so ideas are tested rather than debated." },
+    { title: "Build with developers", body: "Work alongside engineering to bring the solution to life, not hand it over and walk away." },
+  ],
+  expertise: [
+    "Product Design and UI/UX Design",
+    "Creative Direction and Brand Identity",
+    "Web Design and Development",
+    "User Research and Experience Strategy",
+    "Design Systems and Prototyping",
+    "Landing Page Design and Optimisation",
+    "Digital Product Strategy",
+    "Marketing and Visual Communication",
+  ],
+  direction: {
+    interests: ["Fintech", "SaaS", "Digital transformation", "Product engineering"],
+    body: "I want to work with ambitious, collaborative teams where design is treated as a strategic problem-solving tool, not just visual decoration.",
+    ambition:
+      "Long term, I want to help build meaningful digital products that solve real problems, serve real users and create measurable value.",
+  },
   principles: [
     {
       title: "Clarity over decoration",
@@ -168,20 +197,6 @@ export const about = {
       title: "Grounded in the business",
       body: "A beautiful product that misses its goal is still a miss. I keep the user need and the business outcome in the same frame.",
     },
-  ],
-  skills: [
-    "Product design",
-    "UX architecture & user flows",
-    "Interface design",
-    "Prototyping",
-    "Design systems & tokens",
-    "Responsive web design",
-    "Frontend development",
-    "Brand & visual identity",
-    "Web3 product design",
-    "AI-powered product experiences",
-    "Motion design",
-    "Design team leadership",
   ],
   // Source: Kelvin's CV (2026).
   tools: [
