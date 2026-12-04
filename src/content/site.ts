@@ -11,6 +11,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kelvinsonybare.vercel.app",
   location: "Nigeria", // from CV (phone code, university); confirm city if you want it shown
   email: "kelvinsonybare@gmail.com",
+  /** WhatsApp number in international format, digits only (used for wa.me links). */
+  whatsapp: "2348168369544",
   availability: "Open to product design and design engineering roles, and selected freelance projects.", // TODO: confirm
   resume: {
     href: "/resume/kelvin-sonybare-resume.pdf",

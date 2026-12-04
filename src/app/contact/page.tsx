@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, FileText } from "lucide-react";
+import { ArrowUpRight, MessageCircle, FileText } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import { site, socials } from "@/content/site";
 import { CopyEmail } from "@/components/ui/CopyEmail";
@@ -9,10 +9,10 @@ export const metadata = createMetadata({
   path: "/contact",
 });
 
-const inquirySubject = encodeURIComponent("Project inquiry");
-const inquiryBody = encodeURIComponent(
-  "Hi Kelvin,\n\nA bit about the project:\n\nTimeline:\n\nBudget range (optional):\n\nLinks:\n",
-);
+// Opens a WhatsApp chat with a short inquiry template already typed.
+const whatsappInquiry = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+  "Hi Kelvin, I'd like to talk about a project.\n\nA bit about the project:\n\nTimeline:\n\nBudget range (optional):\n\nLinks:",
+)}`;
 
 export default function ContactPage() {
   return (
@@ -37,11 +37,14 @@ export default function ContactPage() {
           </a>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={`mailto:${site.email}?subject=${inquirySubject}&body=${inquiryBody}`}
+              href={whatsappInquiry}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-5 py-3 text-[0.9375rem] font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg"
             >
-              <Mail aria-hidden className="size-4" />
+              <MessageCircle aria-hidden className="size-4" />
               Start a project inquiry
+              <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
             </a>
             <CopyEmail email={site.email} />
           </div>
