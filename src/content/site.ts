@@ -21,10 +21,32 @@ export const site = {
 } as const;
 
 // Only real profiles go here; an unknown URL would ship as a broken link.
-// TODO: add LinkedIn (required by the PDR) and any other profiles.
 export const socials: SocialLink[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/kelvinsonybare/" },
   { label: "Linktree — live projects", href: "https://linktr.ee/bysonybare" },
   { label: "GitHub", href: "https://github.com/Kelvinsonybare" },
+];
+
+/**
+ * Live website projects, as listed on Kelvin's Linktree. Shown as an index on
+ * the Work page. Add or remove URLs here; labels are derived from the domain.
+ */
+export const liveSites: string[] = [
+  "https://payedge.co",
+  "https://activedgetechnologies.com",
+  "https://harmonyedge.ai",
+  "https://pepcodeinc.com",
+  "https://auditme.com.ng",
+  "https://www.owabypepcode.com.ng",
+  "https://securepull.com",
+  "https://edgepathafrica.com",
+  "https://bluetellura.app",
+  "https://folaygroup.com",
+  "https://openfield.com.ng",
+  "https://thewestburylekki.com",
+  "https://dandogodesign.com",
+  "https://dandogofarm.com",
+  "https://poccofoods.com",
 ];
 
 export const navItems = [

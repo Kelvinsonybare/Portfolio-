@@ -16,6 +16,7 @@ export const payedge: Project = {
   timeline: "TODO: e.g. 4 months",
   disciplines: ["Product design", "Brand identity", "Website design", "Design system"],
   tint: "#1f3a2e",
+  liveUrl: "https://payedge.co",
   // cover: { src: "/images/projects/payedge/cover.jpg", alt: "…", width: 2400, height: 1500 },
   // gallery: [{ src: "/images/projects/payedge/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   featured: true,

@@ -13,6 +13,7 @@ export const corporateWebsites: Project = {
   role: "Web Designer",
   disciplines: ["Web design", "Visual identity", "Responsive layouts", "CMS implementation (WordPress, Webflow, Framer)"],
   tint: "#1c2a4a",
+  liveUrl: "https://activedgetechnologies.com",
   // gallery: [{ src: "/images/projects/corporate-websites/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   featured: true,
   order: 3,
@@ -55,7 +56,10 @@ export const corporateWebsites: Project = {
         "Brandcery Groups (2021): designed the corporate website together with a full visual identity system.",
         "Lighthouse NG (2019 — 2020): relaunched a secure, responsive website.",
       ],
-      body: ["TODO: Add screenshots and live links for each site (the liveUrl field and images in /public/images/projects/corporate-websites)."],
+      body: [
+        "More of my live website projects are listed in the Live websites index on the Work page.",
+        "TODO: Add screenshots for each site (images in /public/images/projects/corporate-websites).",
+      ],
       imageLayout: "grid",
     },
     {

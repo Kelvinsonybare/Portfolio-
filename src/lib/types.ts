@@ -101,6 +101,8 @@ export interface Project {
   sections: CaseStudySection[];
   /** Optional live URL for the shipped product. */
   liveUrl?: string;
+  /** Button text for liveUrl; defaults to "Visit live site". */
+  liveLabel?: string;
   /** Optional source-code URL. */
   repoUrl?: string;
   featured?: boolean;

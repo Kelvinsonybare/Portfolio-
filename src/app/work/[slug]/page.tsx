@@ -106,7 +106,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <div className="mt-10 flex flex-wrap gap-3">
             {project.liveUrl && (
               <ButtonLink href={project.liveUrl} icon="external">
-                View live demo
+                {project.liveLabel ?? "Visit live site"}
               </ButtonLink>
             )}
             {project.repoUrl && (

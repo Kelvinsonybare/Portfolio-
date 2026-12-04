@@ -3,6 +3,7 @@ import { getActiveCategories, getProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { WorkFilter } from "@/components/projects/WorkFilter";
 import { ContactCta } from "@/components/sections/ContactCta";
+import { LiveSites } from "@/components/projects/LiveSites";
 
 export const metadata = createMetadata({
   title: "Work",
@@ -34,6 +35,7 @@ export default function WorkPage() {
           }))}
         />
       </section>
+      <LiveSites />
       <ContactCta />
     </>
   );
