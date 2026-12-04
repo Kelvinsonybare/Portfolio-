@@ -4,9 +4,10 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContentText } from "@/components/ui/ContentText";
 
-/** Renders any combination of body copy, list, callout and images. */
+/** Renders any combination of body copy, list, steps, titled items, callout and images. */
 export function CaseStudySection({ section, index }: { section: Section; index: number }) {
-  const { id, eyebrow, heading, body, list, callout, images, imageLayout = "full" } = section;
+  const { id, eyebrow, heading, body, list, items, steps, stepsLabel, highlightLastStep = true, swatches, comparisons, callout, images, imageLayout = "full" } =
+    section;
   const headingId = `section-${id}`;
 
   return (
@@ -36,6 +37,82 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
                 </li>
               ))}
             </ul>
+          )}
+          {items && items.length > 0 && (
+            <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
+              {items.map((item, i) => (
+                <li key={item.title} className="border-t border-line py-5">
+                  <h3 className="flex items-baseline gap-3 text-lg font-medium">
+                    <span className="label text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <ContentText>{item.title}</ContentText>
+                  </h3>
+                  <p className="mt-2 pl-8 text-muted">
+                    <ContentText>{item.body}</ContentText>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {steps && steps.length > 0 && (
+            <div className="mt-10">
+              {stepsLabel && <p className="label mb-4 text-muted">{stepsLabel}</p>}
+              <ol aria-label={stepsLabel} className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                {steps.map((step, i) => (
+                  <li key={step} className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
+                    <span
+                      className={cn(
+                        "rounded-full border px-3.5 py-1.5 text-sm",
+                        highlightLastStep && i === steps.length - 1 ? "border-accent bg-accent text-accent-fg" : "border-line-strong",
+                      )}
+                    >
+                      {step}
+                    </span>
+                    {i < steps.length - 1 && (
+                      <span aria-hidden className="pl-4 text-muted max-sm:rotate-90 sm:pl-0">
+                        →
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {swatches && swatches.length > 0 && (
+            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+              {swatches.map((sw) => (
+                <li key={sw.hex}>
+                  {/* Decorative: the colour is also given as text below. */}
+                  <div aria-hidden className="aspect-[4/3] border border-line" style={{ backgroundColor: sw.hex }} />
+                  <p className="mt-3 font-medium">{sw.name}</p>
+                  <p className="label mt-1 text-muted">{sw.hex}</p>
+                  {sw.use && <p className="mt-1 text-sm text-muted">{sw.use}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
+          {comparisons && comparisons.length > 0 && (
+            <div className="mt-8">
+              <div aria-hidden className="label hidden grid-cols-2 gap-8 pb-3 text-muted sm:grid">
+                <span>Instead of</span>
+                <span className="text-accent">Say</span>
+              </div>
+              <ul className="border-b border-line">
+                {comparisons.map((c) => (
+                  <li key={c.say} className="grid gap-2 border-t border-line py-4 sm:grid-cols-2 sm:gap-8">
+                    <p className="text-muted">
+                      <span aria-hidden className="label mr-2 sm:hidden">Instead of</span>
+                      <span className="sr-only">Instead of: </span>
+                      {c.instead}
+                    </p>
+                    <p>
+                      <span aria-hidden className="label mr-2 text-accent sm:hidden">Say</span>
+                      <span className="sr-only">Say: </span>
+                      {c.say}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           {callout && (
             <blockquote className="mt-10 border-l-2 border-accent pl-6 text-h3 font-medium text-balance">{callout}</blockquote>

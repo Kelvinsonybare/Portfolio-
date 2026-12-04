@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Old URLs for projects that were renamed. Keep these so shared links still work.
+  async redirects() {
+    return [
+      { source: "/work/nigeria-emergency-alert", destination: "/work/safeng", permanent: true },
+      { source: "/work/nigeria-emergency-alert/:path*", destination: "/work/safeng/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

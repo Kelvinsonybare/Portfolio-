@@ -22,6 +22,25 @@ export interface ProjectImage {
  * A case-study section. Every field except `id` and `heading` is optional,
  * so sections can be text-only, list-only, image-only, or any mix.
  */
+/** A titled point, e.g. a feature or a design decision. */
+export interface CaseStudyItem {
+  title: string;
+  body: string;
+}
+
+/** A colour in a brand palette. */
+export interface Swatch {
+  name: string;
+  hex: string;
+  use?: string;
+}
+
+/** A before/after pair, e.g. voice and tone guidance. */
+export interface Comparison {
+  instead: string;
+  say: string;
+}
+
 export interface CaseStudySection {
   id: string;
   heading: string;
@@ -29,6 +48,18 @@ export interface CaseStudySection {
   eyebrow?: string;
   body?: string[];
   list?: string[];
+  /** Titled points laid out as a grid (features, decisions, principles). */
+  items?: CaseStudyItem[];
+  /** An ordered flow shown as connected steps, e.g. a status pipeline. */
+  steps?: string[];
+  /** Label for `steps`, read by screen readers and shown above the flow. */
+  stepsLabel?: string;
+  /** Emphasise the final step as the goal state (default true). */
+  highlightLastStep?: boolean;
+  /** Colour palette shown as swatches. */
+  swatches?: Swatch[];
+  /** "Instead of / Say" rows. */
+  comparisons?: Comparison[];
   /** Pull-quote / highlighted statement */
   callout?: string;
   images?: ProjectImage[];
@@ -48,6 +79,8 @@ export interface Project {
   description: string;
   /** Longer intro paragraph at the top of the case study. */
   intro: string;
+  /** Optional line shown under the case-study title. */
+  subtitle?: string;
   categories: ProjectCategory[];
   year: string;
   role: string;
@@ -56,6 +89,10 @@ export interface Project {
   team?: string;
   timeline?: string;
   disciplines?: string[];
+  /** Technologies used, shown as a fact on the case study. */
+  stack?: string[];
+  /** e.g. "Live prototype", "Shipped", "Concept". */
+  status?: string;
   cover?: ProjectImage;
   /** Extra images shown as a gallery after the case-study sections. */
   gallery?: ProjectImage[];
@@ -64,6 +101,8 @@ export interface Project {
   sections: CaseStudySection[];
   /** Optional live URL for the shipped product. */
   liveUrl?: string;
+  /** Optional source-code URL. */
+  repoUrl?: string;
   featured?: boolean;
   /** Lower numbers appear first. */
   order: number;

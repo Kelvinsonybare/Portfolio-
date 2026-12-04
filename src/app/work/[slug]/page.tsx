@@ -11,6 +11,7 @@ import { CaseStudySection } from "@/components/projects/CaseStudySection";
 import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { ContentText } from "@/components/ui/ContentText";
+import { cn } from "@/lib/utils";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -44,13 +45,16 @@ export default async function CaseStudyPage({ params }: Props) {
   const related = getRelatedProjects(project, 2);
   const next = getAdjacentProject(project);
 
+  // `wide` facts span both columns of the facts grid (long values).
   const facts = [
-    { label: "Role", value: project.role },
+    { label: "Role", value: project.role, wide: true },
     project.client && { label: "Client", value: project.client },
     { label: "Year", value: project.year },
     project.timeline && { label: "Timeline", value: project.timeline },
-    project.team && { label: "Team", value: project.team },
-  ].filter(Boolean) as { label: string; value: string }[];
+    project.status && { label: "Status", value: project.status },
+    project.team && { label: "Team", value: project.team, wide: true },
+    project.stack && { label: "Stack", value: project.stack.join(" · "), wide: true },
+  ].filter(Boolean) as { label: string; value: string; wide?: boolean }[];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -79,12 +83,13 @@ export default async function CaseStudyPage({ params }: Props) {
           ))}
         </p>
         <h1 className="max-w-5xl text-h1 font-medium text-balance">{project.title}</h1>
+        {project.subtitle && <p className="mt-4 max-w-3xl text-h3 text-muted text-balance">{project.subtitle}</p>}
 
         <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:gap-8">
           <p className="text-lead md:col-span-7">{project.intro}</p>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 md:col-span-4 md:col-start-9">
             {facts.map((f) => (
-              <div key={f.label} className="border-t border-line pt-3">
+              <div key={f.label} className={cn("border-t border-line pt-3", f.wide && "col-span-2")}>
                 <dt className="label text-muted">{f.label}</dt>
                 <dd className="mt-1.5"><ContentText>{f.value}</ContentText></dd>
               </div>
@@ -97,11 +102,18 @@ export default async function CaseStudyPage({ params }: Props) {
             )}
           </dl>
         </div>
-        {project.liveUrl && (
-          <div className="mt-10">
-            <ButtonLink href={project.liveUrl} variant="secondary" icon="external">
-              Visit live site
-            </ButtonLink>
+        {(project.liveUrl || project.repoUrl) && (
+          <div className="mt-10 flex flex-wrap gap-3">
+            {project.liveUrl && (
+              <ButtonLink href={project.liveUrl} icon="external">
+                View live demo
+              </ButtonLink>
+            )}
+            {project.repoUrl && (
+              <ButtonLink href={project.repoUrl} variant="secondary" icon="external">
+                View code on GitHub
+              </ButtonLink>
+            )}
           </div>
         )}
       </header>

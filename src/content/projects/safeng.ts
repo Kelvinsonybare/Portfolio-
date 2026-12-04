@@ -1,0 +1,184 @@
+import type { Project } from "@/lib/types";
+
+// Content supplied by Kelvin: his SafeNG project write-up and the SafeNG Brand
+// Guidelines v1.0 (November 2026). Links (live demo, source) are left unset
+// until he provides the URLs; the case study renders without them.
+export const safeng: Project = {
+  slug: "safeng",
+  title: "SafeNG",
+  subtitle: "A community-powered safety awareness platform",
+  description:
+    "A mobile-first safety platform for discovering nearby incidents, submitting community reports, and tracking verification status through a privacy-focused reporting workflow.",
+  intro:
+    "SafeNG is a responsive web application designed to help communities share, discover, and verify safety-related incidents in real time. The platform combines incident reporting, verification workflows, safety updates, and location-based awareness into a single experience that prioritises trust, privacy, and accessibility.",
+  categories: ["Product Design", "Brand Identity", "Web Design"],
+  year: "2026",
+  role: "Product Design · UI/UX Design · Frontend Development",
+  timeline: "Concept MVP",
+  status: "Live prototype",
+  stack: ["HTML", "CSS", "JavaScript", "Responsive design"],
+  disciplines: ["Product thinking", "Interaction design", "Information architecture", "Brand identity", "Frontend development"],
+  tint: "#0B4D2A", // SafeNG Verified Green
+  // liveUrl: "https://…",  // TODO: add the live demo URL
+  // repoUrl: "https://github.com/Kelvinsonybare/…",  // TODO: add the GitHub repository URL
+  // cover: { src: "/images/projects/safeng/cover.jpg", alt: "…", width: 2400, height: 1500 },
+  // gallery: [{ src: "/images/projects/safeng/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
+  featured: true,
+  order: 2,
+  published: true,
+  sections: [
+    {
+      id: "challenge",
+      eyebrow: "The challenge",
+      heading: "Safety information is scattered and hard to trust",
+      body: [
+        "Access to reliable local safety information is often fragmented across social media platforms, messaging groups, and informal community channels. This makes it difficult for people to determine what is happening nearby, whether information is trustworthy, and how serious an incident may be.",
+        "SafeNG was created to explore how a centralised platform could improve situational awareness through structured reporting, transparent verification, and location-based incident discovery.",
+      ],
+      callout: "Building trust in community safety through verified incident reporting and real-time awareness.",
+    },
+    {
+      id: "built",
+      eyebrow: "What I built",
+      heading: "MVP features",
+      items: [
+        {
+          title: "Incident dashboard",
+          body: "Browse nearby incidents with contextual information including location, severity level, report status, and time of submission.",
+        },
+        {
+          title: "Verification workflow",
+          body: "Incidents move through clear trust states, from submission to official confirmation.",
+        },
+        {
+          title: "Interactive incident map",
+          body: "View incident locations using privacy-conscious map visualisations designed to improve awareness without exposing sensitive information.",
+        },
+        {
+          title: "Multi-step reporting",
+          body: "A guided four-step reporting flow that encourages responsible and accurate submissions.",
+        },
+        {
+          title: "Safety updates",
+          body: "Receive important changes and updates as incidents are reviewed and verified.",
+        },
+        {
+          title: "Emergency resources",
+          body: "Access emergency contact information while keeping a clear distinction between community reporting and official emergency response services.",
+        },
+      ],
+      stepsLabel: "Verification states",
+      steps: ["Submitted", "Under review", "Corroborated", "Verified", "Officially confirmed"],
+    },
+    {
+      id: "decisions",
+      eyebrow: "Key design decisions",
+      heading: "Trust, privacy and speed, by design",
+      items: [
+        {
+          title: "Privacy first",
+          body: "Reporter locations are never publicly exposed, and sensitive incidents use approximate location data to protect users and affected communities.",
+        },
+        {
+          title: "Trust through verification",
+          body: "Instead of treating all reports equally, SafeNG introduces visible verification labels that help users understand the reliability of the information being displayed.",
+        },
+        {
+          title: "Mobile-first experience",
+          body: "The interface was designed around mobile usage patterns, with focused navigation, quick-access actions, and streamlined reporting flows.",
+        },
+      ],
+    },
+    {
+      id: "brand",
+      eyebrow: "Brand identity",
+      heading: "Safety is a shared effort",
+      body: [
+        "Every Nigerian deserves to know what is happening around them and to be able to act early. SafeNG connects people, communities and responders through verified reports.",
+        "The identity is documented in a 25-page brand guideline covering strategy, logo, colour, typography, iconography, the map pin system, applications, voice and motion. Four values guide every decision, from the words in an alert to the colour of a pin.",
+      ],
+      items: [
+        { title: "Verified", body: "We check before we confirm. Trust is our product." },
+        { title: "Clear", body: "Plain words. What happened, where, and what to do next." },
+        { title: "Together", body: "Citizens, leaders and responders on the same side." },
+        { title: "Prepared", body: "Calm and early, never panicked and never late." },
+      ],
+      callout: "A safer Nigeria is a stronger Nigeria.",
+    },
+    {
+      id: "mark",
+      eyebrow: "The mark",
+      heading: "A place, a yes, and an alert that travels",
+      body: [
+        "The mark is a map pin that carries a check, with a live-alert badge sitting just outside it. Everything is built on a 120-unit grid, so the mark can be rebuilt exactly.",
+      ],
+      items: [
+        {
+          title: "The pin",
+          body: "Every report belongs to a real place in a real community. Its soft, rounded body feels approachable, not alarming.",
+        },
+        {
+          title: "The check",
+          body: "Verification and reassurance. It answers \"is it safe?\" with a clear yes and marks reports that are confirmed or resolved.",
+        },
+        {
+          title: "The red badge",
+          body: "A live alert, drawn like the notification badge on every phone. It sits off the pin so safety stays the main message and red stays rare.",
+        },
+        { title: "The signal arc", body: "The alert being shared outward, to neighbours and to responders." },
+      ],
+    },
+    {
+      id: "system",
+      eyebrow: "Colour & type",
+      heading: "Green for safety, red only when it matters",
+      body: [
+        "Verified Green and Check Green carry the brand; red appears only for live alerts. Every colour pair was checked against WCAG 2.1 so alerts stay readable on a phone in daylight.",
+        "One typeface does the whole job: Poppins, geometric and round like the pin, and free to embed in apps and on the web.",
+      ],
+      swatches: [
+        { name: "Verified Green", hex: "#0B4D2A", use: "Wordmark, grounds, type" },
+        { name: "Check Green", hex: "#16A34A", use: "The pin, success states" },
+        { name: "Alert Red", hex: "#DC2626", use: "Badge and live alerts only" },
+        { name: "Signal Glow", hex: "#F87171", use: "Badge and arc on dark grounds" },
+        { name: "Mint", hex: "#DCF5E3", use: "Soft grounds, highlights" },
+        { name: "Cloud", hex: "#F4F7F5", use: "Page and app backgrounds" },
+      ],
+      stepsLabel: "Map pin states",
+      highlightLastStep: false,
+      steps: ["Live, unverified: red badge on", "Verified: check, no badge", "Resolved: grey, archived"],
+    },
+    {
+      id: "voice",
+      eyebrow: "Voice & tone",
+      heading: "A calm neighbour who knows the facts",
+      body: [
+        "Say what happened, where, and what to do next. Never guess, never shout. Plain words, short sentences, and the place name first.",
+      ],
+      comparisons: [
+        {
+          instead: "DANGER!!! Armed men on the loose!",
+          say: "Security incident reported near [LOCATION]. Avoid the area if you can.",
+        },
+        {
+          instead: "Report not valid.",
+          say: "We could not confirm this yet. Add a photo or detail to help us check.",
+        },
+        { instead: "Thanks for your submission.", say: "Report sent. Thank you for looking out." },
+        {
+          instead: "Unverified crowd source data.",
+          say: "Awaiting verification. We will tell you when it is confirmed.",
+        },
+      ],
+    },
+    {
+      id: "outcome",
+      eyebrow: "Outcome",
+      heading: "From requirements to a working product",
+      body: [
+        "The project demonstrates my ability to transform a product requirements document into a functional user experience by combining product thinking, interaction design, information architecture, and frontend development.",
+        "SafeNG showcases my approach to designing digital products that address real-world challenges while balancing usability, trust, and privacy.",
+      ],
+    },
+  ],
+};
