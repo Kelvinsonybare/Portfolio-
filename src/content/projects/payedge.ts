@@ -13,7 +13,7 @@ export const payedge: Project = {
   intro:
     "PayEdge is a digital supply chain finance platform built for African businesses. It connects buyers, suppliers and funders to reduce costs, strengthen supply chains and fuel growth. As Creative Lead at Activedge Technologies, I directed its design across the product, the brand and the website.",
   categories: ["Product Design", "Brand Identity", "Web Design"],
-  year: "TODO: Year",
+  year: "2024",
   role: "Design Lead — product, brand and website",
   client: "Activedge Technologies",
   team: "Activedge design team, led by Kelvin",
