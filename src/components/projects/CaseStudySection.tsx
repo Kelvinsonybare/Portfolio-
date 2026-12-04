@@ -124,7 +124,13 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
       </Reveal>
 
       {images && images.length > 0 && (
-        <div className={cn("mt-10 grid gap-4 md:mt-16 md:gap-6", imageLayout === "grid" && "md:grid-cols-2")}>
+        <div
+          className={cn(
+            "mt-10 grid gap-4 md:mt-16 md:gap-6",
+            imageLayout === "grid" && "md:grid-cols-2",
+            imageLayout === "grid-3" && "grid-cols-2 md:grid-cols-3",
+          )}
+        >
           {images.map((img) => (
             <Reveal as="figure" key={img.src}>
               <div className="overflow-hidden bg-surface">
@@ -133,7 +139,13 @@ export function CaseStudySection({ section, index }: { section: Section; index: 
                   alt={img.alt}
                   width={img.width}
                   height={img.height}
-                  sizes={imageLayout === "grid" ? "(min-width: 768px) 50vw, 100vw" : "100vw"}
+                  sizes={
+                    imageLayout === "grid-3"
+                      ? "(min-width: 768px) 33vw, 50vw"
+                      : imageLayout === "grid"
+                        ? "(min-width: 768px) 50vw, 100vw"
+                        : "100vw"
+                  }
                   className="h-auto w-full"
                 />
               </div>

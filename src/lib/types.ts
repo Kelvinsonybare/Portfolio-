@@ -3,6 +3,7 @@ export const PROJECT_CATEGORIES = [
   "Web Design",
   "Design Systems",
   "Brand Identity",
+  "Marketing Design",
   "Web3",
   "AI / Experiments",
 ] as const;
@@ -65,8 +66,8 @@ export interface CaseStudySection {
   /** Attribution shown under the callout, e.g. who said it. */
   calloutCite?: string;
   images?: ProjectImage[];
-  /** "full" = one wide image per row, "grid" = two-up on larger screens */
-  imageLayout?: "full" | "grid";
+  /** "full" = one wide image per row, "grid" = two-up, "grid-3" = three-up (portrait posts) */
+  imageLayout?: "full" | "grid" | "grid-3";
 }
 
 export interface ProjectFact {

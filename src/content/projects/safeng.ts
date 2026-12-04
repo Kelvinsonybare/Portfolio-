@@ -22,7 +22,12 @@ export const safeng: Project = {
   // liveUrl: "https://…",  // TODO: add the live demo URL
   liveLabel: "View live demo",
   // repoUrl: "https://github.com/Kelvinsonybare/…",  // TODO: add the GitHub repository URL
-  // cover: { src: "/images/projects/safeng/cover.jpg", alt: "…", width: 2400, height: 1500 },
+  cover: {
+    src: "/images/projects/safeng/cover.jpg",
+    alt: "The SafeNG home screen: “Know what's happening. Stay one step ahead.” beside a live safety overview map, with nearby incidents and an emergency contacts panel below.",
+    width: 2400,
+    height: 1500,
+  },
   // gallery: [{ src: "/images/projects/safeng/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   featured: true,
   order: 2,

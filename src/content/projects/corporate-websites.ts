@@ -1,7 +1,6 @@
 import type { Project } from "@/lib/types";
 
-// Draft case study. Framing is generic to the domain; every factual claim about
-// Kelvin's work, decisions and results is marked TODO and must come from him.
+// Facts from Kelvin's CV; remaining TODOs need his input.
 export const corporateWebsites: Project = {
   slug: "corporate-websites",
   title: "Corporate Websites",
@@ -14,9 +13,14 @@ export const corporateWebsites: Project = {
   disciplines: ["Web design", "Visual identity", "Responsive layouts", "CMS implementation (WordPress, Webflow, Framer)"],
   tint: "#1c2a4a",
   liveUrl: "https://activedgetechnologies.com",
-  // gallery: [{ src: "/images/projects/corporate-websites/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
+  cover: {
+    src: "/images/projects/corporate-websites/activedge.jpg",
+    alt: "The ActivEdge Technologies homepage: “Africa's Innovation Partner. Trusted by Enterprises. Powered by People”, with company stats and client logos.",
+    width: 2400,
+    height: 1500,
+  },
   featured: true,
-  order: 3,
+  order: 4,
   published: true,
   sections: [
     {
@@ -58,9 +62,7 @@ export const corporateWebsites: Project = {
       ],
       body: [
         "More of my live website projects are listed in the Live websites index on the Work page.",
-        "TODO: Add screenshots for each site (images in /public/images/projects/corporate-websites).",
       ],
-      imageLayout: "grid",
     },
     {
       id: "outcomes",
