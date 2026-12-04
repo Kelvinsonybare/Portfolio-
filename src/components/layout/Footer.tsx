@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { navItems, site, socials } from "@/content/site";
+import { LocalClock } from "@/components/ui/LocalClock";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -10,6 +11,7 @@ export function Footer() {
         <div className="md:col-span-5">
           <p className="text-h3 font-medium">{site.name}</p>
           <p className="mt-2 text-muted">{site.role}</p>
+          <LocalClock className="mt-4" />
           <a href={`mailto:${site.email}`} className="mt-6 inline-block text-lead link-underline">
             {site.email}
           </a>

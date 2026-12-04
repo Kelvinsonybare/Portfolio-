@@ -2,6 +2,7 @@ import { hero, site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroVisual } from "./HeroVisual";
 import { GrainGlow } from "@/components/ui/GrainGlow";
+import { LocalClock } from "@/components/ui/LocalClock";
 
 export function Hero() {
   return (
@@ -17,6 +18,7 @@ export function Hero() {
           </span>
           {site.role}
         </span>
+        <LocalClock className="sm:ml-auto" />
       </div>
 
       <div className="grid items-end gap-12 lg:grid-cols-12">

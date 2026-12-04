@@ -9,7 +9,9 @@ export const site = {
   role: "Product Designer & Design Engineer",
   /** Canonical URL. Override per environment with NEXT_PUBLIC_SITE_URL. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kelvinsonybare.vercel.app",
-  location: "Nigeria", // from CV (phone code, university); confirm city if you want it shown
+  location: "Lagos, Nigeria",
+  /** City and IANA time zone for the live local clock. */
+  clock: { city: "Lagos", timeZone: "Africa/Lagos" },
   email: "kelvinsonybare@gmail.com",
   /** WhatsApp number in international format, digits only (used for wa.me links). */
   whatsapp: "2348168369544",
