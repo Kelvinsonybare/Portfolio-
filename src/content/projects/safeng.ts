@@ -1,8 +1,8 @@
 import type { Project } from "@/lib/types";
 
 // Content supplied by Kelvin: his SafeNG project write-up and the SafeNG Brand
-// Guidelines v1.0 (November 2026), which he designed. Links (live demo, source) are left unset
-// until he provides the URLs; the case study renders without them.
+// Guidelines v1.0 (November 2026), which he designed. Source link left unset
+// until he provides it.
 export const safeng: Project = {
   slug: "safeng",
   title: "SafeNG",
@@ -19,7 +19,7 @@ export const safeng: Project = {
   stack: ["HTML", "CSS", "JavaScript", "Responsive design"],
   disciplines: ["Product thinking", "Interaction design", "Information architecture", "Brand identity", "Frontend development"],
   tint: "#0B4D2A", // SafeNG Verified Green
-  // liveUrl: "https://…",  // TODO: add the live demo URL
+  liveUrl: "https://safeng.vercel.app",
   liveLabel: "View live demo",
   // repoUrl: "https://github.com/Kelvinsonybare/…",  // TODO: add the GitHub repository URL
   cover: {

@@ -33,7 +33,7 @@ export const kora: Project = {
     1250,
   ),
   featured: true,
-  order: 3,
+  order: 4,
   published: true,
   sections: [
     {
