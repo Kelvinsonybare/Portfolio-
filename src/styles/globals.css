@@ -47,6 +47,7 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
 
   /* Editorial type scale (fluid) */
   --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem);
@@ -159,6 +160,102 @@ body::after {
   60% { transform: translate(-2%, -1%); }
   80% { transform: translate(3%, 3%); }
   100% { transform: translate(0, 0); }
+}
+
+/* Italic serif accent words inside sans headlines. */
+.accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  /* optically match the sans cap height */
+  font-size: 1.08em;
+  line-height: 1;
+}
+
+/* Grainy gradient glow: warm light rising from the bottom of a section, with
+   film grain and a faint grid living only inside the light. */
+.grain-glow {
+  position: absolute;
+  pointer-events: none;
+  inset: auto -10% 0 -10%;
+  height: 135%;
+  z-index: -1;
+  opacity: var(--glow-strength, 0.85);
+}
+:root:not([data-theme="dark"]) .grain-glow {
+  --glow-strength: 0.55;
+}
+.grain-glow__light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(38% 62% at var(--glow-x, 35%) 100%, #ffd36b 0%, #ff8a1f 24%, #f0461b 48%, rgb(200 30 10 / 0.55) 68%, transparent 84%);
+  filter: blur(18px);
+  transform-origin: var(--glow-x, 35%) 100%;
+  animation: glow-breathe 9s ease-in-out infinite alternate;
+}
+.grain-glow__grain,
+.grain-glow__grid {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: radial-gradient(40% 64% at var(--glow-x, 35%) 100%, #000 0%, #000 55%, transparent 82%);
+  mask-image: radial-gradient(40% 64% at var(--glow-x, 35%) 100%, #000 0%, #000 55%, transparent 82%);
+}
+.grain-glow__grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+}
+.grain-glow__grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+@keyframes glow-breathe {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.07) translateY(-2%); }
+}
+
+/* Large circular arrow button. */
+.circle-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(6.5rem, 5rem + 5vw, 9.5rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.5s var(--ease-out-expo), border-color 0.5s var(--ease-out-expo);
+}
+.circle-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fg);
+  transform: scale(0);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.circle-cta:hover::before,
+.circle-cta:focus-visible::before {
+  transform: scale(1);
+}
+.circle-cta:hover,
+.circle-cta:focus-visible {
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.circle-cta svg {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.circle-cta:hover svg {
+  transform: rotate(45deg);
 }
 
 /* Slow-drifting accent glow behind the hero. */
@@ -373,6 +470,7 @@ body::after {
   }
   body::after,
   .hero-glow,
+  .grain-glow__light,
   .marquee-track,
   .scroll-zoom {
     animation: none !important;

@@ -3,6 +3,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { accent } from "@/lib/accent";
 
 export function SelectedWork() {
   const projects = getFeaturedProjects(6);
@@ -14,7 +15,7 @@ export function SelectedWork() {
         index="01"
         eyebrow="Selected work"
         id="work-heading"
-        title="Products, systems and sites — each solving a different kind of problem."
+        title={accent("Products, systems and sites — each solving a *different* kind of problem.")}
         action={
           <ButtonLink href="/work" variant="ghost" className="shrink-0">
             All projects

@@ -57,7 +57,7 @@ export const navItems = [
 ] as const;
 
 export const hero = {
-  headline: "Designing digital experiences that make complex things feel simple.",
+  headline: "Designing digital experiences that make complex things *feel simple.*",
   intro:
     "I'm Kelvin Sonybare, a Product Designer and Design Engineer focused on creating intuitive digital products, thoughtful interfaces, and scalable design systems.",
   primaryCta: { label: "Explore my work", href: "/work" },
@@ -197,7 +197,7 @@ export const about = {
 };
 
 export const contactCta = {
-  headline: "Have a good problem to solve?",
+  headline: "Have a good problem to *solve?*",
   body: "I'm always interested in meaningful products, thoughtful collaborations, and opportunities to create better digital experiences.",
   cta: "Get in touch",
 };

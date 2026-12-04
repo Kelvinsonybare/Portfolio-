@@ -1,6 +1,7 @@
 import { capabilities } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { accent } from "@/lib/accent";
 
 export function Capabilities() {
   return (
@@ -9,7 +10,7 @@ export function Capabilities() {
         index="02"
         eyebrow="Capabilities"
         id="capabilities-heading"
-        title="From the first question to the last pixel in production."
+        title={accent("From the first question to the last pixel in *production.*")}
       />
       <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {capabilities.map((group, i) => (

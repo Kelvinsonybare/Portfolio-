@@ -1,33 +1,34 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { contactCta, site } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { GrainGlow } from "@/components/ui/GrainGlow";
+import { accent } from "@/lib/accent";
 
 export function ContactCta() {
   return (
-    <section aria-labelledby="contact-cta-heading" className="container-page pt-16 md:pt-24">
-      <Reveal className="border-t border-fg pt-10 md:pt-16">
-        <div className="grid gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <h2 id="contact-cta-heading" className="text-display font-medium text-balance">
-              {contactCta.headline}
-            </h2>
-            <p className="mt-6 max-w-xl text-lead text-muted">{contactCta.body}</p>
+    <section aria-labelledby="contact-cta-heading" className="relative isolate mt-16 overflow-hidden md:mt-24">
+      <GrainGlow x="22%" />
+      <div className="container-page pb-28 pt-16 md:pb-44 md:pt-24">
+        <Reveal className="rule-draw pt-10 md:pt-16">
+          <div className="grid gap-12 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-8">
+              <h2 id="contact-cta-heading" className="text-display font-medium text-balance">
+                {accent(contactCta.headline)}
+              </h2>
+              <p className="mt-6 max-w-xl text-lead text-fg/85">{contactCta.body}</p>
+              <a href={`mailto:${site.email}`} className="mt-6 inline-block text-fg link-underline">
+                {site.email}
+              </a>
+            </div>
+            <div className="flex md:col-span-4 md:justify-end">
+              <Link href="/contact" className="circle-cta shine text-fg" aria-label={contactCta.cta}>
+                <ArrowUpRight aria-hidden className="size-10 md:size-12" strokeWidth={1.25} />
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-col gap-4 md:col-span-4 md:items-end">
-            <Link
-              href="/contact"
-              className="shine group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-lg font-medium text-accent-fg transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
-            >
-              {contactCta.cta}
-              <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-            <a href={`mailto:${site.email}`} className="text-muted link-underline">
-              {site.email}
-            </a>
-          </div>
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
     </section>
   );
 }

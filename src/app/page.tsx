@@ -1,6 +1,8 @@
 import { createMetadata } from "@/lib/metadata";
 import { Hero } from "@/components/sections/Hero";
-import { Marquee } from "@/components/sections/Marquee";
+import { DisciplineRows } from "@/components/sections/DisciplineRows";
+import { marquee } from "@/content/site";
+import { getProjects } from "@/lib/projects";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { Experience } from "@/components/sections/Experience";
@@ -13,7 +15,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Marquee />
+      <DisciplineRows
+        disciplines={marquee}
+        thumbs={getProjects()
+          .filter((p) => p.cover)
+          .map((p) => ({ src: p.cover!.src, alt: "" }))}
+      />
       <SelectedWork />
       <Capabilities />
       <Experience />

@@ -2,6 +2,7 @@ import { experience, site } from "@/content/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContentText } from "@/components/ui/ContentText";
+import { accent } from "@/lib/accent";
 
 interface ExperienceProps {
   index?: string;
@@ -15,7 +16,7 @@ export function Experience({ index = "03", showResume = true }: ExperienceProps)
         index={index}
         eyebrow="Experience"
         id="experience-heading"
-        title="Where I've done the work."
+        title={accent("Where I've done the *work.*")}
         action={
           showResume ? (
             <ButtonLink href={site.resume.href} download={site.resume.filename} variant="secondary" icon="download" className="shrink-0">
