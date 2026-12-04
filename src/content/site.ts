@@ -39,6 +39,7 @@ export const liveSites: string[] = [
   "https://payedge.co",
   "https://activedgetechnologies.com",
   "https://cedgetechnologies.com",
+  "https://www.ploutospage.com",
   "https://harmonyedge.ai",
   "https://pepcodeinc.com",
   "https://auditme.com.ng",
