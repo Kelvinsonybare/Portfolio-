@@ -2,7 +2,8 @@ import type { Project } from "@/lib/types";
 
 // Source: Kelvin's "Project ZACCH — Brand Style" guidelines PDF (July 2026).
 // Colour hex values were sampled from the rendered colour-system page; the
-// guide names the colours but gives no codes.
+// guide names the colours but gives no codes. The product section uses the
+// live platform at zacch.com.ng (read December 2026).
 const img = (name: string, alt: string, width = 1800, height = 1012, caption?: string) => ({
   src: `/images/projects/zacch/${name}.jpg`,
   alt,
@@ -22,7 +23,8 @@ export const zacch: Project = {
   categories: ["Brand Identity"],
   year: "2026",
   role: "Brand designer — logo, identity and guidelines",
-  status: "Brand guidelines",
+  status: "Live",
+  liveUrl: "https://www.zacch.com.ng",
   disciplines: ["Logo design", "Brand identity", "Brand guidelines", "Mockups"],
   tint: "#0A0A0A",
   cover: img(
@@ -86,6 +88,29 @@ export const zacch: Project = {
         img(
           "colour-system",
           "The ZACCH colour system page: the logo in four colour combinations on white, black and gold.",
+        ),
+      ],
+    },
+    {
+      id: "product",
+      eyebrow: "In the product",
+      heading: "The brand at work on a live tax platform",
+      body: [
+        "The identity now runs the live ZACCH platform: gold calls to action on deep charcoal, the Z symbol in the header and a dashboard that keeps filings, deadlines and compliance in one view.",
+        "ZACCH helps Nigerian businesses file PAYE, withholding tax, direct assessment, companies' income tax, VAT and levies in one place, with every rate and formula built in so there are no manual calculations.",
+      ],
+      images: [
+        img(
+          "website-hero",
+          "The zacch.com.ng homepage: “We make filing your taxes fast, easy, and 100% accurate.” beside a dark tax dashboard showing filed, upcoming, score and pending figures.",
+          2000,
+          1250,
+        ),
+        img(
+          "website-modules",
+          "The “Choose your module” section: nine cards for PAYE, withholding tax, direct assessment, companies' income tax, VAT, transfer pricing, annual returns, tax audit support and tax consultants.",
+          1800,
+          2502,
         ),
       ],
     },
