@@ -83,6 +83,7 @@ export const ploutos: Project = {
       body: [
         "Behind both products are two software engines Ploutos Page built: Pepcode, the bookkeeping engine that records, reconciles and reports, and AuditMe, the audit engine for certified, bank-ready accounts. Customers never need to learn them; the team uses them to do the work.",
         "The site shows this as a simple diagram, with the two products sitting on top of the two engines, so trust in the technology is visible without technical jargon.",
+        "Each part of the family has its own website too: see the OWA, Pepcode and AuditMe case studies.",
       ],
       images: [img("technology", "The technology section on navy: OWA and MedBooks cards connected down to Pepcode, the bookkeeping engine, and AuditMe, the audit engine.")],
     },
