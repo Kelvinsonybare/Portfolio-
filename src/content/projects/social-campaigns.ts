@@ -30,7 +30,7 @@ export const socialCampaigns: Project = {
     height: 1500,
   },
   featured: true,
-  order: 7,
+  order: 9,
   published: true,
   sections: [
     {

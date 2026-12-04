@@ -34,7 +34,7 @@ export const cedge: Project = {
     1500,
   ),
   featured: true,
-  order: 6,
+  order: 8,
   published: true,
   sections: [
     {

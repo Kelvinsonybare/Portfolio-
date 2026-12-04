@@ -34,7 +34,7 @@ export const uiDesign: Project = {
     1500,
   ),
   featured: true,
-  order: 8,
+  order: 10,
   published: true,
   sections: [
     {

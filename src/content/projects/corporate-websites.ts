@@ -20,7 +20,7 @@ export const corporateWebsites: Project = {
     height: 1500,
   },
   featured: false,
-  order: 9,
+  order: 11,
   published: true,
   sections: [
     {

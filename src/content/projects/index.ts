@@ -7,10 +7,12 @@ import { movex } from "./movex";
 import { cedge } from "./cedge";
 import { uiDesign } from "./ui-design";
 import { zacch } from "./zacch";
+import { citf } from "./citf";
+import { maritama } from "./maritama";
 import { socialCampaigns } from "./social-campaigns";
 
 /**
  * To add a project: copy one of the files in this folder, edit it, and add it
  * to this array. Set `published: false` to keep a draft off the site.
  */
-export const allProjects: Project[] = [payedge, safeng, movex, kora, zacch, cedge, uiDesign, corporateWebsites, socialCampaigns];
+export const allProjects: Project[] = [payedge, safeng, movex, kora, zacch, citf, maritama, cedge, uiDesign, corporateWebsites, socialCampaigns];
