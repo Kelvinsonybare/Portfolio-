@@ -11,10 +11,12 @@ import { citf } from "./citf";
 import { maritama } from "./maritama";
 import { bluetellura } from "./bluetellura";
 import { openfield } from "./openfield";
+import { obinnaIke } from "./obinna-ike";
+import { carone } from "./carone";
 import { socialCampaigns } from "./social-campaigns";
 
 /**
  * To add a project: copy one of the files in this folder, edit it, and add it
  * to this array. Set `published: false` to keep a draft off the site.
  */
-export const allProjects: Project[] = [payedge, safeng, movex, kora, zacch, citf, maritama, bluetellura, openfield, cedge, uiDesign, corporateWebsites, socialCampaigns];
+export const allProjects: Project[] = [payedge, safeng, movex, kora, zacch, citf, maritama, bluetellura, openfield, obinnaIke, carone, cedge, uiDesign, corporateWebsites, socialCampaigns];

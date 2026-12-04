@@ -1,7 +1,8 @@
 import type { Project } from "@/lib/types";
 
 // Source: the live site cedgetechnologies.com (read December 2026) and the
-// hero banner Kelvin supplied. Only CEDGE's own content is used; leftover
+// hero banner Kelvin supplied, plus his "CuttingEdge Technologies Branding V2"
+// logo PDF (December 2026). Logo meaning describes the mark as drawn; confirm with Kelvin. Only CEDGE's own content is used; leftover
 // template text on the live site is not quoted.
 const img = (name: string, alt: string, width: number, height: number, caption?: string) => ({
   src: `/images/projects/cedge/${name}.jpg`,
@@ -14,17 +15,17 @@ const img = (name: string, alt: string, width: number, height: number, caption?:
 export const cedge: Project = {
   slug: "cutting-edge-technologies",
   title: "CuttingEdge Technologies",
-  subtitle: "Engineering the infrastructure behind modern business",
+  subtitle: "Logo and website for an enterprise infrastructure company",
   description:
-    "Website design for Cutting Edge Techlabs, an enterprise infrastructure and technology solutions company.",
+    "Logo and website for Cutting Edge Techlabs, an enterprise infrastructure and technology solutions company.",
   intro:
-    "Cutting Edge Techlabs Limited helps organisations design, modernise, secure, integrate and manage the environments behind mission-critical operations. The website had to make deep infrastructure expertise feel clear and credible to enterprise buyers.",
-  categories: ["Web Design"],
+    "Cutting Edge Techlabs Limited helps organisations design, modernise, secure, integrate and manage the environments behind mission-critical operations. I designed the logo and the website, which had to make deep infrastructure expertise feel clear and credible to enterprise buyers.",
+  categories: ["Brand Identity", "Web Design"],
   year: "2026",
-  role: "Web design",
+  role: "Brand and web designer — logo and website",
   client: "Cutting Edge Techlabs Limited",
   status: "Live",
-  disciplines: ["Website design", "Information architecture", "Visual design"],
+  disciplines: ["Logo design", "Website design", "Information architecture", "Visual design"],
   tint: "#0B4F55",
   liveUrl: "https://cedgetechnologies.com",
   cover: img(
@@ -34,7 +35,7 @@ export const cedge: Project = {
     1500,
   ),
   featured: true,
-  order: 10,
+  order: 12,
   published: true,
   sections: [
     {
@@ -46,6 +47,36 @@ export const cedge: Project = {
         "The site needed to lead with a single confident idea, then let technical buyers find the depth they need.",
       ],
       callout: "Engineering the infrastructure behind modern business.",
+    },
+    {
+      id: "logo",
+      eyebrow: "The logo",
+      heading: "A foundation, and a way up",
+      body: [
+        "The symbol is a solid hexagon, the strongest and most efficient shape in engineering, with an upward arrow cut through its centre. It reads as a building block of infrastructure and as forward movement: a stable base that helps businesses grow.",
+        "A compact two-line wordmark sits beside it. The mark holds up in one colour, reversed out of deep teal, lime or coral, and in lime green on white, so it works on screens, signage and print.",
+      ],
+      images: [img("logo-hero", "The CuttingEdge Technologies logo in white on deep teal: a hexagon with an upward arrow cut through it, beside the two-line wordmark.", 1800, 1125)],
+    },
+    {
+      id: "logo-system",
+      eyebrow: "Logo system",
+      heading: "Six colourways, one mark",
+      swatches: [
+        { name: "Deep Teal", hex: "#043B3E", use: "Primary ground and logo" },
+        { name: "Teal", hex: "#035259", use: "Secondary ground" },
+        { name: "Lime", hex: "#96C93C", use: "Accent and calls to action" },
+        { name: "Coral", hex: "#F5927B", use: "Warm accent" },
+      ],
+      imageLayout: "grid-3",
+      images: [
+        img("logo-white", "The CuttingEdge logo in deep teal on white.", 900, 900),
+        img("logo-deep-teal", "The white CuttingEdge logo on deep teal.", 900, 900),
+        img("logo-green-on-white", "The CuttingEdge logo with a lime symbol on white.", 900, 900),
+        img("logo-on-green", "The white CuttingEdge logo on lime green.", 900, 900),
+        img("logo-teal", "The white CuttingEdge logo on teal.", 900, 900),
+        img("logo-coral", "The white CuttingEdge logo on coral.", 900, 900),
+      ],
     },
     {
       id: "structure",
