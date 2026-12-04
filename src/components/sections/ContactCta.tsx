@@ -17,7 +17,7 @@ export function ContactCta() {
           <div className="flex flex-col gap-4 md:col-span-4 md:items-end">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-lg font-medium text-accent-fg transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+              className="shine group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-lg font-medium text-accent-fg transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
             >
               {contactCta.cta}
               <ArrowRight aria-hidden className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
