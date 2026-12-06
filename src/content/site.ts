@@ -46,6 +46,7 @@ export const liveSites: string[] = [
   "https://www.owabypepcode.com.ng",
   "https://securepull.com",
   "https://edgepathafrica.com",
+  "https://kelvinsonybare-learnable.vercel.app",
   "https://bluetellura.app",
   "https://folaygroup.com",
   "https://openfield.com.ng",
