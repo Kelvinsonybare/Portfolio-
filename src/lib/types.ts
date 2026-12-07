@@ -85,6 +85,16 @@ export interface ProjectFilm {
   caption?: string;
 }
 
+/** A short muted clip that loops while on screen, e.g. a logo intro. */
+export interface ProjectLoop {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  description: string;
+  caption?: string;
+}
+
 export interface ProjectFact {
   label: string;
   value: string;
@@ -114,6 +124,8 @@ export interface Project {
   cover?: ProjectImage;
   /** Brand film shown instead of the cover at the top of the case study. */
   film?: ProjectFilm;
+  /** Short motion loops shown under the film, e.g. the logo intro. */
+  loops?: ProjectLoop[];
   /** Link to an interactive motion-system page, e.g. "/motion/safeng". */
   motionUrl?: string;
   /** Extra images shown as a gallery after the case-study sections. */

@@ -38,6 +38,17 @@ export const safeng: Project = {
       "“See it. Report it.” A SafeNG pin drops and its check draws in, verified reports land on a city map, a live alert turns green once verified, and the film closes on the SafeNG logo and “A safer Nigeria is a stronger Nigeria.”",
     caption: "Brand film · 16 s · 4:5 · sound on",
   },
+  loops: [
+    {
+      src: "/videos/safeng-logo-intro.mp4",
+      poster: "/videos/safeng-logo-intro.jpg",
+      width: 1920,
+      height: 1080,
+      description:
+        "SafeNG logo intro: the pin drops, its check draws in, the red badge pops and the signal arc fades in, then “SafeNG” and the line “A safer Nigeria is a stronger Nigeria.” rise in on Verified Green.",
+      caption: "Logo intro · 4.2 s · the 800 ms confirm sequence, then the name",
+    },
+  ],
   motionUrl: "/motion/safeng",
   featured: true,
   order: 2,

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import { getAdjacentProject, getProjectBySlug, getProjects, getRelatedProjects } from "@/lib/projects";
 import { ProjectFilm } from "@/components/projects/ProjectFilm";
+import { ProjectLoop } from "@/components/projects/ProjectLoop";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CaseStudySection } from "@/components/projects/CaseStudySection";
@@ -125,6 +126,13 @@ export default async function CaseStudyPage({ params }: Props) {
           <ProjectFilm film={project.film} title={project.title} tint={project.tint} />
         ) : (
           <ProjectCover project={project} priority zoomOnScroll sizes="(min-width: 1408px) 1328px, 100vw" />
+        )}
+        {project.loops && project.loops.length > 0 && (
+          <div className={project.loops.length > 1 ? "mt-6 grid gap-6 md:grid-cols-2" : "mt-6"}>
+            {project.loops.map((l) => (
+              <ProjectLoop key={l.src} loop={l} />
+            ))}
+          </div>
         )}
         {project.motionUrl && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">

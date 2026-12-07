@@ -45,6 +45,17 @@ export const learnable: Project = {
       "“Every child can learn. At their own pace.” Sunny appears on a warm sun, the four kinds of learning arrive one by one, a letters activity plays with a gentle hint, and the film closes on the LearnAble logo and palette.",
     caption: "Brand film · 16 s · 4:5 · sound on",
   },
+  loops: [
+    {
+      src: "/videos/learnable-logo-intro.mp4",
+      poster: "/videos/learnable-logo-intro.jpg",
+      width: 1920,
+      height: 1080,
+      description:
+        "LearnAble logo intro: Sunny’s face rises, the sprout grows leaf by leaf, “Learn” and “Able” rise, Sunny cheers and the sprout waves once, then the line “Every child can learn. At their own pace.” appears.",
+      caption: "Logo intro · 4.6 s · the sprout grows, then the name",
+    },
+  ],
   motionUrl: "/motion/learnable",
   featured: true,
   order: 2.5,
