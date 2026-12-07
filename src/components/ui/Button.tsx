@@ -7,6 +7,8 @@ type Variant = "primary" | "secondary" | "ghost";
 type Icon = "arrow" | "external" | "download" | "none";
 
 interface ButtonLinkProps extends Omit<ComponentProps<"a">, "href"> {
+  /** Use a plain <a> (full page load), e.g. for static HTML pages in /public. */
+  native?: boolean;
   href: string;
   variant?: Variant;
   icon?: Icon;
@@ -28,7 +30,7 @@ const icons = {
   download: Download,
 } as const;
 
-export function ButtonLink({ href, variant = "primary", icon = "arrow", className, children, ...rest }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = "primary", icon = "arrow", className, children, native, ...rest }: ButtonLinkProps) {
   const IconCmp = icon === "none" ? null : icons[icon];
   const content = (
     <>
@@ -48,7 +50,7 @@ export function ButtonLink({ href, variant = "primary", icon = "arrow", classNam
   );
   const classes = cn(base, variants[variant], className);
 
-  if (isExternal(href) || href.startsWith("mailto:") || rest.download !== undefined) {
+  if (native || isExternal(href) || href.startsWith("mailto:") || rest.download !== undefined) {
     const ext = isExternal(href);
     return (
       <a href={href} className={classes} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...rest}>

@@ -29,6 +29,16 @@ export const safeng: Project = {
     height: 1500,
   },
   // gallery: [{ src: "/images/projects/safeng/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
+  film: {
+    src: "/videos/safeng-film.mp4",
+    poster: "/videos/safeng-film.jpg",
+    width: 1080,
+    height: 1350,
+    description:
+      "“See it. Report it.” A SafeNG pin drops and its check draws in, verified reports land on a city map, a live alert turns green once verified, and the film closes on the SafeNG logo and “A safer Nigeria is a stronger Nigeria.”",
+    caption: "Brand film · 16 s · 4:5 · sound on",
+  },
+  motionUrl: "/motion/safeng",
   featured: true,
   order: 2,
   published: true,

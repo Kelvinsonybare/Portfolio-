@@ -36,6 +36,16 @@ export const learnable: Project = {
     2400,
     1500,
   ),
+  film: {
+    src: "/videos/learnable-film.mp4",
+    poster: "/videos/learnable-film.jpg",
+    width: 1080,
+    height: 1350,
+    description:
+      "“Every child can learn. At their own pace.” Sunny appears on a warm sun, the four kinds of learning arrive one by one, a letters activity plays with a gentle hint, and the film closes on the LearnAble logo and palette.",
+    caption: "Brand film · 16 s · 4:5 · sound on",
+  },
+  motionUrl: "/motion/learnable",
   featured: true,
   order: 2.5,
   published: true,

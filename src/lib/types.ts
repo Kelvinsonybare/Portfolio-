@@ -71,6 +71,20 @@ export interface CaseStudySection {
   imageLayout?: "full" | "grid" | "grid-3" | "carousel";
 }
 
+/** A short brand film shown at the top of a case study, with a play button. */
+export interface ProjectFilm {
+  /** Path under /public, e.g. "/videos/safeng-film.mp4" */
+  src: string;
+  /** Still frame shown before the video plays. */
+  poster: string;
+  width: number;
+  height: number;
+  /** Accessible description of what the film shows. */
+  description: string;
+  /** Short caption under the film, e.g. "Brand film · 16 s · sound on". */
+  caption?: string;
+}
+
 export interface ProjectFact {
   label: string;
   value: string;
@@ -98,6 +112,10 @@ export interface Project {
   /** e.g. "Live prototype", "Shipped", "Concept". */
   status?: string;
   cover?: ProjectImage;
+  /** Brand film shown instead of the cover at the top of the case study. */
+  film?: ProjectFilm;
+  /** Link to an interactive motion-system page, e.g. "/motion/safeng". */
+  motionUrl?: string;
   /** Extra images shown as a gallery after the case-study sections. */
   gallery?: ProjectImage[];
   /** Colour used by the generated cover when no image is provided. */

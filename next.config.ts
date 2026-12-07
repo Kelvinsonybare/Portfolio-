@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
       { source: "/work/nigeria-emergency-alert/:path*", destination: "/work/safeng/:path*", permanent: true },
     ];
   },
+  // Interactive motion-system pages live in /public/motion as standalone HTML.
+  async rewrites() {
+    return [{ source: "/motion/:name", destination: "/motion/:name.html" }];
+  },
   async headers() {
     return [
       {

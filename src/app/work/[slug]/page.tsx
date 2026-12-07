@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import { getAdjacentProject, getProjectBySlug, getProjects, getRelatedProjects } from "@/lib/projects";
+import { ProjectFilm } from "@/components/projects/ProjectFilm";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CaseStudySection } from "@/components/projects/CaseStudySection";
@@ -120,7 +121,21 @@ export default async function CaseStudyPage({ params }: Props) {
       </header>
 
       <div className="container-page">
-        <ProjectCover project={project} priority zoomOnScroll sizes="(min-width: 1408px) 1328px, 100vw" />
+        {project.film ? (
+          <ProjectFilm film={project.film} title={project.title} tint={project.tint} />
+        ) : (
+          <ProjectCover project={project} priority zoomOnScroll sizes="(min-width: 1408px) 1328px, 100vw" />
+        )}
+        {project.motionUrl && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+            <p className="max-w-xl text-muted">
+              The film is the summary. The motion system behind it, with its tokens, timings and rules, is live and interactive.
+            </p>
+            <ButtonLink href={project.motionUrl} variant="secondary" native>
+              Explore the live motion system
+            </ButtonLink>
+          </div>
+        )}
       </div>
 
       <div className="container-page">

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeNG Motion System · Kelvin Sonybare</title>
+<meta name="description" content="The interactive motion system for the SafeNG brand identity, by Kelvin Sonybare.">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work-calm: a public safety brand that reassures, never alarms
+   IDEA the SafeNG map itself: pins, grid and alert cards behaving exactly as they will in the app
+   PICTURE a live city map where reports drop in, get verified and resolve, beside a timed step log
+   COLOUR Verified Green ground, Cloud and white below, Check Green for success, Alert Red only on live badges
+   TYPE Poppins throughout (brand guide)
+   LAYOUT first screen green: title over map (left) and log (right); scrubber, report flow, campaign, tokens below; stacks under 820px */
+:root{color-scheme:light dark;--vg:#0B4D2A;--cg:#16A34A;--red:#DC2626;--glow:#F87171;--mint:light-dark(#DCF5E3,#16362A);--cloud:light-dark(#F4F7F5,#101A15);--bg:light-dark(#FFFFFF,#0C1511);--ink:light-dark(#0B4D2A,#E4F3EA);--txt:light-dark(#1C2B23,#D7E4DC);--mute:light-dark(#4D5F55,#9DB3A6);--line:light-dark(#DDE6E0,#22342A);--card:light-dark(#FFFFFF,#14211A);--ngm:#86EFAC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1{font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+h3{font-weight:600;font-size:18px;line-height:1.25;margin:0;color:var(--ink)}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch}
+.green{background:var(--vg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M56 0H0V56' fill='none' stroke='%2386EFAC' stroke-opacity='.1'/%3E%3C/svg%3E");color:#fff}
+.green h2,.green h3{color:#fff}.green .lede{color:#BFE9CF}
+.cloud{background:var(--cloud)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.logo{height:36px;width:auto}
+.tag{font-size:13.5px;font-weight:500;color:var(--ngm);border:1px solid rgba(134,239,172,.4);border-radius:999px;padding:5px 14px}
+button{font:600 15px Poppins,sans-serif;border-radius:12px;padding:0 18px;min-height:46px;cursor:pointer;border:1.5px solid currentColor;background:transparent;color:inherit}
+button.pri{background:var(--cg);border-color:var(--cg);color:#fff}
+.green button.pri{background:#fff;border-color:#fff;color:var(--vg)}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--ngm);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.map{position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;background:#E3EFE7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%230B4D2A' stroke-opacity='.12'/%3E%3C/svg%3E")}
+.road{position:absolute;background:#fff;opacity:.9;border-radius:6px}
+.pin{position:absolute;width:9%;transform:translate(-50%,-100%);transform-origin:50% 100%}
+.pin svg{display:block;width:100%;overflow:visible}
+.pin .lbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:12.5px;font-weight:500;color:#1C2B23;white-space:nowrap;margin-top:2px}
+.alert{position:absolute;left:4%;right:4%;bottom:4%;background:#fff;color:#1C2B23;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;box-shadow:0 10px 30px -12px rgba(11,77,42,.45)}
+.alert .st{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--red)}
+.alert .st.v{color:#16A34A}.alert .st.r{color:#5B6B63}
+.alert b{display:block;font-size:16px;line-height:1.3;color:#0B4D2A}
+.alert p{font-size:13.5px;color:#4D5F55}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--red);transition:background .4s}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ngm)}
+.log li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 12px;padding:10px 6px;border-bottom:1px solid rgba(134,239,172,.22);transition:background .3s}
+.log li code{grid-row:1/3;font:600 13px Poppins,sans-serif;color:var(--ngm);white-space:nowrap;padding-top:2px}
+.log li b{font-weight:600}
+.log li em{font-style:normal;font-size:13.5px;color:#BFE9CF}
+.log li.on{background:rgba(134,239,172,.14)}
+.log li.done{opacity:.72}
+.note{font-size:13.5px;color:var(--mute);margin-top:10px}.green .note{color:#BFE9CF}
+.scrub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:28px}
+.stage{background:var(--cloud);border-radius:24px;aspect-ratio:1.15;display:grid;place-items:center}
+.stage svg{width:52%}
+.tl{position:relative;margin:28px 0 8px;height:64px}
+.tl .track{position:absolute;left:0;right:0;top:30px;height:6px;border-radius:3px;background:var(--line)}
+.tl .seg{position:absolute;top:30px;height:6px;border-radius:3px}
+.tl .k{position:absolute;top:0;transform:translateX(-50%);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.tl .k::after{content:"";position:absolute;left:50%;top:26px;width:2px;height:14px;background:var(--ink);transform:translateX(-50%)}
+.tl .k.end{transform:translateX(-100%)}.tl .k.end::after{left:auto;right:0}
+.tl .k.start{transform:none}.tl .k.start::after{left:0}
+.tl .lab{position:absolute;top:44px;font-size:12.5px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--cg);height:28px;margin:6px 0 0}
+.now{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.now strong{font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.flow{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:28px}
+.phone{background:#13201A;border-radius:44px;padding:11px}
+.scr{background:#fff;color:#1C2B23;border-radius:34px;height:600px;position:relative;overflow:hidden}
+.sc{position:absolute;inset:0;padding:30px 20px 22px;display:flex;flex-direction:column}
+.sc h4{font-size:24px;font-weight:700;color:#0B4D2A;margin:0 0 16px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{all:unset;cursor:pointer;text-align:center;color:#fff;font-size:13.5px;font-weight:500;border-radius:999px;padding:10px 6px;outline-offset:2px;transition:box-shadow .2s}
+.chip.on{box-shadow:0 0 0 3px #fff,0 0 0 5.5px #0B4D2A}
+.fld{border:1.5px solid #DDE6E0;border-radius:14px;padding:12px;font-size:13px;color:#4D5F55;margin-top:14px}
+.send{margin-top:auto;background:#0B4D2A;color:#fff;border-radius:14px;text-align:center;font-weight:600;padding:15px}
+.ok{background:#0B4D2A;color:#fff;align-items:center;justify-content:center;text-align:center;gap:10px}
+.ok svg{width:46%}
+.ok h4{color:#fff;margin:6px 0 0}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.stc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.stc .pv{height:110px;display:grid;place-items:center;background:var(--cloud);border-radius:12px;margin-bottom:6px}
+.stc .pv svg{height:78px;width:auto}
+.stc span{font-size:13.5px;color:var(--mute)}
+.bill{aspect-ratio:3/1;border-radius:22px;position:relative;overflow:hidden;background:var(--vg);container-type:size;margin-top:28px}
+.bill .grid{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%2386EFAC' stroke-opacity='.1'/%3E%3C/svg%3E")}
+.bill .dot{position:absolute;width:1.4cqh;height:1.4cqh;min-width:5px;min-height:5px;border-radius:50%;background:#4ADE80;opacity:.8}
+.bill .ripple{position:absolute;right:-30cqh;bottom:-30cqh;width:120cqh;height:120cqh;opacity:.1}
+.bill .t{position:absolute;left:6%;top:14%;font-weight:700;font-size:19cqh;line-height:1.02;letter-spacing:-.02em}
+.bill .t span{display:block}.bill .t .m{color:var(--ngm);font-size:11cqh;margin-top:4cqh}
+.bill .lk{position:absolute;right:7%;top:50%;transform:translateY(-50%);height:52cqh;width:auto}
+.socg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.sp{aspect-ratio:1;border-radius:18px;padding:8%;display:flex;flex-direction:column;container-type:inline-size;position:relative;overflow:hidden}
+.sp svg.sym{width:16cqw}
+.sp b{font-size:8.6cqw;line-height:1.18;margin-top:auto;font-weight:700}
+.sp small{font-size:3.4cqw;font-weight:600;letter-spacing:.2em;margin-top:9cqw}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.green .cap{color:#BFE9CF}
+.cap button{min-height:42px;font-size:14px}
+.tbl{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13.5px;color:var(--mute);padding:10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td code{font-size:13px;white-space:nowrap}
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);margin-top:12px}
+.rules ul{list-style:none;padding:0;margin:14px 0 0}
+.rules li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:15px;width:18px;height:18px;border-radius:50%;background:var(--cg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+pre{overflow-x:auto;background:#0B2A1B;color:#DCF5E3;border-radius:18px;padding:18px;font:13.5px/1.6 ui-monospace,Menlo,monospace;margin:12px 0 0}
+.sw{display:flex;align-items:center;gap:12px;margin-top:18px;cursor:pointer;font-weight:500}
+.sw input{width:48px;height:28px;appearance:none;background:var(--line);border-radius:999px;position:relative;cursor:pointer;margin:0;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .25s}
+.sw input:checked{background:var(--cg)}.sw input:checked::after{left:23px}
+footer{font-size:13.5px;color:var(--mute)}
+@media(max-width:820px){.hero,.scrub,.flow,.rules{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px;width:100%;margin:0 auto}.socg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.map{aspect-ratio:4/5}.pin{width:15%}.states{grid-template-columns:minmax(0,1fr)}.socg{grid-template-columns:minmax(0,1fr)}.bill{aspect-ratio:3/2}.bill .t{font-size:13cqh}.bill .lk{height:34cqh;top:auto;bottom:8%;transform:none}td code{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="pf-bar" aria-label="Portfolio">
+<a class="pf-back" href="/work/safeng">← SafeNG case study</a>
+<span class="pf-who"><a href="/">Kelvin Sonybare</a> · Brand identity &amp; motion direction</span>
+</nav>
+<style>
+.pf-bar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px max(5vw,16px);background:#0B4D2A;color:#fff;font:500 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pf-bar a{color:#fff;text-decoration:none}
+.pf-bar a:hover{text-decoration:underline;text-underline-offset:3px}
+.pf-bar a:focus-visible{outline:3px solid #16A34A;outline-offset:2px;border-radius:4px}
+.pf-back{font-weight:600}
+.pf-who{opacity:.85}
+</style>
+<section class="band green">
+<div class="wrap">
+<div class="top"><svg class="logo" id="logo" viewBox="302 115 140 41" role="img" aria-label="SafeNG"></svg><span class="tag">Interactive motion system</span></div>
+<h1>Motion confirms. It never alarms.</h1>
+<p class="lede" style="margin-bottom:10px">This is the live motion system behind the SafeNG identity, a community safety reporting app for Nigeria. Everything below runs in your browser: replay it, scrub it and try reduced motion.</p>
+<p class="lede">Watch the map do its job: verified pins settle in, a live report arrives with its check, badge and signal arc, then gets verified and resolved. Every move is listed with its timing.</p>
+<div class="hero">
+<div>
+<div class="map" id="map">
+<i class="road" style="left:0;right:0;top:38%;height:3.2%"></i><i class="road" style="top:0;bottom:0;left:31%;width:2.4%"></i><i class="road" style="top:0;bottom:0;left:72%;width:2%"></i><i class="road" style="left:31%;right:0;top:70%;height:2.4%"></i>
+<div id="pins"></div>
+<div class="alert" id="alert" style="opacity:0"><div class="ico" id="ico"></div><div><div class="st" id="ast">Live · awaiting verification</div><b id="atitle">Security incident reported near Allen Avenue.</b><p id="abody">Avoid the area if you can.</p></div></div>
+</div>
+<div class="ctrl"><button class="pri" id="replay">▶ Replay</button><button id="bNew">New report</button><button id="bVer">Verify</button><button id="bRes">Resolve</button></div>
+<p class="note">Places and reports are sample content.</p>
+</div>
+<div>
+<h3 style="margin-bottom:12px">What's moving, in order</h3>
+<ol class="log" id="log"></ol>
+<p class="note">Red appears only while a report is live and unverified. Nothing shakes, flashes or repeats.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>The confirm sequence, frame by frame</h2>
+<p class="lede">The guide's four beats, now with exact start times, lengths and easing. Drag through it or play it at full speed. It's the same sequence whenever a report is confirmed, on the map, in the app and on the success screen.</p>
+<div class="scrub">
+<div class="stage"><svg id="seqMark" viewBox="344 153 154 160" aria-label="SafeNG symbol"></svg></div>
+<div>
+<div class="tl" id="tl"><div class="track"></div></div>
+<input type="range" id="scrub" min="0" max="800" value="800" aria-label="Time in milliseconds">
+<div class="now"><strong id="ms">800 ms</strong><div style="display:flex;gap:10px"><button class="pri" id="playSeq">▶ Play</button><button id="slow">Play at ¼ speed</button></div></div>
+<p class="note" id="beat">All four parts in place. Total 800 ms.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band cloud">
+<div class="wrap">
+<h2>Reporting takes two taps and gets one calm reply</h2>
+<p class="lede">The chip highlights, the button confirms, and the success screen plays the confirm sequence on Verified Green. Below are the three states a pin can be in, and how it moves between them.</p>
+<div class="flow">
+<div><div class="phone"><div class="scr" id="pscr">
+<div class="sc" id="s1"><h4>What did you see?</h4><div class="chips" id="chips"></div><div class="fld">Add details (optional)</div><div class="fld">Location: Allen Avenue, Ikeja (detected)</div><div class="send" id="send">Send report</div></div>
+<div class="sc ok" id="s2" style="opacity:0"><svg id="okMark" viewBox="344 153 154 160"></svg><h4>Report sent.</h4><p>Thank you for looking out.</p><p style="font-size:13px;color:#BFE9CF;margin-top:6px">We will check it and tell you when it is verified.</p></div>
+</div></div>
+<div class="ctrl" style="justify-content:center"><button class="pri" id="playFlow">▶ Play flow</button></div></div>
+<div>
+<h3>Pin states</h3>
+<div class="states" id="states"></div>
+<p class="note">Tap a state to play the move into it. Colour always comes with the icon and a label.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band green">
+<div class="wrap">
+<h2>Campaigns move one idea at a time</h2>
+<p class="lede">The billboard's grid dots light up as verified places, the headline rises word group by word group, and the stacked logo closes with the confirm sequence. The ripple spreads once from the bottom corner, at 10% opacity.</p>
+<div class="bill" id="bill"><div class="grid"></div><div id="dots"></div><svg class="ripple" id="ripple" viewBox="0 0 200 200"></svg><div class="t" id="bt"><span>Know before</span><span>you go.</span><span class="m">Verified reports.</span></div><svg class="lk" id="blk" viewBox="250 150 340 255"></svg></div>
+<div class="cap"><span>Billboard · 3:1 · 2.4 s, then holds</span><button id="playBill">▶ Play</button></div>
+<div class="socg" id="socg"></div>
+<div class="cap"><span>Social posts · 1:1 · 1.2 s each</span><button id="playSoc">▶ Play all</button></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Tokens and rules</h2>
+<p class="lede">Timings come from the guide's motion page; durations and easing fill in what it leaves open. Tokens marked "new" are proposals for review.</p>
+<div class="tbl"><table><thead><tr><th>Token</th><th>Used for</th><th>Length</th><th>Easing</th></tr></thead><tbody id="tok"></tbody></table></div>
+<div class="rules">
+<div>
+<ul>
+<li>Under 800 ms for any one sequence; nothing loops.</li>
+<li>No shaking, flashing or sirens, even for security alerts.</li>
+<li>Red only on the live badge and arc; it leaves when a report is verified.</li>
+<li>Movement travels 12 px at most; the pin always lands on its tip.</li>
+<li>One thing moves at a time; the alert card waits for the pin.</li>
+<li>Reduced motion: states change instantly, and the information stays the same.</li>
+</ul>
+<label class="sw"><input type="checkbox" id="rm"> Preview reduced motion</label>
+</div>
+<div><div class="now" style="margin-top:0"><h3>CSS for developers</h3><button id="copy">Copy CSS</button></div><pre id="css"></pre></div>
+</div>
+</div>
+</section>
+<section class="band cloud"><footer class="wrap">SafeNG motion system, built from the SafeNG Brand Guidelines v1.0 (Motion). Brand identity and motion direction by Kelvin Sonybare, 2026. Places and reports are sample content; tokens marked “new” extend the guide’s original timings.</footer></section>
+
+<script>
+const SN_H={"pinOuter": "M 318.824219 119.59375 C 311.179688 119.59375 306.085938 125.324219 306.085938 132.332031 C 306.085938 141.886719 318.824219 152.078125 318.824219 152.078125 C 318.824219 152.078125 331.5625 141.886719 331.5625 132.332031 C 331.5625 130.824219 331.328125 129.375 330.882812 128.03125 C 329.0625 128.515625 327.128906 127.886719 325.941406 126.425781 C 324.757812 124.960938 324.539062 122.941406 325.390625 121.257812 C 323.527344 120.199219 321.3125 119.59375 318.824219 119.59375", "check": "M 314.105469 131.957031 L 317.191406 135.042969 L 324.140625 127.535156 C 324.679688 126.957031 325.585938 126.921875 326.167969 127.460938 C 326.746094 127.996094 326.78125 128.902344 326.246094 129.484375 L 318.28125 138.082031 C 318.019531 138.367188 317.648438 138.535156 317.257812 138.542969 C 316.867188 138.550781 316.492188 138.398438 316.21875 138.125 L 312.078125 133.984375 C 311.515625 133.421875 311.515625 132.515625 312.078125 131.957031 C 312.636719 131.394531 313.546875 131.394531 314.105469 131.957031", "badge": "M 333.15625 123.414062 C 333.15625 125.347656 331.585938 126.917969 329.652344 126.917969 C 327.71875 126.917969 326.148438 125.347656 326.148438 123.414062 C 326.148438 121.480469 327.71875 119.910156 329.652344 119.910156 C 331.585938 119.910156 333.15625 121.480469 333.15625 123.414062 ", "arc": "M 335.855469 120.449219 C 337.339844 122.148438 337.339844 124.683594 335.855469 126.378906 C 335.625 126.644531 335.222656 126.671875 334.957031 126.441406 C 334.691406 126.210938 334.664062 125.808594 334.894531 125.542969 C 335.960938 124.324219 335.960938 122.503906 334.894531 121.285156 C 334.664062 121.019531 334.691406 120.617188 334.957031 120.386719 C 335.222656 120.15625 335.625 120.183594 335.855469 120.449219 ", "safe": "M 345.683594 139.441406 L 350.289062 139.441406 C 350.355469 140.097656 350.582031 140.601562 350.972656 140.945312 C 351.359375 141.292969 351.867188 141.464844 352.488281 141.464844 C 353.128906 141.464844 353.636719 141.316406 354.007812 141.023438 C 354.378906 140.726562 354.5625 140.316406 354.5625 139.796875 C 354.5625 139.355469 354.417969 138.992188 354.121094 138.707031 C 353.828125 138.421875 353.464844 138.183594 353.03125 138 C 352.605469 137.8125 351.992188 137.601562 351.199219 137.367188 C 350.054688 137.011719 349.117188 136.65625 348.390625 136.304688 C 347.664062 135.949219 347.042969 135.425781 346.519531 134.734375 C 345.996094 134.042969 345.734375 133.140625 345.734375 132.027344 C 345.734375 130.375 346.332031 129.082031 347.53125 128.144531 C 348.726562 127.207031 350.289062 126.742188 352.210938 126.742188 C 354.167969 126.742188 355.746094 127.207031 356.941406 128.144531 C 358.140625 129.082031 358.78125 130.382812 358.863281 132.054688 L 354.183594 132.054688 C 354.152344 131.480469 353.941406 131.027344 353.550781 130.699219 C 353.164062 130.371094 352.667969 130.207031 352.058594 130.207031 C 351.535156 130.207031 351.113281 130.347656 350.792969 130.625 C 350.472656 130.902344 350.3125 131.300781 350.3125 131.824219 C 350.3125 132.398438 350.582031 132.847656 351.125 133.167969 C 351.664062 133.488281 352.503906 133.832031 353.652344 134.203125 C 354.800781 134.589844 355.730469 134.964844 356.449219 135.316406 C 357.164062 135.671875 357.785156 136.1875 358.308594 136.859375 C 358.832031 137.535156 359.09375 138.402344 359.09375 139.464844 C 359.09375 140.476562 358.835938 141.398438 358.320312 142.222656 C 357.804688 143.050781 357.058594 143.707031 356.082031 144.195312 C 355.105469 144.6875 353.949219 144.929688 352.617188 144.929688 C 351.316406 144.929688 350.152344 144.71875 349.125 144.296875 C 348.097656 143.875 347.273438 143.253906 346.65625 142.425781 C 346.042969 141.597656 345.71875 140.605469 345.683594 139.441406 M 366.792969 130.433594 C 367.789062 130.433594 368.660156 130.636719 369.414062 131.042969 C 370.164062 131.445312 370.738281 131.976562 371.144531 132.636719 L 371.144531 130.636719 L 375.472656 130.636719 L 375.472656 144.753906 L 371.144531 144.753906 L 371.144531 142.753906 C 370.722656 143.414062 370.136719 143.945312 369.386719 144.347656 C 368.636719 144.753906 367.761719 144.957031 366.769531 144.957031 C 365.621094 144.957031 364.574219 144.65625 363.632812 144.058594 C 362.6875 143.457031 361.941406 142.605469 361.390625 141.503906 C 360.84375 140.398438 360.570312 139.121094 360.570312 137.667969 C 360.570312 136.21875 360.84375 134.945312 361.390625 133.847656 C 361.941406 132.753906 362.6875 131.910156 363.632812 131.320312 C 364.574219 130.730469 365.628906 130.433594 366.792969 130.433594 M 368.058594 134.203125 C 367.199219 134.203125 366.46875 134.511719 365.871094 135.128906 C 365.269531 135.742188 364.972656 136.589844 364.972656 137.667969 C 364.972656 138.75 365.269531 139.605469 365.871094 140.238281 C 366.46875 140.871094 367.199219 141.1875 368.058594 141.1875 C 368.917969 141.1875 369.648438 140.875 370.246094 140.25 C 370.84375 139.625 371.144531 138.773438 371.144531 137.695312 C 371.144531 136.617188 370.84375 135.765625 370.246094 135.140625 C 369.648438 134.515625 368.917969 134.203125 368.058594 134.203125 M 385.371094 134.230469 L 383.046875 134.230469 L 383.046875 144.753906 L 378.71875 144.753906 L 378.71875 134.230469 L 377.152344 134.230469 L 377.152344 130.636719 L 378.71875 130.636719 L 378.71875 130.230469 C 378.71875 128.496094 379.21875 127.175781 380.210938 126.273438 C 381.207031 125.371094 382.667969 124.917969 384.589844 124.917969 C 384.910156 124.917969 385.144531 124.925781 385.296875 124.945312 L 385.296875 128.613281 C 384.472656 128.5625 383.890625 128.679688 383.550781 128.96875 C 383.214844 129.253906 383.046875 129.769531 383.046875 130.511719 L 383.046875 130.636719 L 385.371094 130.636719 Z M 400.308594 138.734375 L 390.519531 138.734375 C 390.585938 139.609375 390.871094 140.28125 391.367188 140.746094 C 391.863281 141.207031 392.476562 141.4375 393.199219 141.4375 C 394.28125 141.4375 395.03125 140.984375 395.453125 140.074219 L 400.058594 140.074219 C 399.820312 141 399.394531 141.835938 398.777344 142.578125 C 398.164062 143.320312 397.390625 143.902344 396.464844 144.324219 C 395.535156 144.746094 394.5 144.957031 393.351562 144.957031 C 391.96875 144.957031 390.738281 144.660156 389.660156 144.070312 C 388.578125 143.480469 387.734375 142.636719 387.128906 141.539062 C 386.523438 140.445312 386.21875 139.160156 386.21875 137.695312 C 386.21875 136.226562 386.519531 134.945312 387.117188 133.847656 C 387.714844 132.753906 388.554688 131.910156 389.632812 131.320312 C 390.714844 130.730469 391.953125 130.433594 393.351562 130.433594 C 394.71875 130.433594 395.933594 130.722656 396.996094 131.292969 C 398.058594 131.867188 398.890625 132.6875 399.488281 133.75 C 400.085938 134.8125 400.386719 136.050781 400.386719 137.46875 C 400.386719 137.871094 400.359375 138.292969 400.308594 138.734375 M 395.957031 136.328125 C 395.957031 135.585938 395.707031 134.996094 395.199219 134.558594 C 394.695312 134.121094 394.058594 133.902344 393.300781 133.902344 C 392.578125 133.902344 391.964844 134.109375 391.46875 134.53125 C 390.96875 134.953125 390.664062 135.554688 390.542969 136.328125 Z M 395.957031 136.328125 ", "ng": "M 418.230469 144.753906 L 413.90625 144.753906 L 406.667969 133.796875 L 406.667969 144.753906 L 402.34375 144.753906 L 402.34375 126.992188 L 406.667969 126.992188 L 413.90625 138 L 413.90625 126.992188 L 418.230469 126.992188 Z M 432.839844 132.609375 C 432.519531 132.019531 432.058594 131.570312 431.460938 131.257812 C 430.863281 130.945312 430.160156 130.789062 429.347656 130.789062 C 427.949219 130.789062 426.828125 131.246094 425.984375 132.167969 C 425.140625 133.085938 424.71875 134.3125 424.71875 135.847656 C 424.71875 137.484375 425.160156 138.761719 426.046875 139.683594 C 426.933594 140.601562 428.152344 141.058594 429.703125 141.058594 C 430.765625 141.058594 431.664062 140.789062 432.398438 140.25 C 433.128906 139.710938 433.664062 138.933594 434.003906 137.921875 L 428.511719 137.921875 L 428.511719 134.734375 L 437.925781 134.734375 L 437.925781 138.757812 C 437.605469 139.835938 437.058594 140.839844 436.292969 141.769531 C 435.527344 142.695312 434.550781 143.445312 433.371094 144.019531 C 432.191406 144.59375 430.855469 144.878906 429.375 144.878906 C 427.621094 144.878906 426.054688 144.496094 424.679688 143.730469 C 423.304688 142.960938 422.234375 141.894531 421.46875 140.527344 C 420.699219 139.164062 420.316406 137.601562 420.316406 135.847656 C 420.316406 134.09375 420.699219 132.53125 421.46875 131.15625 C 422.234375 129.78125 423.300781 128.710938 424.667969 127.941406 C 426.035156 127.175781 427.59375 126.792969 429.347656 126.792969 C 431.472656 126.792969 433.265625 127.304688 434.722656 128.335938 C 436.183594 129.363281 437.148438 130.789062 437.621094 132.609375 Z M 432.839844 132.609375 "};
+const SN_S={"pinOuter": "M 407.890625 157.363281 C 372.292969 157.363281 348.5625 184.0625 348.5625 216.695312 C 348.5625 261.191406 407.890625 308.652344 407.890625 308.652344 C 407.890625 308.652344 467.21875 261.191406 467.21875 216.695312 C 467.21875 209.671875 466.121094 202.925781 464.042969 196.664062 C 455.570312 198.917969 446.5625 195.988281 441.039062 189.179688 C 435.519531 182.371094 434.507812 172.953125 438.460938 165.128906 C 429.800781 160.191406 419.472656 157.363281 407.890625 157.363281", "check": "M 385.910156 214.941406 L 400.289062 229.316406 L 432.65625 194.359375 C 435.160156 191.65625 439.382812 191.492188 442.089844 193.996094 C 444.792969 196.5 444.957031 200.726562 442.453125 203.429688 L 405.371094 243.476562 C 404.136719 244.808594 402.417969 245.578125 400.601562 245.613281 C 398.789062 245.648438 397.039062 244.945312 395.753906 243.660156 L 376.472656 224.378906 C 373.867188 221.773438 373.867188 217.546875 376.472656 214.941406 C 379.078125 212.332031 383.304688 212.332031 385.910156 214.941406", "badge": "M 474.632812 175.164062 C 474.632812 184.175781 467.332031 191.480469 458.320312 191.480469 C 449.308594 191.480469 442.003906 184.175781 442.003906 175.164062 C 442.003906 166.152344 449.308594 158.847656 458.320312 158.847656 C 467.332031 158.847656 474.632812 166.152344 474.632812 175.164062 ", "arc": "M 487.210938 161.347656 C 494.113281 169.265625 494.113281 181.0625 487.210938 188.980469 C 486.132812 190.214844 484.257812 190.34375 483.023438 189.265625 C 481.789062 188.1875 481.660156 186.3125 482.738281 185.078125 C 487.695312 179.398438 487.695312 170.929688 482.738281 165.25 C 481.660156 164.011719 481.789062 162.140625 483.023438 161.0625 C 484.257812 159.984375 486.132812 160.113281 487.210938 161.347656 ", "safe": "M 261.792969 378.21875 L 277.675781 378.21875 C 277.910156 380.488281 278.695312 382.21875 280.035156 383.410156 C 281.371094 384.605469 283.117188 385.199219 285.269531 385.199219 C 287.480469 385.199219 289.226562 384.691406 290.507812 383.671875 C 291.785156 382.65625 292.425781 381.246094 292.425781 379.441406 C 292.425781 377.929688 291.917969 376.675781 290.898438 375.6875 C 289.878906 374.699219 288.628906 373.882812 287.144531 373.246094 C 285.660156 372.605469 283.554688 371.878906 280.820312 371.0625 C 276.863281 369.839844 273.632812 368.621094 271.132812 367.398438 C 268.628906 366.175781 266.476562 364.371094 264.671875 361.988281 C 262.871094 359.601562 261.96875 356.488281 261.96875 352.648438 C 261.96875 346.945312 264.035156 342.480469 268.164062 339.253906 C 272.296875 336.023438 277.675781 334.410156 284.308594 334.410156 C 291.058594 334.410156 296.496094 336.023438 300.628906 339.253906 C 304.761719 342.480469 306.972656 346.976562 307.261719 352.734375 L 291.117188 352.734375 C 291 350.757812 290.273438 349.203125 288.933594 348.066406 C 287.597656 346.933594 285.878906 346.367188 283.785156 346.367188 C 281.984375 346.367188 280.527344 346.84375 279.421875 347.804688 C 278.316406 348.765625 277.765625 350.148438 277.765625 351.949219 C 277.765625 353.929688 278.695312 355.46875 280.558594 356.578125 C 282.417969 357.683594 285.328125 358.875 289.285156 360.152344 C 293.238281 361.492188 296.453125 362.773438 298.925781 363.996094 C 301.398438 365.214844 303.539062 366.992188 305.34375 369.316406 C 307.144531 371.644531 308.046875 374.640625 308.046875 378.304688 C 308.046875 381.796875 307.160156 384.96875 305.386719 387.820312 C 303.609375 390.671875 301.035156 392.9375 297.660156 394.625 C 294.289062 396.3125 290.300781 397.15625 285.707031 397.15625 C 281.226562 397.15625 277.210938 396.429688 273.664062 394.976562 C 270.113281 393.519531 267.277344 391.367188 265.152344 388.515625 C 263.03125 385.667969 261.910156 382.234375 261.792969 378.21875 M 334.613281 347.152344 C 338.046875 347.152344 341.058594 347.847656 343.644531 349.246094 C 346.234375 350.640625 348.226562 352.472656 349.625 354.742188 L 349.625 347.847656 L 364.546875 347.847656 L 364.546875 396.546875 L 349.625 396.546875 L 349.625 389.652344 C 348.167969 391.921875 346.148438 393.753906 343.558594 395.148438 C 340.96875 396.546875 337.957031 397.242188 334.527344 397.242188 C 330.570312 397.242188 326.960938 396.210938 323.703125 394.144531 C 320.445312 392.082031 317.871094 389.140625 315.980469 385.332031 C 314.089844 381.519531 313.144531 377.113281 313.144531 372.109375 C 313.144531 367.105469 314.089844 362.714844 315.980469 358.933594 C 317.871094 355.152344 320.445312 352.242188 323.703125 350.203125 C 326.960938 348.167969 330.597656 347.152344 334.613281 347.152344 M 338.976562 360.152344 C 336.007812 360.152344 333.492188 361.214844 331.425781 363.339844 C 329.363281 365.464844 328.328125 368.386719 328.328125 372.109375 C 328.328125 375.835938 329.363281 378.785156 331.425781 380.96875 C 333.492188 383.148438 336.007812 384.242188 338.976562 384.242188 C 341.945312 384.242188 344.460938 383.164062 346.527344 381.011719 C 348.589844 378.859375 349.625 375.921875 349.625 372.199219 C 349.625 368.472656 348.589844 365.535156 346.527344 363.382812 C 344.460938 361.230469 341.945312 360.152344 338.976562 360.152344 M 398.707031 360.242188 L 390.675781 360.242188 L 390.675781 396.546875 L 375.753906 396.546875 L 375.753906 360.242188 L 370.34375 360.242188 L 370.34375 347.847656 L 375.753906 347.847656 L 375.753906 346.453125 C 375.753906 340.460938 377.46875 335.90625 380.902344 332.796875 C 384.335938 329.683594 389.367188 328.125 396 328.125 C 397.105469 328.125 397.921875 328.15625 398.445312 328.214844 L 398.445312 340.867188 C 395.59375 340.691406 393.585938 341.101562 392.421875 342.089844 C 391.257812 343.078125 390.675781 344.851562 390.675781 347.414062 L 390.675781 347.847656 L 398.707031 347.847656 Z M 450.230469 375.773438 L 416.457031 375.773438 C 416.691406 378.800781 417.664062 381.113281 419.378906 382.714844 C 421.097656 384.3125 423.207031 385.113281 425.707031 385.113281 C 429.429688 385.113281 432.019531 383.542969 433.476562 380.402344 L 449.359375 380.402344 C 448.542969 383.601562 447.074219 386.480469 444.953125 389.042969 C 442.828125 391.601562 440.164062 393.609375 436.964844 395.0625 C 433.765625 396.515625 430.1875 397.242188 426.230469 397.242188 C 421.460938 397.242188 417.214844 396.226562 413.492188 394.191406 C 409.765625 392.152344 406.859375 389.242188 404.761719 385.460938 C 402.667969 381.679688 401.621094 377.257812 401.621094 372.199219 C 401.621094 367.136719 402.652344 362.714844 404.71875 358.933594 C 406.785156 355.152344 409.679688 352.242188 413.402344 350.203125 C 417.125 348.167969 421.402344 347.152344 426.230469 347.152344 C 430.945312 347.152344 435.132812 348.140625 438.796875 350.117188 C 442.464844 352.097656 445.328125 354.917969 447.394531 358.582031 C 449.460938 362.25 450.492188 366.523438 450.492188 371.414062 C 450.492188 372.808594 450.40625 374.261719 450.230469 375.773438 M 435.21875 367.484375 C 435.21875 364.925781 434.347656 362.890625 432.601562 361.375 C 430.855469 359.863281 428.675781 359.105469 426.058594 359.105469 C 423.554688 359.105469 421.445312 359.835938 419.730469 361.289062 C 418.015625 362.742188 416.953125 364.808594 416.542969 367.484375 Z M 435.21875 367.484375 ", "ng": "M 512.054688 396.546875 L 497.132812 396.546875 L 472.171875 358.757812 L 472.171875 396.546875 L 457.25 396.546875 L 457.25 335.28125 L 472.171875 335.28125 L 497.132812 373.246094 L 497.132812 335.28125 L 512.054688 335.28125 Z M 562.445312 354.65625 C 561.339844 352.621094 559.753906 351.0625 557.6875 349.988281 C 555.625 348.910156 553.195312 348.375 550.402344 348.375 C 545.574219 348.375 541.703125 349.957031 538.792969 353.128906 C 535.886719 356.300781 534.429688 360.53125 534.429688 365.828125 C 534.429688 371.46875 535.957031 375.878906 539.011719 379.046875 C 542.066406 382.21875 546.269531 383.804688 551.625 383.804688 C 555.289062 383.804688 558.386719 382.875 560.917969 381.011719 C 563.449219 379.148438 565.296875 376.472656 566.460938 372.984375 L 547.519531 372.984375 L 547.519531 361.988281 L 579.984375 361.988281 L 579.984375 375.863281 C 578.878906 379.585938 577.003906 383.046875 574.355469 386.25 C 571.710938 389.449219 568.351562 392.039062 564.277344 394.015625 C 560.203125 395.992188 555.609375 396.980469 550.488281 396.980469 C 544.4375 396.980469 539.042969 395.660156 534.300781 393.011719 C 529.558594 390.363281 525.863281 386.683594 523.214844 381.972656 C 520.570312 377.257812 519.246094 371.878906 519.246094 365.828125 C 519.246094 359.777344 520.570312 354.378906 523.214844 349.636719 C 525.863281 344.894531 529.542969 341.203125 534.257812 338.554688 C 538.96875 335.90625 544.351562 334.582031 550.402344 334.582031 C 557.730469 334.582031 563.914062 336.359375 568.945312 339.90625 C 573.980469 343.457031 577.308594 348.375 578.9375 354.65625 Z M 562.445312 354.65625 "};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EO='cubic-bezier(.2,.9,.3,1)';
+const CAT={security:['#DC2626','Security'],fire:['#F97316','Fire'],accident:['#2563EB','Accident'],obstruction:['#EAB308','Obstruction'],congestion:['#16A34A','Congestion'],missing:['#7C3AED','Missing person']};
+const GREY='#94A3B8';
+const CHK='M378 211 L397 233 L440 196';
+let uid=0;
+const mark=(o)=>{const id='m'+(++uid);return `<svg viewBox="344 153 154 160" aria-hidden="true"><defs><mask id="${id}" maskUnits="userSpaceOnUse" x="330" y="140" width="180" height="190"><path class="cm" d="${CHK}" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></mask></defs><g class="body"><path class="po" d="${SN_S.pinOuter}" fill="${o.pin}"/><path class="ck" d="${SN_S.check}" fill="${o.check}" mask="url(#${id})"/></g><path class="bd" d="${SN_S.badge}" fill="${o.badge}" style="opacity:${o.live?1:0}"/><path class="ar" d="${SN_S.arc}" fill="${o.badge}" style="opacity:${o.live?1:0}"/></svg>`};
+const fix=svg=>{const b=svg.querySelector('.bd'),a=svg.querySelector('.ar');[b,a].forEach(e=>{e.style.transformBox='fill-box';e.style.transformOrigin='center'})};
+const A=(el,k,ms,ease=EO,delay=0)=>{if(reduced||!el)return Promise.resolve();return el.animate(k,{duration:ms,easing:ease,delay,fill:'backwards'}).finished.catch(()=>{})};
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+/* confirm sequence as one function used everywhere */
+const confirmSeq=(svg,opt={})=>{fix(svg);const b=svg.querySelector('.body'),cm=svg.querySelector('.cm'),bd=svg.querySelector('.bd'),ar=svg.querySelector('.ar');const anims=[];const r=opt.rate||1;
+ const go=(el,k,ms,d,e)=>{const a=el.animate(k,{duration:ms,delay:d,easing:e,fill:'both'});a.playbackRate=r;anims.push(a);return a};
+ b.style.transformBox='fill-box';b.style.transformOrigin='50% 100%';
+ go(b,[{opacity:0,transform:'translateY(-12px) scale(.96)'},{opacity:1,transform:'none'}],300,0,EO);
+ go(cm,[{strokeDashoffset:1},{strokeDashoffset:0}],150,300,'cubic-bezier(.4,0,.2,1)');
+ if(opt.live!==false){go(bd,[{transform:'scale(0)',opacity:1},{transform:'scale(1.12)',opacity:1,offset:.6},{transform:'scale(1)',opacity:1}],250,450,EO);
+ go(ar,[{opacity:0,transform:'translateX(-3px)'},{opacity:1,transform:'none'}],100,700,'ease-out')}
+ return anims};
+
+$('#logo').innerHTML=`<path d="${SN_H.pinOuter}" fill="#fff"/><path d="${SN_H.check}" fill="#0B4D2A"/><path d="${SN_H.badge}" fill="#F87171"/><path d="${SN_H.arc}" fill="#F87171"/><path d="${SN_H.safe}" fill="#fff"/><path d="${SN_H.ng}" fill="#86EFAC"/>`;
+
+/* hero map */
+const PINS=[['congestion',16,26,'Ikorodu Road'],['obstruction',58,20,'Third Mainland'],['accident',88,34,'Lekki Toll'],['fire',15,58,'Yaba'],['missing',76,60,'Surulere']];
+const STEPS=[['0','Drop × 5','Verified pins land, one at a time','350 ms, 120 ms apart'],['+0','Drop','A live report lands','300 ms'],['+300','Draw','Its check draws in','150 ms'],['+450','Pop','The red badge pops once','250 ms'],['+700','Fade','The signal arc fades in','100 ms'],['+800','Slide','The alert card slides up','350 ms'],['verify','Clear','Badge and arc leave; card turns green','300 ms'],['resolve','Settle','Pin and card turn grey and archive','400 ms']];
+$('#log').innerHTML=STEPS.map((s,i)=>`<li data-i="${i}"><code>${s[0]}</code><b>${s[1]} · ${s[3]}</b><em>${s[2]}</em></li>`).join('');
+const lg=i=>document.querySelectorAll('#log li').forEach((li,j)=>{li.classList.toggle('on',j===i);if(j<i)li.classList.add('done');if(i<0)li.className=''});
+let tok=0,live=null,state='none';
+const pinEl=(cat,x,y,label,live)=>{const d=document.createElement('div');d.className='pin';d.style.left=x+'%';d.style.top=y+'%';d.innerHTML=mark({pin:CAT[cat][0],check:'#fff',badge:'#DC2626',live})+`<span class="lbl">${label}</span>`;return d};
+const ICON={security:'<svg viewBox="0 0 24 24" width="22"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+const btns=()=>{$('#bNew').disabled=state==='live'||state==='ver';$('#bVer').disabled=state!=='live';$('#bRes').disabled=state!=='ver'};
+async function newReport(my){if(live)live.remove();state='live';btns();live=pinEl('security',46,48,'Allen Avenue',true);$('#pins').appendChild(live);const svg=live.querySelector('svg');const al=$('#alert');al.style.opacity=0;
+ $('#ico').style.background='#DC2626';$('#ico').innerHTML=ICON.security;$('#ast').className='st';$('#ast').textContent='Live · awaiting verification';$('#atitle').textContent='Security incident reported near Allen Avenue.';$('#abody').textContent='Avoid the area if you can.';
+ if(!reduced){lg(1);confirmSeq(svg);setTimeout(()=>my===tok&&lg(2),300);setTimeout(()=>my===tok&&lg(3),450);setTimeout(()=>my===tok&&lg(4),700);await wait(800)}
+ if(my!==tok)return;lg(5);al.style.opacity=1;await A(al,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],350)}
+async function verify(){state='ver';btns();lg(6);const svg=live.querySelector('svg');fix(svg);const bd=svg.querySelector('.bd'),ar=svg.querySelector('.ar');
+ if(!reduced){bd.animate([{transform:'scale(1)',opacity:1},{transform:'scale(0)',opacity:0}],{duration:300,easing:'ease-in',fill:'forwards'});ar.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});const cm=svg.querySelector('.cm');cm.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:250,delay:100,easing:'ease-out',fill:'backwards'})}
+ bd.style.opacity=0;ar.style.opacity=0;await wait(150);$('#ast').className='st v';$('#ast').textContent='Verified report';$('#atitle').textContent='Security incident near Allen Avenue.';$('#abody').textContent='Confirmed by 3 neighbours and a responder. Avoid the area if you can.';$('#ico').style.background='#16A34A';A($('#alert div:last-child'),[{opacity:.3},{opacity:1}],300,'ease-out')}
+async function resolve(){state='res';btns();lg(7);const po=live.querySelector('.po');if(!reduced)po.animate([{fill:CAT.security[0]},{fill:GREY}],{duration:400,easing:'ease-out'});po.setAttribute('fill',GREY);$('#ico').style.background=GREY;$('#ast').className='st r';$('#ast').textContent='Resolved · archived';$('#atitle').textContent='Allen Avenue is clear again.';$('#abody').textContent='Thank you to everyone who reported.';A($('#alert div:last-child'),[{opacity:.3},{opacity:1}],400,'ease-out')}
+async function hero(){const my=++tok;$('#pins').innerHTML='';live=null;state='none';btns();$('#alert').style.opacity=0;lg(-1);lg(0);
+ for(const [c,x,y,l] of PINS){const p=pinEl(c,x,y,l,false);$('#pins').appendChild(p);A(p.querySelector('svg'),[{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'none'}],350);await wait(120);if(my!==tok)return}
+ await wait(600);if(my!==tok)return;await newReport(my);if(my!==tok)return;await wait(1800);if(my!==tok)return;await verify();await wait(2200);if(my!==tok)return;await resolve()}
+$('#replay').onclick=hero;$('#bNew').onclick=()=>{++tok;newReport(tok)};$('#bVer').onclick=()=>{++tok;verify()};$('#bRes').onclick=()=>{++tok;resolve()};
+
+/* scrubber */
+$('#seqMark').innerHTML=mark({pin:'#16A34A',check:'#fff',badge:'#DC2626',live:true}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+const SEG=[[0,300,'Pin drops','#16A34A'],[300,450,'Check draws','#0B4D2A'],[450,700,'Badge pops','#DC2626'],[700,800,'Arc','#F87171']];
+$('#tl').innerHTML+=SEG.map(s=>`<i class="seg" style="left:${s[0]/8}%;width:calc(${(s[1]-s[0])/8}% - 3px);background:${s[3]}"></i>`).join('')+[0,300,450,700,800].map(t=>`<span class="k ${t===0?'start':t===800?'end':''}" style="left:${t/8}%">${t}</span>`).join('');
+let seq=[];const BEAT=t=>t<1?'Nothing yet. The badge space is already reserved by the gap cut in the pin.':t<300?'The pin drops 12 px and lands on its tip.':t<450?'The check draws in, left stroke first.':t<700?'The badge pops once: scale 0 → 1.12 → 1.':t<800?'The signal arc fades in, nudging outward 3 px.':'All four parts in place. Total 800 ms.';
+const setT=t=>{seq.forEach(a=>{a.pause();a.currentTime=t});$('#ms').textContent=Math.round(t)+' ms';$('#beat').textContent=BEAT(t);$('#scrub').value=t};
+const prep=()=>{const s=$('#seqMark');seq.forEach(a=>a.cancel());seq=confirmSeq(s);seq.forEach(a=>a.pause())};
+prep();setT(800);
+$('#scrub').oninput=e=>setT(+e.target.value);
+let raf;const playAt=rate=>{cancelAnimationFrame(raf);if(reduced){setT(800);return}const t0=performance.now();const step=now=>{const t=Math.min(800,(now-t0)*rate);setT(t);if(t<800)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+$('#playSeq').onclick=()=>playAt(1);$('#slow').onclick=()=>playAt(.25);
+
+/* report flow */
+const CH=['security','fire','accident','obstruction','congestion','missing'];
+$('#chips').innerHTML=CH.map(c=>`<button class="chip" data-c="${c}" style="background:${CAT[c][0]};${c==='obstruction'?'color:#0B4D2A':''}">${CAT[c][1]}</button>`).join('');
+$('#okMark').innerHTML=mark({pin:'#fff',check:'#0B4D2A',badge:'#F87171',live:true}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));A(c,[{transform:'scale(.96)'},{transform:'scale(1)'}],200,'ease-out')});
+let ftok=0;
+async function flow(){const my=++ftok;const s1=$('#s1'),s2=$('#s2');s1.style.opacity=1;s2.style.opacity=0;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));await wait(700);if(my!==ftok)return;
+ const c=document.querySelector('.chip');c.classList.add('on');A(c,[{transform:'scale(.96)'},{transform:'scale(1)'}],200,'ease-out');await wait(900);if(my!==ftok)return;
+ const sd=$('#send');await A(sd,[{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1)'}],250,'ease-out');if(my!==ftok)return;
+ if(!reduced){await s1.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}).finished}s1.style.opacity=0;s2.style.opacity=1;
+ if(!reduced){s2.animate([{opacity:0},{opacity:1}],{duration:200});confirmSeq($('#okMark'));const ts=[...s2.querySelectorAll('h4,p')];ts.forEach((t,i)=>A(t,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350,EO,800+i*120))}}
+$('#playFlow').onclick=flow;
+
+/* states */
+const ST=[['live','Live, unverified','Badge pops on; red alert. Confirm sequence, 800 ms.',{pin:'#DC2626',check:'#fff',badge:'#DC2626',live:true}],['ver','Verified','Badge scales out in 300 ms; the check redraws once.',{pin:'#16A34A',check:'#fff',badge:'#DC2626',live:false}],['res','Resolved','Pin turns grey over 400 ms and drops to 60% opacity on the map.',{pin:GREY,check:'#fff',badge:'#DC2626',live:false}]];
+$('#states').innerHTML=ST.map(s=>`<button class="stc" data-s="${s[0]}" style="all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px"><span class="pv" style="height:110px;display:grid;place-items:center;background:var(--cloud);border-radius:12px;margin-bottom:6px">${mark(s[3])}</span><h3>${s[1]}</h3><span>${s[2]}</span></button>`).join('');
+document.querySelectorAll('.stc svg').forEach(s=>{s.style.height='78px';s.style.width='auto'});
+document.querySelectorAll('.stc').forEach(b=>b.onclick=()=>{const svg=b.querySelector('svg');fix(svg);if(reduced)return;const k=b.dataset.s;
+ if(k==='live')confirmSeq(svg);
+ if(k==='ver'){const bd=svg.querySelector('.bd');bd.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(0)'}],{duration:300,easing:'ease-in'});svg.querySelector('.ar').animate([{opacity:1},{opacity:0}],{duration:200});svg.querySelector('.cm').animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:250,delay:100,easing:'ease-out',fill:'backwards'})}
+ if(k==='res')svg.querySelector('.po').animate([{fill:'#16A34A'},{fill:GREY}],{duration:400,easing:'ease-out'})});
+
+/* billboard + social */
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const DOTS=Array.from({length:14},()=>[6+rnd()*88,8+rnd()*84]);
+$('#dots').innerHTML=DOTS.map(d=>`<i class="dot" style="left:${d[0]}%;top:${d[1]}%"></i>`).join('');
+$('#ripple').innerHTML=Array.from({length:7},(_,i)=>`<circle cx="200" cy="200" r="${30+i*26}" fill="none" stroke="#F87171" stroke-width="1.4"/>`).join('');
+$('#blk').innerHTML=mark({pin:'#fff',check:'#0B4D2A',badge:'#F87171',live:true}).replace(/^<svg[^>]*>|<\/svg>$/g,'')+`<path d="${SN_S.safe}" fill="#fff"/><path d="${SN_S.ng}" fill="#86EFAC"/>`;
+const POSTS=[['#0B4D2A','#fff','A safer Nigeria is a stronger Nigeria.','#86EFAC',{pin:'#fff',check:'#0B4D2A',badge:'#F87171'}],['#DCF5E3','#0B4D2A','Report. Stay informed. Stay safer. Together.','#16A34A',{pin:'#16A34A',check:'#DCF5E3',badge:'#DC2626'}],['#16A34A','#fff','Your report helps a neighbour.','#0B4D2A',{pin:'#fff',check:'#16A34A',badge:'#0B4D2A'}]];
+$('#socg').innerHTML=POSTS.map(p=>`<div class="sp" style="background:${p[0]};color:${p[1]}">${mark({...p[4],live:true}).replace('<svg','<svg class="sym"')}<b>${p[2]}</b><small style="color:${p[3]}">SAFENG</small></div>`).join('');
+async function bill(){const t=[...document.querySelectorAll('#bt span')],dots=[...document.querySelectorAll('.dot')],lk=$('#blk'),rp=$('#ripple');
+ if(!reduced){rp.animate([{transform:'scale(.4)',opacity:0},{opacity:.1,offset:.3},{transform:'scale(1)',opacity:.1}],{duration:1600,easing:'ease-out'});
+ dots.forEach((d,i)=>A(d,[{transform:'scale(0)',opacity:0},{transform:'scale(1)',opacity:.8}],250,EO,i*60));
+ t.forEach((e,i)=>A(e,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350,EO,300+i*250));
+ lk.style.opacity=0;await wait(1250);lk.style.opacity=1;confirmSeq(lk);A(lk.querySelectorAll('path')[4],[{opacity:0},{opacity:1}],300,'ease-out',400);A(lk.querySelectorAll('path')[5],[{opacity:0},{opacity:1}],300,'ease-out',500)}}
+async function soc(){const ps=[...document.querySelectorAll('.sp')];for(const p of ps){if(reduced)return;confirmSeq(p.querySelector('svg'));A(p.querySelector('b'),[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],350,EO,500);A(p.querySelector('small'),[{opacity:0},{opacity:1}],300,'ease-out',850);await wait(400)}}
+$('#playBill').onclick=bill;$('#playSoc').onclick=soc;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);({bill,socg:soc,s1:flow})[e.target.id]()}}),{threshold:.5});
+[$('#bill'),$('#socg'),$('#s1')].forEach(e=>io.observe(e));
+
+/* tokens */
+const TK=[['Drop','Pins landing on the map; the symbol arriving','300–350 ms','cubic-bezier(.2,.9,.3,1)',0],['Draw','The check stroke drawing in','150 ms','cubic-bezier(.4,0,.2,1)',0],['Pop','The live badge, once only','250 ms','cubic-bezier(.2,.9,.3,1)',0],['Fade','The signal arc','100 ms','ease-out',0],['Slide','Alert cards from the bottom, 16 px','350 ms','cubic-bezier(.2,.9,.3,1)',1],['Clear','Badge leaving when a report is verified','300 ms','ease-in',1],['Settle','Resolved pins and cards turning grey','400 ms','ease-out',1],['Press','Chips and buttons on tap, scale 0.96','200 ms','ease-out',1],['Ripple','Campaign backgrounds only, once, 10% opacity','1600 ms','ease-out',1]];
+$('#tok').innerHTML=TK.map(t=>`<tr><td>${t[0]}${t[4]?' <small style="color:var(--cg);font-weight:600">new</small>':''}</td><td>${t[1]}</td><td class="n">${t[2]}</td><td><code>${t[3]}</code></td></tr>`).join('');
+const css=`:root{
+  --sn-ease-drop: cubic-bezier(.2, .9, .3, 1);
+  --sn-ease-draw: cubic-bezier(.4, 0, .2, 1);
+  --sn-drop: 300ms;   /* pin, 0 ms   */
+  --sn-draw: 150ms;   /* check, 300 ms */
+  --sn-pop: 250ms;    /* badge, 450 ms */
+  --sn-fade: 100ms;   /* arc, 700 ms   */
+  --sn-slide: 350ms;  /* alert card   */
+  --sn-clear: 300ms;  /* verified     */
+  --sn-settle: 400ms; /* resolved     */
+}
+.sn-pin{transform-box:fill-box;transform-origin:50% 100%;
+  animation:sn-drop var(--sn-drop) var(--sn-ease-drop) backwards}
+.sn-check{stroke-dasharray:1;animation:sn-draw var(--sn-draw) var(--sn-ease-draw) 300ms backwards}
+.sn-badge{transform-box:fill-box;transform-origin:center;
+  animation:sn-pop var(--sn-pop) var(--sn-ease-drop) 450ms backwards}
+.sn-arc{animation:sn-fade var(--sn-fade) ease-out 700ms backwards}
+@keyframes sn-drop{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+@keyframes sn-draw{from{stroke-dashoffset:1}}
+@keyframes sn-pop{0%{transform:scale(0)}60%{transform:scale(1.12)}}
+@keyframes sn-fade{from{opacity:0;transform:translateX(-3px)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}`;
+$('#css').textContent=css;
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(css);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select and copy below'}setTimeout(()=>$('#copy').textContent='Copy CSS',2000)};
+$('#rm').checked=reduced;$('#rm').onchange=e=>{reduced=e.target.checked};
+hero();
+}
+</script>
+</body>
+</html>
