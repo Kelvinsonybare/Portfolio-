@@ -24,7 +24,7 @@ export const safeng: Project = {
   // repoUrl: "https://github.com/Kelvinsonybare/…",  // add if the code is public
   cover: {
     src: "/images/projects/safeng/cover.jpg",
-    alt: "The SafeNG home screen: “Know what's happening. Stay one step ahead.” beside a live safety overview map, with nearby incidents and an emergency contacts panel below.",
+    alt: "SafeNG feature banner: the SafeNG logo and “Know before you go.” beside the live prototype in a browser, with the Verified Green hero and a map of SafeNG pins, and a phone showing the live incident map.",
     width: 2400,
     height: 1500,
   },
@@ -235,6 +235,27 @@ export const safeng: Project = {
           instead: "Unverified crowd source data.",
           say: "Awaiting verification. We will tell you when it is confirmed.",
         },
+      ],
+    },
+    {
+      id: "prototype",
+      eyebrow: "Live prototype",
+      heading: "The brand, working in the product",
+      body: [
+        "The prototype is built in the identity's own language: Verified Green and the map grid in the hero, Poppins throughout, and the SafeNG pin as every map marker, coloured by category and shown in its three states: live with the red badge, verified, and resolved in grey.",
+        "Red appears only on live alerts and the emergency card. Reporting takes four short steps and ends on a calm “Report sent.” screen, where the pin plays the 800 ms confirm sequence. It works on phones, with a keyboard, and with reduced motion.",
+      ],
+      list: [
+        "Home: “Know before you go.”, a live map card, how SafeNG works, nearby incidents with filters",
+        "Map: SafeNG pins in category colours with a live, verified and resolved legend",
+        "Report: what did you see, where, what happened, review, then “Report sent.”",
+        "Alerts: every report shows how far it has been checked",
+      ],
+      imageLayout: "full",
+      images: [
+        { src: "/images/projects/safeng/prototype-home.jpg", alt: "The SafeNG prototype homepage in a browser: a Verified Green hero reading “Know before you go.” with report and map buttons, beside a live safety overview map with SafeNG pins and a “Live · awaiting verification” alert card.", width: 1800, height: 1088, caption: "Home: the hero, live map card and stats" },
+        { src: "/images/projects/safeng/prototype-screens.jpg", alt: "Three phone screens from the SafeNG prototype: the live incident map with coloured SafeNG pins, the “What did you see?” category picker with Fire selected, and the “Report sent.” confirmation on Verified Green.", width: 1800, height: 1088, caption: "On a phone: map, report and confirmation" },
+        { src: "/images/projects/safeng/prototype-map.jpg", alt: "The SafeNG live incident map on desktop: SafeNG pins in category colours on a map grid, a legend for live, verified and resolved, and the list of visible incidents beside it.", width: 1800, height: 1088, caption: "The live incident map" },
       ],
     },
     {
