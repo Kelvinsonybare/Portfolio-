@@ -23,7 +23,7 @@ export const safeng: Project = {
   liveLabel: "View live demo",
   // repoUrl: "https://github.com/Kelvinsonybare/…",  // add if the code is public
   cover: {
-    src: "/images/projects/safeng/cover.jpg",
+    src: "/images/projects/safeng/cover-2026.jpg",
     alt: "SafeNG feature banner: the SafeNG logo and “Know before you go.” beside the live prototype in a browser, with the Verified Green hero and a map of SafeNG pins, and a phone showing the live incident map.",
     width: 2400,
     height: 1500,
