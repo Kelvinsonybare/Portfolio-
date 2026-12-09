@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/metadata";
 import { getAdjacentProject, getProjectBySlug, getProjects, getRelatedProjects } from "@/lib/projects";
 import { ProjectFilm } from "@/components/projects/ProjectFilm";
 import { ProjectLoop } from "@/components/projects/ProjectLoop";
-import { ParcelShowpiece } from "@/components/projects/ParcelShowpiece";
+import { Showpiece } from "@/components/projects/Showpiece";
 import { ProjectCover } from "@/components/projects/ProjectCover";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { CaseStudySection } from "@/components/projects/CaseStudySection";
@@ -146,7 +146,7 @@ export default async function CaseStudyPage({ params }: Props) {
             ))}
           </div>
         )}
-        {project.showpiece === "movex-parcel" && <ParcelShowpiece />}
+        {project.showpiece && <Showpiece kind={project.showpiece} />}
         {project.motionUrl && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <p className="max-w-xl text-muted">

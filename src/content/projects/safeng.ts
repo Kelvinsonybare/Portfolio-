@@ -55,6 +55,7 @@ export const safeng: Project = {
       caption: "Logo intro · 4.2 s · the 800 ms confirm sequence, then the name",
     },
   ],
+  showpiece: "safeng-pin",
   motionUrl: "/motion/safeng",
   featured: true,
   order: 2,

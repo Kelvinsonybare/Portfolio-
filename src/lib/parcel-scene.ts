@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { ShowpieceHandle, ShowpieceOptions } from "./showpiece";
 
 const YELLOW = "#FFC700";
 const INK = "#111111";
@@ -19,17 +20,8 @@ const H = 1.15;
 const D = 1.15;
 const PX = 640; // texture pixels per world unit
 
-export interface ParcelOptions {
-  reducedMotion: boolean;
-  onReady?: () => void;
-}
-
-export interface ParcelHandle {
-  /** Nudge the spin, e.g. from a key press. Radians per second. */
-  nudge: (yaw: number, pitch?: number) => void;
-  setActive: (active: boolean) => void;
-  dispose: () => void;
-}
+export type ParcelOptions = ShowpieceOptions;
+export type ParcelHandle = ShowpieceHandle;
 
 type Fonts = { sans: string; mono: string };
 
