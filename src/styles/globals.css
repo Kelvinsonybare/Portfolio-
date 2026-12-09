@@ -218,6 +218,25 @@ body::after {
   to { transform: scale(1.07) translateY(-2%); }
 }
 
+/* WebGL hero light (HeroShader). Sits over the CSS glow and replaces its light layer once drawing. */
+.hero-shader {
+  position: absolute;
+  inset: auto -10% 0 -10%;
+  width: 120%;
+  height: 135%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  filter: blur(16px);
+}
+.hero-shader[data-ready="true"] {
+  opacity: 1;
+}
+[data-shader="on"] .grain-glow__light {
+  display: none;
+}
+
 /* Large circular arrow button. */
 .circle-cta {
   position: relative;

@@ -151,6 +151,17 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
+/** Recommendations, quoted exactly as written. Source noted for each. */
+export const testimonials = [
+  {
+    quote:
+      "Kelvin is exceptionally talented, with a sharp eye for design and the ability to turn complex ideas into compelling visuals. He pairs creativity with technical know-how, ensuring our platforms look great and perform seamlessly. He’s proactive, dependable, and a true team player, always bringing fresh ideas, meeting deadlines, and supporting our marketing goals.",
+    name: "Samuel Alabi, MBA",
+    title: "Head of Marketing, ActivEdge Technologies",
+    context: "Worked with Kelvin on the same team · LinkedIn recommendation, October 2025",
+  },
+];
+
 export const about = {
   preview:
     "I work where product thinking, visual design and code meet. I like taking a messy problem, finding its structure, and turning it into an interface that feels obvious, then making sure it holds up as a system once it's built.",
