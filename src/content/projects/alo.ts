@@ -1,9 +1,10 @@
 import type { Project } from "@/lib/types";
 
-// Àlọ́ is a self-initiated concept by Kelvin (December 2026): brand, cover
-// system and app UI, designed and rendered for this case study. It is not a
-// shipped product. All book titles, authors, narrators, ratings and figures in
-// the screens are invented sample content, and the copy says so.
+// Àlọ́ is a self-initiated project by Kelvin (December 2026): brand, cover
+// system and app UI, now with a live web test build (alo-ng.vercel.app) and an
+// iPhone app in Expo, both in the Kelvinsonybare-alo repo. Sample book titles,
+// authors, ratings and figures are invented, and the copy says so. The two
+// folktales in the build are genuine traditional stories, retold.
 const img = (name: string, alt: string, width = 1800, height = 1200, caption?: string) => ({
   src: `/images/projects/alo/${name}.jpg`,
   alt,
@@ -17,13 +18,17 @@ export const alo: Project = {
   title: "Àlọ́",
   subtitle: "A reading and listening app for African stories",
   description:
-    "A self-initiated concept: an app to read, hear, or read along with African books and folktales, in five languages, with local narrators and downloads built for patchy data.",
+    "A self-initiated product, from concept to a live test build: an app to read, hear, or read along with African books and folktales, in five languages, built for patchy data.",
   intro:
     "In Yorùbá, àlọ́ are the folktales told in the evening, often by moonlight. Àlọ́ is my concept for bringing that into a phone: African books and folktales you can read, hear, or follow along with, narrated in local voices, and designed to keep working when data is expensive or the signal drops.",
   categories: ["Product Design", "Brand Identity", "UI Design"],
   year: "2026",
   role: "Product design · Brand identity · UI design",
-  status: "Concept · self-initiated",
+  status: "Live test build · self-initiated",
+  stack: ["Next.js", "Expo · React Native", "TypeScript"],
+  liveUrl: "https://alo-ng.vercel.app",
+  liveLabel: "Try the live web app",
+  repoUrl: "https://github.com/Kelvinsonybare/Kelvinsonybare-alo",
   disciplines: ["Product thinking", "UX flows", "UI design", "Brand identity", "Cover system", "Accessibility"],
   tint: "#1B1A3B",
   cover: img(
@@ -35,7 +40,7 @@ export const alo: Project = {
   results: [
     { value: "3", label: "Ways into every book: read, listen, or read along" },
     { value: "5", label: "Languages from the first screen: English, Yorùbá, Igbo, Hausa, Pidgin" },
-    { value: "6", label: "App screens designed, across four flows" },
+    { value: "2", label: "Apps from one design system: web and iPhone" },
     { value: "0", label: "Data needed to keep reading once a book is downloaded" },
   ],
   guidelines: { href: "/brand/alo-brand-guidelines.pdf", size: "1.7 MB" },
@@ -61,7 +66,7 @@ export const alo: Project = {
       body: [
         "A lot of African storytelling is spoken: folktales at bedtime, proverbs, stories passed down by grandparents. Most reading apps treat audio as an extra, narrators rarely sound like home, and big downloads are a real cost when every megabyte comes out of a data bundle.",
         "So I set three rules for the concept. Every book can be read, heard, or both at once. Language comes first, not last. And nothing assumes a fast, cheap, constant connection.",
-        "This is a self-initiated concept, not a shipped product. Every title, author, narrator, rating and number in the screens is invented sample content.",
+        "Àlọ́ started as a self-initiated concept and now has a live test build. Sample book titles, authors, narrators, ratings and numbers are invented to fill the catalogue.",
       ],
     },
     {
@@ -151,11 +156,27 @@ export const alo: Project = {
       ],
     },
     {
-      id: "next",
-      eyebrow: "What I'd test next",
-      heading: "Questions for real readers",
+      id: "build",
+      eyebrow: "The build",
+      heading: "From concept to a live test build",
       body: [
-        "Before building, I'd put the read-along and language flows in front of parents, teachers and commuters in Lagos, test whether data saver audio is clear enough on budget earphones, and work out a fair price per book for readers and authors.",
+        "I took the concept into code: a web app in Next.js and an iPhone app in Expo, sharing one design system. Colours, type, icons, the mark and every book cover come from a single package, so both apps stay in step.",
+        "Each app follows its own platform. On the web: a sidebar on desktop and a tab bar on phones. On iPhone: the system tab bar with SF Symbols, large titles and the native search bar. The iPhone app uses Apple's system font for the interface, which stacks Yorùbá tone marks correctly where Inter could not.",
+        "The build's folktales are genuine traditional stories, retold in my own words: a Yoruba tale of Ìjàpá the tortoise and an Efik tale of why the sun and moon live in the sky. Every screen passes a written human-UI checklist and an accessibility audit.",
+      ],
+      imageLayout: "full",
+      images: [
+        img("build-web", "The live Àlọ́ web app in a browser at alo-ng.vercel.app: a sidebar with Home, Search, Library and Tonight, a Continue reading card for Ìjàpá and the Sky Feast, the Àlọ́ Folktales list and a shelf of six book covers."),
+        img("build-mobile", "Four phone screens from the live build: choosing languages, Home with Continue reading, the book page for Ìjàpá and the Sky Feast with its parts list, and the reader showing part two in Fraunces.", 1800, 1060),
+      ],
+    },
+    {
+      id: "next",
+      eyebrow: "What's next",
+      heading: "Accounts, voices, then real readers",
+      body: [
+        "Next come accounts, so your place follows you between phone and web, then the folktales recorded by real narrators, with read-along and offline downloads.",
+        "Then the most important step: putting the read-along and language flows in front of parents, teachers and commuters in Lagos, testing whether data saver audio is clear on budget earphones, and working out a fair price per book for readers and authors.",
       ],
     },
   ],
