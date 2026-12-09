@@ -8,6 +8,8 @@ interface TextRevealProps {
   text: string;
   as?: ElementType;
   className?: string;
+  /** A phrase at the end of `text` to set in the italic serif accent. */
+  emphasis?: string;
 }
 
 /**
@@ -15,7 +17,7 @@ interface TextRevealProps {
  * viewport (GSAP ScrollTrigger, scrubbed). Text is fully visible until GSAP
  * loads, and stays fully visible under reduced motion or without JS.
  */
-export function TextReveal({ text, as: Tag = "p", className }: TextRevealProps) {
+export function TextReveal({ text, as: Tag = "p", className, emphasis }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -56,11 +58,14 @@ export function TextReveal({ text, as: Tag = "p", className }: TextRevealProps) 
   }, []);
 
   const words = text.split(" ");
+  const accentFrom = emphasis && text.endsWith(emphasis) ? words.length - emphasis.split(" ").length : words.length;
   return (
     <Tag ref={ref} className={cn(className)}>
       {words.map((w, i) => (
         <span key={i}>
-          <span data-word>{w}</span>
+          <span data-word className={i >= accentFrom ? "accent-serif text-accent" : undefined}>
+            {w}
+          </span>
           {i < words.length - 1 ? " " : null}
         </span>
       ))}

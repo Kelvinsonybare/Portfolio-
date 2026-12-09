@@ -154,11 +154,17 @@ export const experience: ExperienceItem[] = [
 /** Recommendations, quoted exactly as written. Source noted for each. */
 export const testimonials = [
   {
-    quote:
-      "Kelvin is exceptionally talented, with a sharp eye for design and the ability to turn complex ideas into compelling visuals. He pairs creativity with technical know-how, ensuring our platforms look great and perform seamlessly. He’s proactive, dependable, and a true team player, always bringing fresh ideas, meeting deadlines, and supporting our marketing goals.",
+    /** The recommendation is split only for layout: `lead` is set large, `rest`
+     * as body copy. Together they are the full quote, word for word. */
+    lead: "Kelvin is exceptionally talented, with a sharp eye for design and the ability to turn complex ideas into compelling visuals.",
+    /** Words in `lead` set in the italic serif accent. */
+    emphasis: "compelling visuals.",
+    rest: "He pairs creativity with technical know-how, ensuring our platforms look great and perform seamlessly. He’s proactive, dependable, and a true team player, always bringing fresh ideas, meeting deadlines, and supporting our marketing goals.",
     name: "Samuel Alabi, MBA",
     title: "Head of Marketing, ActivEdge Technologies",
-    context: "Worked with Kelvin on the same team · LinkedIn recommendation, October 2025",
+    relationship: "Worked with Kelvin on the same team",
+    source: "LinkedIn recommendation",
+    date: "October 2025",
   },
 ];
 
