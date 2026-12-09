@@ -343,6 +343,22 @@ export async function createParcel(host: HTMLElement, opts: ParcelOptions): Prom
   });
   float.add(lines);
 
+  // Ink lines on a light stage, Danfo Yellow on a dark one (as in the reverse logo).
+  const syncLineColour = () => {
+    const bg = getComputedStyle(host.parentElement ?? host).backgroundColor;
+    const [r, g, b] = (bg.match(/[\d.]+/g) ?? ["255", "255", "255"]).map(Number);
+    const dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+    lineMat.color.set(dark ? YELLOW : INK);
+  };
+  syncLineColour();
+  const themeObserver = new MutationObserver(() => {
+    requestAnimationFrame(syncLineColour);
+    setTimeout(syncLineColour, 450); // after any background transition settles
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+  const schemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  schemeQuery.addEventListener("change", syncLineColour);
+
   // Soft contact shadow on the "floor".
   const sc = document.createElement("canvas");
   sc.width = sc.height = 256;
@@ -491,6 +507,8 @@ export async function createParcel(host: HTMLElement, opts: ParcelOptions): Prom
     dispose() {
       stop();
       ro.disconnect();
+      themeObserver.disconnect();
+      schemeQuery.removeEventListener("change", syncLineColour);
       document.removeEventListener("visibilitychange", onVis);
       el.removeEventListener("pointerdown", onDown);
       el.removeEventListener("pointermove", onMove);
