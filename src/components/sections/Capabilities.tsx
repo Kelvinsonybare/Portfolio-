@@ -7,7 +7,7 @@ export function Capabilities() {
   return (
     <section aria-labelledby="capabilities-heading" className="container-page py-16 md:py-24">
       <SectionHeader
-        index="02"
+        index="03"
         eyebrow="Capabilities"
         id="capabilities-heading"
         title={accent("From the first question to the last pixel in *production.*")}
