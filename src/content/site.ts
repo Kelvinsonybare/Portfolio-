@@ -66,9 +66,9 @@ export const navItems: { label: string; href: string; download?: boolean }[] = [
 export const hero = {
   headline: "I design products people *trust,* and build them too.",
   intro:
-    "I'm Kelvin Sonybare, Creative Lead at Activedge Technologies in Lagos. For six years I've turned complex problems in fintech, safety and learning into products that feel simple, from the brand and the interface to working code.",
+    "I'm Kelvin Sonybare, a product designer and design engineer based in Lagos. For over six years I've led design for fintech, SaaS, safety and learning products, turning complex problems into experiences that feel simple, from brand identity and interface to working code.",
   /** Short proof points under the intro. Facts from Kelvin's CV and this portfolio only. */
-  proof: ["Creative Lead, Activedge Technologies", "+60% company revenue through UX strategy", "3 live products, brand to build"],
+  proof: ["6+ years leading product and brand design", "+60% revenue growth through UX strategy", "3 live products, brand to build"],
   /** Projects shown beside the headline, by slug. */
   showcase: ["learnable", "safeng", "movex"],
   primaryCta: { label: "See selected work", href: "/#work" },
