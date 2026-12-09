@@ -105,6 +105,17 @@ export default async function CaseStudyPage({ params }: Props) {
             )}
           </dl>
         </div>
+        {project.results && project.results.length > 0 && (
+          <dl aria-label="At a glance" className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {project.results.map((r) => (
+              <div key={r.label} className="bg-bg p-5 md:p-6">
+                <dt className="sr-only">{r.label}</dt>
+                <dd className="text-h2 font-medium tracking-tight">{r.value}</dd>
+                <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{r.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {(project.liveUrl || project.repoUrl) && (
           <div className="mt-10 flex flex-wrap gap-3">
             {project.liveUrl && (

@@ -76,6 +76,12 @@ export function Header() {
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const active = isActive(pathname, item.href);
+            if (item.download)
+              return (
+                <a key={item.href} href={item.href} download={site.resume.filename} className="relative rounded-full px-4 py-2 text-[0.9375rem] text-muted transition-colors hover:text-fg">
+                  {item.label}
+                </a>
+              );
             return (
               <Link
                 key={item.href}
@@ -127,6 +133,12 @@ export function Header() {
         <nav aria-label="Mobile" className="flex flex-col border-t border-line pt-6">
           {[{ label: "Home", href: "/" }, ...navItems].map((item) => {
             const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href);
+            if ("download" in item && item.download)
+              return (
+                <a key={item.href} href={item.href} download={site.resume.filename} className="border-b border-line py-4 text-h2 font-medium text-fg">
+                  {item.label}
+                </a>
+              );
             return (
               <Link
                 key={item.href}

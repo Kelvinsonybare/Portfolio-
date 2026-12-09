@@ -1,6 +1,6 @@
 import { hero, site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { HeroVisual } from "./HeroVisual";
+import { HeroShowcase } from "./HeroShowcase";
 import { GrainGlow } from "@/components/ui/GrainGlow";
 import { LocalClock } from "@/components/ui/LocalClock";
 
@@ -21,8 +21,8 @@ export function Hero() {
         <LocalClock className="sm:ml-auto" />
       </div>
 
-      <div className="grid items-end gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-end gap-12 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-8">
           <h1 id="hero-heading" className="text-display font-medium text-balance">
             {(() => {
               // Words between *asterisks* are set in the italic accent serif.
@@ -49,15 +49,26 @@ export function Hero() {
             })()}
           </h1>
           <p className="fade-up mt-8 max-w-xl text-lead text-fg/85 md:mt-10" style={{ ["--d" as string]: "650ms" }}>{hero.intro}</p>
+          <ul aria-label="Highlights" className="fade-up mt-6 flex flex-wrap gap-2" style={{ ["--d" as string]: "720ms" }}>
+            {hero.proof.map((item) => (
+              <li key={item} className="flex items-center gap-2 rounded-full border border-line bg-bg/70 px-3.5 py-1.5 text-[0.875rem] backdrop-blur-sm">
+                <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
           <div className="fade-up mt-10 flex flex-wrap gap-3" style={{ ["--d" as string]: "800ms" }}>
             <ButtonLink href={hero.primaryCta.href}>{hero.primaryCta.label}</ButtonLink>
-            <ButtonLink href={hero.secondaryCta.href} variant="secondary" icon="none">
+            <ButtonLink href={hero.secondaryCta.href} variant="secondary" icon="download" native download={site.resume.filename}>
               {hero.secondaryCta.label}
             </ButtonLink>
           </div>
         </div>
-        <div className="fade-up hidden lg:col-span-4 lg:block" style={{ ["--d" as string]: "500ms" }}>
-          <HeroVisual className="ml-auto w-full max-w-sm" />
+        <div className="fade-up min-w-0 lg:col-span-4 lg:self-center" style={{ ["--d" as string]: "500ms" }}>
+          <HeroShowcase
+            slugs={hero.showcase}
+            className="-mx-[clamp(1rem,0.4rem+2.6vw,2.5rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1rem,0.4rem+2.6vw,2.5rem)] pb-2 lg:relative lg:mx-0 lg:block lg:aspect-[4/5] lg:overflow-visible lg:px-0 lg:pb-0"
+          />
         </div>
       </div>
     </section>

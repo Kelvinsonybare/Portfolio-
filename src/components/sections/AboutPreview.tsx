@@ -1,5 +1,4 @@
 import { about, liveSites } from "@/content/site";
-import { getProjects } from "@/lib/projects";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { TextReveal } from "@/components/ui/TextReveal";
@@ -9,7 +8,7 @@ export function AboutPreview() {
   // Counts come from the site's own content so they never drift out of date.
   const stats = [
     { value: 6, suffix: "+", label: "Years designing products and brands" }, // from Kelvin's CV
-    { value: getProjects().length, suffix: "", label: "Projects in this portfolio" },
+    { value: 60, suffix: "%", label: "Company revenue growth from UX strategy at Activedge" }, // from Kelvin's CV
     { value: liveSites.length, suffix: "", label: "Live websites worked on" },
   ];
 
@@ -17,7 +16,7 @@ export function AboutPreview() {
     <section aria-labelledby="about-preview-heading" className="container-page py-16 md:py-24">
       <Reveal className="mb-10 md:mb-16">
         <div className="rule-draw label flex gap-3 pt-4 text-muted">
-          <span className="text-accent">04</span>
+          <span className="text-accent">06</span>
           <span>About</span>
         </div>
       </Reveal>

@@ -27,6 +27,12 @@ export const payedge: Project = {
     width: 2400,
     height: 1500,
   },
+  results: [
+    { value: "3", label: "Audiences served in one platform: buyers, suppliers and funders" },
+    { value: "60–120", label: "Days small businesses wait to be paid, the gap PayEdge closes" },
+    { value: "Lead", label: "Design lead across product, brand and website" },
+    { value: "Live", label: "Shipped and running at payedge.co" },
+  ],
   featured: true,
   order: 1,
   published: true,

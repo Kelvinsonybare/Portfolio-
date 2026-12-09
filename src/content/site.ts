@@ -56,18 +56,23 @@ export const liveSites: string[] = [
   "https://poccofoods.com",
 ];
 
-export const navItems = [
+export const navItems: { label: string; href: string; download?: boolean }[] = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume/kelvin-sonybare-resume.pdf", download: true },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 export const hero = {
-  headline: "Designing digital experiences that make complex things *feel simple.*",
+  headline: "I design products people *trust,* and build them too.",
   intro:
-    "I'm Kelvin Sonybare, a Product Designer and Design Engineer focused on creating intuitive digital products, thoughtful interfaces, and scalable design systems.",
-  primaryCta: { label: "Explore my work", href: "/work" },
-  secondaryCta: { label: "About me", href: "/about" },
+    "I'm Kelvin Sonybare, Creative Lead at Activedge Technologies in Lagos. For six years I've turned complex problems in fintech, safety and learning into products that feel simple, from the brand and the interface to working code.",
+  /** Short proof points under the intro. Facts from Kelvin's CV and this portfolio only. */
+  proof: ["Creative Lead, Activedge Technologies", "+60% company revenue through UX strategy", "3 live products, brand to build"],
+  /** Projects shown beside the headline, by slug. */
+  showcase: ["learnable", "safeng", "movex"],
+  primaryCta: { label: "See selected work", href: "/#work" },
+  secondaryCta: { label: "Download resume", href: "/resume/kelvin-sonybare-resume.pdf" },
 };
 
 /** Disciplines shown in the scrolling strip under the hero (PDR §2.2). */

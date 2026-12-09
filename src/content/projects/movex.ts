@@ -38,6 +38,13 @@ export const movex: Project = {
     2400,
     1500,
   ),
+  results: [
+    { value: "4", label: "Delivery states, shown the same way everywhere" },
+    { value: "3", label: "Steps to book a delivery" },
+    { value: "16", label: "Automated tests passing on the full-stack app" },
+    { value: "Live", label: "Demo with tracking and a booking dashboard" },
+  ],
+  repoUrl: "https://github.com/Kelvinsonybare/Movex",
   loops: [
     {
       src: "/videos/movex-logo-intro.mp4",

@@ -35,7 +35,7 @@ export default function AboutPage() {
               </p>
             ))}
           </div>
-          <aside className="md:col-span-4 md:col-start-9">
+          <div className="md:col-span-4 md:col-start-9">
             <dl className="space-y-5">
               <div className="border-t border-line pt-3">
                 <dt className="label text-muted">Focus</dt>
@@ -61,7 +61,7 @@ export default function AboutPage() {
                 Download resume
               </ButtonLink>
             </div>
-          </aside>
+          </div>
         </div>
       </section>
 

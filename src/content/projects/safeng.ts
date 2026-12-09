@@ -29,6 +29,12 @@ export const safeng: Project = {
     height: 1500,
   },
   // gallery: [{ src: "/images/projects/safeng/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
+  results: [
+    { value: "4", label: "Short steps to report an incident" },
+    { value: "3", label: "Pin states everyone learns at a glance: live, verified, resolved" },
+    { value: "800 ms", label: "Confirm sequence that tells a reporter they've been heard" },
+    { value: "Live", label: "Working prototype at safeng.vercel.app" },
+  ],
   film: {
     src: "/videos/safeng-film.mp4",
     poster: "/videos/safeng-film.jpg",

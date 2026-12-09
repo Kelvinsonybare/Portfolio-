@@ -9,7 +9,7 @@ interface ExperienceProps {
   showResume?: boolean;
 }
 
-export function Experience({ index = "03", showResume = true }: ExperienceProps) {
+export function Experience({ index = "05", showResume = true }: ExperienceProps) {
   return (
     <section aria-labelledby="experience-heading" className="container-page py-16 md:py-24">
       <SectionHeader

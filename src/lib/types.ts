@@ -95,6 +95,12 @@ export interface ProjectLoop {
   caption?: string;
 }
 
+/** A headline result or fact for the "At a glance" strip on a case study. */
+export interface ProjectResult {
+  value: string;
+  label: string;
+}
+
 export interface ProjectFact {
   label: string;
   value: string;
@@ -122,6 +128,8 @@ export interface Project {
   /** e.g. "Live prototype", "Shipped", "Concept". */
   status?: string;
   cover?: ProjectImage;
+  /** Up to four headline results shown near the top of the case study. Facts only, no invented metrics. */
+  results?: ProjectResult[];
   /** Brand film shown instead of the cover at the top of the case study. */
   film?: ProjectFilm;
   /** Short motion loops shown under the film, e.g. the logo intro. */

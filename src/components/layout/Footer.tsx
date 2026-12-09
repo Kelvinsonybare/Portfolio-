@@ -22,7 +22,7 @@ export function Footer() {
         <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
           <p className="label mb-4 text-muted">Pages</p>
           <ul className="space-y-2">
-            {[{ label: "Home", href: "/" }, ...navItems].map((item) => (
+            {[{ label: "Home", href: "/" }, ...navItems.filter((i) => !i.download)].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="link-underline">
                   {item.label}
