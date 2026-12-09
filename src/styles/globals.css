@@ -514,3 +514,12 @@ body::after {
     transform: none;
   }
 }
+
+/* Sound toggle: four bars that dance while the music plays. */
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:16px}
+.eq i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px;transition:height .3s}
+.eq i:nth-child(2){height:7px}.eq i:nth-child(3){height:5px}.eq i:nth-child(4){height:9px}
+.eq-on i{animation:eq 1.1s ease-in-out infinite}
+.eq-on i:nth-child(2){animation-delay:-.4s}.eq-on i:nth-child(3){animation-delay:-.75s}.eq-on i:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+@media (prefers-reduced-motion: reduce){.eq-on i{animation:none;height:10px}}

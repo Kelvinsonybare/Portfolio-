@@ -38,6 +38,18 @@ export const alo: Project = {
     { value: "6", label: "App screens designed, across four flows" },
     { value: "0", label: "Data needed to keep reading once a book is downloaded" },
   ],
+  guidelines: { href: "/brand/alo-brand-guidelines.pdf", size: "1.7 MB" },
+  loops: [
+    {
+      src: "/videos/alo-logo-intro.mp4",
+      poster: "/videos/alo-logo-intro.jpg",
+      width: 1920,
+      height: 1080,
+      description:
+        "Àlọ́ logo intro on sand: a horizon line draws, a gold moon rises behind it, an open book unfolds across the moon from its spine, the dot drops into place below, then the wordmark Àlọ́ sets letter by letter with its tone marks landing last, above the line “Every story, read or told.”",
+      caption: "Logo intro · 6 s · rise, open, land · scored with an original gospel sting",
+    },
+  ],
   featured: false,
   order: 3.5,
   published: true,
@@ -61,6 +73,25 @@ export const alo: Project = {
       ],
       images: [
         img("brand", "The Àlọ́ logo in night blue on warm paper, the app icon in moon gold on night blue, and five colour swatches: Night #1B1A3B, Moon #F0B23A, Clay #B9472F, Palm #2F6B4F and Paper #FBF8F3, each with its role."),
+      ],
+    },
+    {
+      id: "guidelines",
+      eyebrow: "Brand guidelines",
+      heading: "Twenty pages so the brand holds together",
+      body: [
+        "The guidelines cover the name and how to say it, the mark and its construction, lockups, colourways, misuse, colour, type, how to write Yorùbá properly, the cover system, interface principles, voice and tone, and motion and sound.",
+      ],
+      images: [
+        img("guidelines", "Eight pages from the Àlọ́ brand guidelines: the cover, the mark, lockups, colourways, colour, Yorùbá spelling, the cover system and the covers.", 1800, 544),
+      ],
+    },
+    {
+      id: "motion",
+      eyebrow: "Motion & sound",
+      heading: "Rise, open, land",
+      body: [
+        "The logo intro tells the name: a moon rises over a horizon, the book opens from its spine, the dot drops into place, and the tone marks land last on the wordmark. I scored it with an original gospel sting: organ swell, choir and bells, resolving as the moon settles.",
       ],
     },
     {

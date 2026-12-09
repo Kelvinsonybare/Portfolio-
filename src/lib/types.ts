@@ -149,6 +149,8 @@ export interface Project {
   liveLabel?: string;
   /** Optional source-code URL. */
   repoUrl?: string;
+  /** A downloadable brand guidelines PDF under /public. */
+  guidelines?: { href: string; size: string };
   featured?: boolean;
   /** Lower numbers appear first. */
   order: number;

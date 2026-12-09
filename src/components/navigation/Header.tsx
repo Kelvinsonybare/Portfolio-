@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./SoundToggle";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -103,10 +104,12 @@ export function Header() {
               </Link>
             );
           })}
-          <ThemeToggle className="ml-2" />
+          <SoundToggle className="ml-2" />
+          <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-1 md:hidden">
+          <SoundToggle />
           <ThemeToggle />
           <button
             ref={menuButton}
