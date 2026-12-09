@@ -56,6 +56,7 @@ export const movex: Project = {
       caption: "Logo intro · 3.8 s · stripes, parcel, arrow, speed lines, name",
     },
   ],
+  showpiece: "movex-parcel",
   featured: true,
   order: 3,
   published: true,

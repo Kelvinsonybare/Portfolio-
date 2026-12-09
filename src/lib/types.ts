@@ -136,6 +136,8 @@ export interface Project {
   loops?: ProjectLoop[];
   /** Link to an interactive motion-system page, e.g. "/motion/safeng". */
   motionUrl?: string;
+  /** An interactive 3D piece shown under the film, e.g. the Movex parcel. */
+  showpiece?: "movex-parcel";
   /** Extra images shown as a gallery after the case-study sections. */
   gallery?: ProjectImage[];
   /** Colour used by the generated cover when no image is provided. */
