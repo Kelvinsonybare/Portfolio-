@@ -2,7 +2,8 @@ import type { Project } from "@/lib/types";
 
 // Àlọ́ is a self-initiated project by Kelvin (December 2026): brand, cover
 // system and app UI, now with a live web test build (alo-ng.vercel.app) and an
-// iPhone app in Expo, both in the Kelvinsonybare-alo repo. Sample book titles,
+// iPhone app in Expo, both in the Kelvinsonybare-alo repo. Read-along runs as
+// a silent, labelled preview until narration is recorded. Sample book titles,
 // authors, ratings and figures are invented, and the copy says so. The two
 // folktales in the build are genuine traditional stories, retold.
 const img = (name: string, alt: string, width = 1800, height = 1200, caption?: string) => ({
@@ -171,11 +172,38 @@ export const alo: Project = {
       ],
     },
     {
+      id: "read-along-build",
+      eyebrow: "Read along, before the voices",
+      heading: "Designing for narration that hasn't been recorded yet",
+      body: [
+        "Read-along is the heart of Àlọ́, but real narrators take time to cast and record. Rather than wait, I built the read-along engine first. Until a recording exists it runs silently at a storytelling pace: roughly 140 words a minute, with longer rests at commas, sentences and paragraphs. The bar says so plainly: “Preview · no sound yet”. When the audio arrives, the same engine follows the recording word by word.",
+        "You can tap any sentence to jump to it, step back or forward a sentence, change the speed, and pick up where you stopped on another device. Downloaded books open with no connection at all, and the Library shows what's on the device, what it costs in storage, and the Wi-Fi only and data saver switches, which sync with your account.",
+      ],
+      imageLayout: "full",
+      images: [
+        img("build-readalong", "Four phone screens from the live build, offline: the book page for Ìjàpá and the Sky Feast marked “Downloaded · 1.1 MB · reads offline”, the reader in read-along mode with one sentence highlighted and one word underlined above a player labelled “Preview · no sound yet”, the same in dark mode, and the Library's Downloaded tab with storage use and Wi-Fi only and data saver switches.", 1800, 1060),
+      ],
+      callout: "Honest about what's missing: the preview says it has no sound, rather than faking a voice.",
+    },
+    {
+      id: "narration",
+      eyebrow: "Narration",
+      heading: "A recording guide narrators can follow on a phone",
+      body: [
+        "Àlọ́ uses real voices, not computer speech, so I wrote the brief a narrator actually needs. It covers who should read each story, how to record well on a phone in Lagos (generator off, fans off, a wardrobe full of clothes for a booth), how to read for read-along, and how to send files without WhatsApp compressing them.",
+        "The scripts come straight from the app's text, with every sentence numbered, so a narrator can re-read one line after a stumble and the recording still lines up with the words on screen.",
+      ],
+      imageLayout: "full",
+      images: [
+        img("narration-guide", "Three pages of the Àlọ́ narration recording guide: how to record and how to read, the file names for the seven parts with sending instructions, and the start of the numbered scripts for Ìjàpá and the Sky Feast.", 1800, 960),
+      ],
+    },
+    {
       id: "next",
       eyebrow: "What's next",
-      heading: "Accounts, voices, then real readers",
+      heading: "Voices, then real readers",
       body: [
-        "Next come accounts, so your place follows you between phone and web, then the folktales recorded by real narrators, with read-along and offline downloads.",
+        "Accounts now sync your place, settings and finished books between phone and web. Next, the two folktales get recorded by narrators who grew up with them, then aligned so read-along follows the real voice.",
         "Then the most important step: putting the read-along and language flows in front of parents, teachers and commuters in Lagos, testing whether data saver audio is clear on budget earphones, and working out a fair price per book for readers and authors.",
       ],
     },
