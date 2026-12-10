@@ -43,7 +43,7 @@ export const hris: Project = {
   ),
   results: [
     { value: "6", label: "Roles, each with its own level of access" },
-    { value: "23", label: "Automated database checks that one organization can never see another’s data" },
+    { value: "39", label: "Automated database checks on access, data isolation and validation" },
     { value: "0", label: "Records deleted: HR data is archived, so history is never lost" },
     { value: "Live", label: "Landing page and email-verified sign-in" },
   ],
