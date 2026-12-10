@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: Props) {
             ))}
           </dl>
         )}
-        {(project.liveUrl || project.repoUrl || project.guidelines) && (
+        {(project.liveUrl || project.repoUrl || project.guidelines || project.documents?.length) && (
           <div className="mt-10 flex flex-wrap gap-3">
             {project.liveUrl && (
               <ButtonLink href={project.liveUrl} icon="external">
@@ -134,6 +134,11 @@ export default async function CaseStudyPage({ params }: Props) {
                 Brand guidelines (PDF, {project.guidelines.size})
               </ButtonLink>
             )}
+            {project.documents?.map((d) => (
+              <ButtonLink key={d.href} href={d.href} variant="secondary" icon="download" native download>
+                {d.label} (PDF, {d.size})
+              </ButtonLink>
+            ))}
           </div>
         )}
       </header>

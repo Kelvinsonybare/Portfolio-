@@ -151,6 +151,8 @@ export interface Project {
   repoUrl?: string;
   /** A downloadable brand guidelines PDF under /public. */
   guidelines?: { href: string; size: string };
+  /** Other downloadable PDFs under /public, shown beside the guidelines. */
+  documents?: { href: string; label: string; size: string }[];
   featured?: boolean;
   /** Lower numbers appear first. */
   order: number;

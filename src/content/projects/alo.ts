@@ -45,6 +45,7 @@ export const alo: Project = {
     { value: "0", label: "Data needed to keep reading once a book is downloaded" },
   ],
   guidelines: { href: "/brand/alo-brand-guidelines.pdf", size: "1.7 MB" },
+  documents: [{ href: "/brand/alo-narration-guide.pdf", label: "Narration guide", size: "180 KB" }],
   loops: [
     {
       src: "/videos/alo-logo-intro.mp4",
@@ -191,7 +192,7 @@ export const alo: Project = {
       heading: "A recording guide narrators can follow on a phone",
       body: [
         "Àlọ́ uses real voices, not computer speech, so I wrote the brief a narrator actually needs. It covers who should read each story, how to record well on a phone in Lagos (generator off, fans off, a wardrobe full of clothes for a booth), how to read for read-along, and how to send files without WhatsApp compressing them.",
-        "The scripts come straight from the app's text, with every sentence numbered, so a narrator can re-read one line after a stumble and the recording still lines up with the words on screen.",
+        "The scripts come straight from the app's text, with every sentence numbered, so a narrator can re-read one line after a stumble and the recording still lines up with the words on screen. The full guide is a download at the top of this page.",
       ],
       imageLayout: "full",
       images: [
