@@ -22,10 +22,11 @@ export const hris: Project = {
   description:
     "A multi-tenant HR web app for organization setup, employee records, onboarding and leave, designed so every person sees exactly what their role allows, enforced by the database itself.",
   intro:
-    "HRIS is a browser-based HR system for organizations that need one dependable place for their people’s records. I’m designing and building it end to end, from the information architecture and design system to the database security model and a public landing page. The foundation is live: a role-based access model with six roles, email-verified sign-in, an audit trail and a design system built from the existing Figma setup screens. Organization setup is the next piece to ship.",
+    "HRIS is a browser-based HR system for organizations that need one dependable place for their people’s records. I was part of the team that designed the setup screens in Figma, and I’m taking the product from those designs to a working build: information architecture, design system, database security model and a public landing page. The foundation is live: a role-based access model with six roles, email-verified sign-in, an audit trail and a design system built from our Figma screens. Organization setup is the next piece to ship.",
   categories: ["Product Design", "Design Systems", "UI Design", "Web Design"],
   year: "2026",
   role: "Product design · Design engineering",
+  team: "Product design team (Figma setup screens)",
   timeline: "December 2026 – ongoing",
   status: "In development",
   stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase (Postgres)", "Row Level Security", "Vercel"],
@@ -35,8 +36,8 @@ export const hris: Project = {
   liveLabel: "Visit the live build",
   repoUrl: "https://github.com/Kelvinsonybare/HRIS",
   cover: img(
-    "cover",
-    "The HRIS landing page: the headline “HR that works for your people” beside a card titled “See HRIS through their eyes”, which lists what an HR Admin can access.",
+    "cover-designed",
+    "The HRIS logo and the line “HR that works for your people” beside three tilted phones showing the role card as an Employee, an HR Admin and a Line Manager, on a navy circle.",
     2400,
     1500,
   ),
@@ -47,7 +48,7 @@ export const hris: Project = {
     { value: "Live", label: "Landing page and email-verified sign-in" },
   ],
   featured: true,
-  order: 2.7,
+  order: 0.5,
   published: true,
   sections: [
     {
@@ -64,6 +65,15 @@ export const hris: Project = {
         "Onboarding that new starters complete at their own pace",
         "Leave requests and approvals, training and career history",
         "Compensation records visible only to the roles that need them",
+      ],
+      images: [
+        img(
+          "landing",
+          "The live HRIS landing page: the headline “HR that works for your people”, two buttons, three facts about data protection and the interactive role card.",
+          2400,
+          1500,
+          "The live landing page",
+        ),
       ],
     },
     {
@@ -82,10 +92,12 @@ export const hris: Project = {
         { title: "Employee", body: "Their own profile, leave balance and onboarding." },
         { title: "Finance Viewer", body: "Compensation records and exports, plus their own profile." },
       ],
-      imageLayout: "grid",
       images: [
-        page("role-employee", "The role card set to Employee: own profile only, salaries hidden, leave request only, settings view only, change history not visible."),
-        page("role-manager", "The role card set to Manager: own team’s records, salaries hidden, leave request and approve."),
+        page(
+          "roles",
+          "“One product. Three views.” The role card side by side as an HR Admin (everyone, pay visible, can change settings), a Line Manager (own team, pay hidden, approves leave) and an Employee (own profile only).",
+          "The same card, seen by three roles",
+        ),
       ],
     },
     {
@@ -111,8 +123,8 @@ export const hris: Project = {
       eyebrow: "Design system",
       heading: "From Figma screens to accessible components",
       body: [
-        "The setup screens already existed in Figma, but the file had no colour or text styles. I sampled the palette from the designs, turned it into tokens and built the components the screens use: outlined fields with the label on the border, a stepper with descriptions, removable chips, buttons, badges and empty states.",
-        "Some colours didn’t meet WCAG 2.2 AA, so I adjusted them and recorded each change for the designer to approve. Accessibility is built into the components themselves: labels, hints and errors are wired to every input for screen readers.",
+        "Our team designed the setup screens in Figma, but the file had no colour or text styles yet. I sampled the palette from the designs, turned it into tokens and built the components the screens use: outlined fields with the label on the border, a stepper with descriptions, removable chips, buttons, badges and empty states.",
+        "Some colours didn’t meet WCAG 2.2 AA, so I adjusted them and recorded each change for the team to approve. Accessibility is built into the components themselves: labels, hints and errors are wired to every input for screen readers.",
       ],
       comparisons: [
         { instead: "White text on the Figma chip blue: 2.8:1 contrast", say: "A deeper blue that keeps the look: 4.9:1" },
