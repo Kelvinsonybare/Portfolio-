@@ -16,6 +16,7 @@
   --accent-fg: #ffffff;
   --accent-soft: #f3dfd4;
   --surface: #e9e7df;
+  --card: #ffffff;
   color-scheme: light;
 }
 
@@ -30,6 +31,7 @@
   --accent-fg: #0e0e0d;
   --accent-soft: #3a1e12;
   --surface: #1c1b19;
+  --card: #161614;
   color-scheme: dark;
 }
 
@@ -44,6 +46,7 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-surface: var(--surface);
+  --color-card: var(--card);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
@@ -523,3 +526,185 @@ body::after {
 .eq-on i:nth-child(2){animation-delay:-.4s}.eq-on i:nth-child(3){animation-delay:-.75s}.eq-on i:nth-child(4){animation-delay:-.2s}
 @keyframes eq{0%,100%{height:3px}50%{height:14px}}
 @media (prefers-reduced-motion: reduce){.eq-on i{animation:none;height:10px}}
+
+
+/* ---------- Canvas (home page upgrade) ---------- */
+/* Soft elevation for floating cards. */
+.card-shadow {
+  box-shadow: 0 1px 0 rgb(17 17 16 / 0.04), 0 12px 32px -18px rgb(17 17 16 / 0.28);
+}
+:root[data-theme="dark"] .card-shadow {
+  box-shadow: 0 0 0 1px var(--line), 0 16px 40px -20px rgb(0 0 0 / 0.7);
+}
+
+/* Design-tool rulers down the page edges. */
+.canvas-ruler {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  border-color: var(--line);
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--line-strong) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(to bottom, var(--line-strong) 0 1px, transparent 1px 50px);
+  background-size: 6px 100%, 11px 100%;
+  background-position: right 0 top var(--off, 0px), right 0 top var(--off, 0px);
+  background-repeat: repeat-y;
+  overflow: hidden;
+}
+.canvas-ruler.left-0 { background-position: right 0 top var(--off, 0px), right 0 top var(--off, 0px); }
+.canvas-ruler.right-0 { background-position: left 0 top var(--off, 0px), left 0 top var(--off, 0px); }
+.canvas-ruler__nums span {
+  position: absolute;
+  left: 0;
+  width: 22px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--fg-muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg) translateY(-2px);
+  line-height: 22px;
+  padding-bottom: 3px;
+}
+.canvas-ruler__mark {
+  position: absolute;
+  top: -9px;
+  left: 1px;
+  width: 20px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 18px;
+  text-align: center;
+  writing-mode: vertical-rl;
+  padding: 3px 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Horizontal ruler between sections. */
+.ruler-divider {
+  position: relative;
+  height: 22px;
+  margin-block: clamp(4rem, 3rem + 4vw, 7.5rem);
+  border-block: 1px solid var(--line);
+  background-image:
+    repeating-linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px 100px);
+  background-size: 100% 5px, 100% 11px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: repeat-x;
+}
+.ruler-divider__labels {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  contain: paint;
+}
+@media (max-width: 767px) {
+  .ruler-divider__labels { display: none; }
+}
+.ruler-divider__labels span {
+  flex: 0 0 100px;
+  padding-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 12px;
+  color: var(--fg-muted);
+}
+
+/* Section eyebrow dot. */
+.dot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.dot-label::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--dot, var(--accent));
+}
+
+/* Hero: two columns of work drifting in opposite directions. */
+.drift {
+  animation: drift var(--drift-dur, 60s) linear infinite;
+}
+.drift--down {
+  animation-direction: reverse;
+}
+.drift-wrap:hover .drift,
+.drift-wrap:focus-within .drift {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Floating skill pills (Why me). */
+.bob {
+  animation: bob var(--bob-dur, 6s) ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from { translate: 0 0; }
+  to { translate: 0 -10px; }
+}
+
+/* Tools orbit. */
+.orbit {
+  animation: orbit var(--orbit-dur, 60s) linear infinite;
+}
+.orbit--rev {
+  animation-direction: reverse;
+}
+.orbit > * > * {
+  animation: orbit var(--orbit-dur, 60s) linear infinite reverse;
+}
+.orbit--rev > * > * {
+  animation-direction: normal;
+}
+@keyframes orbit {
+  to { rotate: 360deg; }
+}
+
+/* Chips stay legible on dark: light ink there. */
+:root[data-theme="dark"] .lit-chip { --chip-ink: #fff; }
+
+/* Process paragraph: words light up as it scrolls through the screen. */
+.lit-word {
+  color: var(--fg-muted);
+  opacity: 0.45;
+  transition: opacity 0.35s, color 0.35s;
+}
+.lit-word.is-lit {
+  color: var(--fg);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .bob,
+  .orbit,
+  .orbit > * > * {
+    animation: none;
+  }
+  .lit-word {
+    opacity: 1;
+    color: var(--fg);
+  }
+}

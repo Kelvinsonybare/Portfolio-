@@ -14,7 +14,7 @@ const LEVEL = 0.32;
  * audio with sound plays on the page. The choice is remembered; if it was on,
  * music resumes on the visitor's first tap or key press.
  */
-export function SoundToggle({ className }: { className?: string }) {
+export function useGospel() {
   const [on, setOn] = useState(false);
   const ctx = useRef<AudioContext | null>(null);
   const gain = useRef<GainNode | null>(null);
@@ -117,6 +117,11 @@ export function SoundToggle({ className }: { className?: string }) {
     };
   }, []);
 
+  return { on, toggle };
+}
+
+export function SoundToggle({ className }: { className?: string }) {
+  const { on, toggle } = useGospel();
   return (
     <button
       type="button"

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
-import { SoundToggle } from "./SoundToggle";
+import { ArrowRight } from "lucide-react";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -68,13 +68,13 @@ export function Header() {
       >
         Skip to content
       </a>
-      <div className="container-page flex h-16 items-center justify-between md:h-20">
+      <div className="container-page relative flex h-16 items-center justify-between md:h-20">
         <Link href="/" className="group flex items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight" aria-label={`${site.name}, home`}>
           <span className="inline-block size-2 translate-y-[-1px] rounded-full bg-accent transition-transform duration-500 group-hover:scale-150" aria-hidden />
           {site.name}
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:absolute md:left-1/2 md:flex md:-translate-x-1/2">
           {navItems.map((item) => {
             const active = isActive(pathname, item.href);
             if (item.download)
@@ -104,12 +104,20 @@ export function Header() {
               </Link>
             );
           })}
-          <SoundToggle className="ml-2" />
-          <ThemeToggle />
         </nav>
 
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          <Link
+            href="/contact"
+            className="group inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-[0.9375rem] font-medium text-accent-fg transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+          >
+            Let&apos;s talk
+            <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
         <div className="flex items-center gap-1 md:hidden">
-          <SoundToggle />
           <ThemeToggle />
           <button
             ref={menuButton}

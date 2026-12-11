@@ -244,3 +244,106 @@ export const contactCta = {
   body: "I'm always interested in meaningful products, thoughtful collaborations, and opportunities to create better digital experiences.",
   cta: "Get in touch",
 };
+
+/**
+ * Home page (canvas layout). Facts here come from Kelvin's CV, his case studies
+ * and this site's existing copy; nothing is invented.
+ */
+export const home = {
+  hero: {
+    lines: ["Products people trust.", "Designed with care.", "Built in code."],
+    intro:
+      "Hi, I'm Kelvin, a Product Designer and Design Engineer in Lagos. For over six years I've designed fintech, SaaS, safety and learning products, from brand identity and interface to working code.",
+    workedWith: ["Activedge Technologies", "PayEdge", "Shelze", "Brandcery", "Lighthouse NG", "CcHub", "Pepcode", "Openfield"],
+  },
+  /** Cards drifting beside the hero. `kind` sets how the image is framed. */
+  shots: [
+    { slug: "hris", label: "HRIS", tag: "HR system", src: "/images/projects/hris/screen-hero.jpg", kind: "phone", tint: "#E8EEF9" },
+    { slug: "learnable", label: "LearnAble", tag: "Learning", src: "/images/projects/learnable/screen-question.jpg", kind: "phone", tint: "#FFF1DD" },
+    { slug: "payedge", label: "PayEdge", tag: "Social", src: "/images/projects/social-campaigns/payedge-scf-60-seconds.jpg", kind: "post" },
+    { slug: "pepcode", label: "Pepcode", tag: "Website", src: "/images/projects/pepcode/mobile.jpg", kind: "phone", tint: "#EAF2EE" },
+    { slug: "carone", label: "CarOne", tag: "Brand", src: "/images/projects/carone/logo-on-yellow.jpg", kind: "square" },
+    { slug: "ploutos-page", label: "Ploutos Page", tag: "Website", src: "/images/projects/ploutos/mobile.jpg", kind: "phone", tint: "#EFEAF8" },
+    { slug: "auditme", label: "AuditMe", tag: "Website", src: "/images/projects/auditme/mobile.jpg", kind: "phone", tint: "#E6F1F7" },
+    { slug: "openfield", label: "Openfield", tag: "Brand", src: "/images/projects/openfield/logo-gradient.jpg", kind: "square" },
+    { slug: "learnable", label: "LearnAble", tag: "Learning", src: "/images/projects/learnable/screen-correct.jpg", kind: "phone", tint: "#E7F5EC" },
+    { slug: "social-campaigns", label: "ActivEdge", tag: "Social", src: "/images/projects/social-campaigns/activedge-security-layers.jpg", kind: "post" },
+    { slug: "owa", label: "OWA", tag: "Website", src: "/images/projects/owa/mobile.jpg", kind: "phone", tint: "#F5ECE4" },
+    { slug: "cutting-edge-technologies", label: "CuttingEdge", tag: "Brand", src: "/images/projects/cedge/logo-on-green.jpg", kind: "square" },
+  ],
+  /** Selected work carousel, in order. */
+  selected: ["hris", "payedge", "safeng", "learnable", "movex", "alo"],
+  whyMe: {
+    statement:
+      "My strength is the space between design and engineering. I take a messy problem, find its structure, and turn it into an interface that feels obvious, then build it so it holds up.",
+    stats: [
+      { value: "6+", label: "years leading product and brand design" },
+      { value: "+60%", label: "revenue growth through UX strategy" },
+      { value: "3", label: "live products, brand to build" },
+    ],
+    image: { src: "/images/projects/hris/screen-roles.jpg", alt: "The HRIS app on a phone, showing roles and permissions." },
+  },
+  /** Brand identity grid, by slug. */
+  identities: ["kora-seasoning", "zacch", "maritama-group", "commercial-industrial-trade-fair", "bluetellura", "shelze", "dr-obinna-ike", "openfield", "cutting-edge-technologies"],
+  services: [
+    {
+      title: "Product Design (UI/UX)",
+      body: "Web and mobile products shaped around what people need and what the business is trying to achieve, from flows and wireframes to polished, tested interfaces.",
+      tags: ["User flows", "Wireframes", "Interface design", "Prototyping", "UX architecture"],
+    },
+    {
+      title: "Design Systems",
+      body: "The rules behind the screens: tokens, components and patterns that keep a product consistent as it grows and make it faster to build.",
+      tags: ["Component libraries", "Design tokens", "UI consistency", "Scalable patterns"],
+    },
+    {
+      title: "Web Design & Engineering",
+      body: "Responsive websites and landing pages, designed and then built, so what goes live is what was designed.",
+      tags: ["Responsive websites", "Landing pages", "CMS", "Frontend development"],
+    },
+    {
+      title: "Brand & Visual Identity",
+      body: "Identities with a reason behind every mark: logo, colour, type and guidelines, then carried into products, print and campaigns.",
+      tags: ["Brand identity", "Art direction", "Guidelines", "Marketing design"],
+    },
+  ],
+  /** "How I work" paragraph: each part is a chip and the sentence that follows it. */
+  process: [
+    { chip: "Understand", text: "I start from what is actually broken, for whom, and why it matters to the business." },
+    { chip: "Research", text: "Then I talk to and observe the people the product serves, and map the paths they take and where they get stuck." },
+    { chip: "Wireframe", text: "I find the structure and the flow before any visual polish," },
+    { chip: "Design", text: "then turn it into clear, consistent screens built on a system." },
+    { chip: "Prototype", text: "It becomes clickable early, so ideas are tested rather than debated." },
+    { chip: "Build", text: "Finally I work alongside engineering, or write the front-end myself, so the solution comes to life instead of being handed over." },
+  ],
+  /** Things Kelvin built in code, beyond the mockup. */
+  built: [
+    { slug: "hris", note: "A secure, multi-tenant HR system where each person sees exactly what their role allows.", type: "Web app", stackNote: "Next.js · Supabase" },
+    { slug: "learnable", note: "An inclusive learning app with 25 activities, audio for every instruction and a parent dashboard.", type: "Live MVP", stackNote: "Next.js · Supabase" },
+    { slug: "alo", note: "A reading and listening app for African stories, on the web and iPhone, with offline reading.", type: "Web + iPhone", stackNote: "Next.js · Expo" },
+    { slug: "safeng", note: "A community safety platform: report an incident in four steps, read alerts you can trust.", type: "Live prototype", stackNote: "HTML · CSS · JS" },
+    { slug: "movex", note: "A delivery brand and a working demo: book, track and manage parcels across Lagos.", type: "Live demo", stackNote: "JS · Python" },
+  ],
+  faq: [
+    {
+      q: "What kind of work do you take on?",
+      a: "Product design for web and mobile, design systems, websites and landing pages that I design and build, and brand identities. I do my best work where design has a real impact on users and on the business.",
+    },
+    {
+      q: "Do you design and code?",
+      a: "Yes. I design in Figma and build front-ends in code, from marketing sites to full products like LearnAble and HRIS. It means designs arrive ready for engineering, and I can ship them myself.",
+    },
+    {
+      q: "Are you open to new roles or projects?",
+      a: "Yes: product design and design engineering roles, and selected freelance projects.",
+    },
+    {
+      q: "Where are you based?",
+      a: "Lagos, Nigeria. I've worked both on site and remotely with teams.",
+    },
+    {
+      q: "How do we start?",
+      a: "Send me an email or a WhatsApp message with a line about the product and what you need. I'll reply with a few questions and a time to talk.",
+    },
+  ],
+};

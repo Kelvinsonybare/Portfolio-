@@ -17,6 +17,7 @@ import { site, socials } from "@/content/site";
 import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeScript } from "@/components/layout/ThemeScript";
+import { MiniPlayer } from "@/components/layout/MiniPlayer";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <MiniPlayer />
       </body>
     </html>
   );
