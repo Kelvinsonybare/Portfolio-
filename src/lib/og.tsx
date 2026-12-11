@@ -20,7 +20,7 @@ export function renderOgImage({ eyebrow, title }: { eyebrow: string; title: stri
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 26 }}>
-          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#b93a0c" }} />
+          <div style={{ width: 16, height: 16, borderRadius: 999, background: "#0A6FC7" }} />
           <span style={{ fontWeight: 600 }}>{site.name}</span>
           <span style={{ color: "#6b6a64" }}>— {eyebrow}</span>
         </div>

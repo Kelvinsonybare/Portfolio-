@@ -12,9 +12,9 @@
   --fg-muted: #6b6a64;
   --line: #dcdad2;
   --line-strong: #b9b6ac;
-  --accent: #b93a0c;
+  --accent: #0A6FC7;
   --accent-fg: #ffffff;
-  --accent-soft: #f3dfd4;
+  --accent-soft: #dcebfa;
   --surface: #e9e7df;
   --card: #ffffff;
   color-scheme: light;
@@ -27,9 +27,9 @@
   --fg-muted: #9a9892;
   --line: #2a2926;
   --line-strong: #44423d;
-  --accent: #ff7b47;
+  --accent: #38bdf8;
   --accent-fg: #0e0e0d;
-  --accent-soft: #3a1e12;
+  --accent-soft: #0b2a40;
   --surface: #1c1b19;
   --card: #161614;
   color-scheme: dark;
@@ -193,7 +193,7 @@ body::after {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(38% 62% at var(--glow-x, 35%) 100%, #ffd36b 0%, #ff8a1f 24%, #f0461b 48%, rgb(200 30 10 / 0.55) 68%, transparent 84%);
+    radial-gradient(38% 62% at var(--glow-x, 35%) 100%, #bfe6ff 0%, #5cc0ff 24%, #1f86e6 48%, rgb(10 70 160 / 0.55) 68%, transparent 84%);
   filter: blur(18px);
   transform-origin: var(--glow-x, 35%) 100%;
   animation: glow-breathe 9s ease-in-out infinite alternate;
