@@ -34,6 +34,7 @@ export const ferrylink: Project = {
     { value: "1", label: "Mark: a ferry's bow, seen from above" },
     { value: "5", label: "Colours, each with a set share" },
     { value: "3", label: "Questions the brand answers: route, fare, operator" },
+    { value: "4", label: "Entry points on social: Routes, Fares, Safety, Report" },
   ],
   featured: false,
   order: 4.5,
