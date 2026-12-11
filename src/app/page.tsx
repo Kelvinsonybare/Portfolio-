@@ -13,7 +13,13 @@ export default function HomePage() {
   const selected: CarouselItem[] = home.selected
     .map((s) => getProjectBySlug(s))
     .filter((p): p is NonNullable<typeof p> => !!p)
-    .map((p) => ({ slug: p.slug, title: p.title, subtitle: p.subtitle, categories: p.categories, year: p.year, cover: p.cover, tint: p.tint }));
+    .map((p) => {
+      const loop = p.loops?.find((l) => l.width >= l.height);
+      return {
+        slug: p.slug, title: p.title, subtitle: p.subtitle, categories: p.categories, year: p.year, status: p.status, cover: p.cover, tint: p.tint,
+        film: loop ? { src: loop.src, poster: loop.poster } : undefined,
+      };
+    });
 
   return (
     <>

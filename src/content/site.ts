@@ -272,7 +272,7 @@ export const home = {
     { slug: "cutting-edge-technologies", label: "CuttingEdge", tag: "Brand", src: "/images/projects/cedge/logo-on-green.jpg", kind: "square" },
   ],
   /** Selected work carousel, in order. */
-  selected: ["hris", "payedge", "safeng", "learnable", "movex", "alo"],
+  selected: ["payedge", "safeng", "learnable", "movex", "hris", "alo"],
   whyMe: {
     statement:
       "My strength is the space between design and engineering. I take a messy problem, find its structure, and turn it into an interface that feels obvious, then build it so it holds up.",
@@ -284,7 +284,7 @@ export const home = {
     image: { src: "/images/projects/hris/screen-roles.jpg", alt: "The HRIS app on a phone, showing roles and permissions." },
   },
   /** Brand identity grid, by slug. */
-  identities: ["kora-seasoning", "zacch", "maritama-group", "commercial-industrial-trade-fair", "bluetellura", "shelze", "dr-obinna-ike", "openfield", "cutting-edge-technologies"],
+  identities: ["ferrylink-ng", "kora-seasoning", "zacch", "maritama-group", "commercial-industrial-trade-fair", "bluetellura", "shelze", "openfield", "cutting-edge-technologies"],
   services: [
     {
       title: "Product Design (UI/UX)",

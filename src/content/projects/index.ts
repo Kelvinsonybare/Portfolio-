@@ -21,10 +21,11 @@ import { learnable } from "./learnable";
 import { socialCampaigns } from "./social-campaigns";
 import { shelze } from "./shelze";
 import { alo } from "./alo";
+import { ferrylink } from "./ferrylink";
 import { hris } from "./hris";
 
 /**
  * To add a project: copy one of the files in this folder, edit it, and add it
  * to this array. Set `published: false` to keep a draft off the site.
  */
-export const allProjects: Project[] = [payedge, safeng, learnable, hris, movex, alo, kora, zacch, citf, shelze, maritama, bluetellura, openfield, obinnaIke, carone, ploutos, owa, pepcode, auditme, cedge, uiDesign, corporateWebsites, socialCampaigns];
+export const allProjects: Project[] = [payedge, safeng, learnable, hris, movex, alo, ferrylink, kora, zacch, citf, shelze, maritama, bluetellura, openfield, obinnaIke, carone, ploutos, owa, pepcode, auditme, cedge, uiDesign, corporateWebsites, socialCampaigns];
