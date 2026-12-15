@@ -12,6 +12,13 @@ const serif = localFont({
   variable: "--font-instrument-serif",
   display: "swap",
 });
+// Variable display face (weight, width and optical size) for headlines.
+const display = localFont({
+  src: "../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
 import "@/styles/globals.css";
 import { site, socials } from "@/content/site";
 import { Header } from "@/components/navigation/Header";
@@ -42,7 +49,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e0d",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e9ecef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1420" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -59,7 +69,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable} ${display.variable}`}>
       <head>
         <ThemeScript />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
