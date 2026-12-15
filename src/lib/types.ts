@@ -96,9 +96,23 @@ export interface ProjectLoop {
 }
 
 /** A headline result or fact for the "At a glance" strip on a case study. */
+/** What a headline figure is, so a design spec is never read as a business result. */
+export type ResultKind = "result" | "spec" | "test" | "scope" | "context" | "status" | "role";
+
 export interface ProjectResult {
   value: string;
   label: string;
+  kind?: ResultKind;
+}
+
+/** The case in brief: the questions a hiring manager asks, answered from the case study. */
+export interface ProjectStory {
+  problem: string;
+  challenge: string;
+  role: string;
+  approach: string[];
+  build: string;
+  outcome: string;
 }
 
 export interface ProjectFact {
@@ -130,6 +144,8 @@ export interface Project {
   cover?: ProjectImage;
   /** Up to four headline results shown near the top of the case study. Facts only, no invented metrics. */
   results?: ProjectResult[];
+  /** Summary shown at the top of flagship case studies. */
+  story?: ProjectStory;
   /** Brand film shown instead of the cover at the top of the case study. */
   film?: ProjectFilm;
   /** Short motion loops shown under the film, e.g. the logo intro. */

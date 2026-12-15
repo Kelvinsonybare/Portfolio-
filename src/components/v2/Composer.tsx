@@ -23,6 +23,15 @@ export function Composer({ email, whatsapp }: { email: string; whatsapp: string 
   const [org, setOrg] = useState("");
   const [msg, setMsg] = useState("");
   const [error, setError] = useState("");
+  const [sentBy, setSentBy] = useState<"email" | "whatsapp" | null>(null);
+  const [copied, setCopied] = useState<"msg" | "email" | null>(null);
+  const copy = async (what: "msg" | "email") => {
+    try {
+      await navigator.clipboard.writeText(what === "msg" ? `${subject()}\n\n${body()}` : email);
+      setCopied(what);
+      window.setTimeout(() => setCopied(null), 2000);
+    } catch {}
+  };
   const id = useId();
   const t = TOPICS.find((x) => x.id === topic)!;
 
@@ -40,6 +49,7 @@ export function Composer({ email, whatsapp }: { email: string; whatsapp: string 
       return;
     }
     setError("");
+    setSentBy(via);
     const url =
       via === "email"
         ? `mailto:${email}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body())}`
@@ -100,6 +110,20 @@ export function Composer({ email, whatsapp }: { email: string; whatsapp: string 
             <MessageCircle aria-hidden className="size-4" /> Send on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
           </button>
         </div>
+        {sentBy && (
+          <div role="status" className="v2-in mt-5 rounded-2xl border border-line-strong bg-bg p-4 text-[0.9375rem]">
+            <p className="font-medium">{sentBy === "email" ? "Your email app should have opened with the message ready." : "WhatsApp should have opened with the message ready."}</p>
+            <p className="mt-1 text-muted">Nothing opened? Copy the message and send it to {email} from wherever you write email.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" onClick={() => copy("msg")} className="rounded-full border border-line-strong px-4 py-2 font-medium hover:border-fg">
+                {copied === "msg" ? "Message copied" : "Copy message"}
+              </button>
+              <button type="button" onClick={() => copy("email")} className="rounded-full border border-line-strong px-4 py-2 font-medium hover:border-fg">
+                {copied === "email" ? "Address copied" : "Copy email address"}
+              </button>
+            </div>
+          </div>
+        )}
       </form>
 
       {/* Live preview of the message as a chat thread. */}

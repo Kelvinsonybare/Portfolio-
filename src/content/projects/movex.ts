@@ -39,11 +39,25 @@ export const movex: Project = {
     1500,
   ),
   results: [
-    { value: "4", label: "Delivery states, shown the same way everywhere" },
-    { value: "3", label: "Steps to book a delivery" },
-    { value: "16", label: "Automated tests passing on the full-stack app" },
-    { value: "Live", label: "Demo with tracking and a booking dashboard" },
+    { value: "4", label: "Delivery states, shown the same way everywhere", kind: "spec" },
+    { value: "3", label: "Steps to book a delivery", kind: "spec" },
+    { value: "16", label: "Automated tests passing on the full-stack app", kind: "test" },
+    { value: "Live demo", label: "Demo with tracking and a booking dashboard", kind: "status" },
   ],
+  story: {
+    problem:
+      "Sending a parcel across Lagos too often means phone calls, guesswork and waiting. The first Movex identity was calm and forest green, and it could have been anywhere.",
+    challenge:
+      "Make a delivery brand that feels unmistakably Lagos, and make a parcel's status impossible to misread on every screen it appears.",
+    role: "I did the brand identity, product design, UI design and design engineering, from the logo to the full-stack build.",
+    approach: [
+      "Borrow the city's confidence: Danfo Yellow and black, from the buses everyone in Lagos knows.",
+      "One status system everywhere: four words and one progress bar, used the same way on the site, the dashboard and the app.",
+      "Lead with the answer: booking takes three steps, and every message says what happened first (“Booked. It's on the list.”).",
+    ],
+    build: "A front-end demo is live with tracking and a booking dashboard. Behind it is a full-stack Python and SQLite app with hashed passwords, server-side sessions, CSRF protection and rate limits, with 16 automated tests passing.",
+    outcome: "A concept with a working demo. Real courier dispatch, GPS, payments and rates are not connected, and the app has not had an independent security audit.",
+  },
   repoUrl: "https://github.com/Kelvinsonybare/Movex",
   loops: [
     {

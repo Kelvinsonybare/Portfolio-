@@ -1,12 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowDown, Download } from "lucide-react";
-import { home, site } from "@/content/site";
+import { ArrowDown } from "lucide-react";
+import { site } from "@/content/site";
 import { LocalClock } from "@/components/ui/LocalClock";
 
 const LINES = ["Kelvin", "Sonybare"];
+
+/** What I'm hired for; supporting skills live on the About page. */
+const POSITIONING = ["Product design", "UX/UI design", "Design engineering"];
 
 /* Heavy and condensed at rest; light and wide under the cursor. */
 const REST = { wght: 780, wdth: 78 };
@@ -90,7 +94,7 @@ export function Hero() {
   return (
     <section ref={root} aria-labelledby="hero-name" className="v2-hero relative overflow-hidden">
       <div className="container-page flex flex-col pb-10 pt-6 md:min-h-[calc(100svh-5rem)] md:pb-10">
-        <div className="v2-rise flex flex-wrap items-center justify-between gap-3 text-[0.9375rem]" style={{ ["--d" as string]: "0.9s" }}>
+        <div className="v2-rise flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]" style={{ ["--d" as string]: "0.9s" }}>
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-3.5 py-1.5 shadow-[0_1px_0_var(--line)]">
             <span aria-hidden className="relative flex size-2">
               <span className="absolute inset-0 animate-ping rounded-full bg-[#16a34a] opacity-60 motion-reduce:animate-none" />
@@ -131,21 +135,30 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[minmax(0,36rem)_1fr] md:items-end">
+        <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[minmax(0,40rem)_1fr] md:items-end">
           <div className="v2-rise flex items-start gap-4" style={{ ["--d" as string]: "1s" }}>
             <Image src="/images/kelvin-avatar.webp" alt="" width={817} height={900} sizes="4rem" className="h-auto w-16 shrink-0 md:hidden" />
-            <p className="text-[1.0625rem] leading-relaxed text-muted md:text-[1.125rem]">
-              <span className="font-medium text-fg">{site.role}, Lagos.</span>{" "}
-              {home.hero.intro.replace(/^Hi, I'm Kelvin, a Product Designer and Design Engineer in Lagos\. /, "")}
-            </p>
+            <div>
+              <p className="font-display text-[clamp(1.375rem,1.1rem+1vw,2rem)] font-bold leading-[1.1] tracking-[-0.03em] text-fg">
+                I turn complex problems into thoughtful digital products.
+              </p>
+              <p className="mt-3 text-[1.0625rem] leading-relaxed text-muted md:text-[1.125rem]">
+                {site.role} in Lagos. I work across product strategy, UX, interface design, brand systems and front-end development to help businesses bring useful digital experiences to life.
+              </p>
+              <ul aria-label="What I do" className="mt-4 flex flex-wrap gap-2">
+                {POSITIONING.map((p) => (
+                  <li key={p} className="rounded-full border border-line-strong bg-card px-3.5 py-1.5 text-[0.875rem] font-medium">{p}</li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className="v2-rise flex flex-wrap gap-2 md:justify-end" style={{ ["--d" as string]: "1.1s" }}>
             <a href="#work" className="v2-btn bg-fg text-bg">
-              See selected work <ArrowDown aria-hidden className="size-4" />
+              View my work <ArrowDown aria-hidden className="size-4" />
             </a>
-            <a href={site.resume.href} download={site.resume.filename} className="v2-btn border border-line-strong bg-card text-fg">
-              Resume <Download aria-hidden className="size-4" />
-            </a>
+            <Link href="/contact" className="v2-btn border border-line-strong bg-card text-fg">
+              Let&apos;s work together
+            </Link>
           </div>
         </div>
       </div>

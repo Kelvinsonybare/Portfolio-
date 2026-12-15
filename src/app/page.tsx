@@ -6,6 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 import { about, home, site } from "@/content/site";
 import { getProjectBySlug } from "@/lib/projects";
 import { highlightTsx } from "@/lib/highlight";
+import { RESULT_KIND, statusLabel } from "@/lib/result-kind";
 import { Hero } from "@/components/v2/Hero";
 import { WorkStack, type StackItem } from "@/components/v2/WorkStack";
 import { DesignCode } from "@/components/v2/DesignCode";
@@ -20,8 +21,9 @@ export const metadata = createMetadata({ path: "/" });
 /** Tools from the CV, grouped by what they're for. */
 const TOOL_GROUPS: { label: string; match: string[] }[] = [
   { label: "Design", match: ["Figma", "Adobe Creative Suite", "Adobe XD", "After Effects", "CorelDRAW"] },
-  { label: "Build", match: ["Framer", "Webflow", "WordPress", "JavaScript", "React (learning)"] },
-  { label: "AI-assisted engineering", match: ["Claude Code", "Cursor"] },
+  { label: "Build", match: ["Framer", "Webflow", "WordPress", "JavaScript"] },
+  { label: "Development workflow", match: ["Claude Code", "Cursor"] },
+  { label: "Currently learning", match: ["React (learning)"] },
 ];
 
 const CARD_FILE = "src/components/v2/ProfileCard.tsx";
@@ -40,7 +42,8 @@ export default function HomePage() {
         year: p.year,
         categories: p.categories,
         tint: p.tint ?? "#0d1b2a",
-        results: p.results ?? [],
+        status: statusLabel(p.status),
+        results: (p.results ?? []).map((r) => ({ ...r, kind: r.kind ? RESULT_KIND[r.kind] : undefined })),
         cover: p.cover ? { src: p.cover.src, alt: p.cover.alt } : undefined,
         film: loop ? { src: loop.src, poster: loop.poster } : undefined,
       };
@@ -64,7 +67,7 @@ export default function HomePage() {
         <SectionTitle
           id="work-heading"
           title={<>Selected<br />work</>}
-          note="Six products I took from problem to launch: the brand, the interface and, often, the code. Each card links to the full case study."
+          note="Six products, from a live fintech platform to working prototypes. Each card says what it is, labels what every number means, and links to the full case study."
           action={<Link href="/work" className="inline-flex items-center gap-1.5 font-medium link-underline">Every project <ArrowUpRight aria-hidden className="size-4" /></Link>}
         />
         <WorkStack items={work} />

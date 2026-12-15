@@ -30,11 +30,25 @@ export const safeng: Project = {
   },
   // gallery: [{ src: "/images/projects/safeng/screen-1.jpg", alt: "…", width: 1600, height: 1000 }],
   results: [
-    { value: "4", label: "Short steps to report an incident" },
-    { value: "3", label: "Pin states everyone learns at a glance: live, verified, resolved" },
-    { value: "800 ms", label: "Confirm sequence that tells a reporter they've been heard" },
-    { value: "Live", label: "Working prototype at safeng.vercel.app" },
+    { value: "4", label: "Short steps to report an incident", kind: "spec" },
+    { value: "3", label: "Pin states everyone learns at a glance: live, verified, resolved", kind: "spec" },
+    { value: "800 ms", label: "Confirm sequence that tells a reporter they've been heard", kind: "spec" },
+    { value: "Live demo", label: "Working prototype at safeng.vercel.app", kind: "status" },
   ],
+  story: {
+    problem:
+      "Local safety information is scattered across social media, messaging groups and informal channels, so it's hard to know what is happening nearby, whether it's true, and how serious it is.",
+    challenge:
+      "Reporting has to be quick, but an unchecked report must never look confirmed, and a reporter's location must never be exposed. Speed, trust and privacy pull in different directions.",
+    role: "I did the product design, brand identity, UI/UX design and front-end development, working from a product requirements document.",
+    approach: [
+      "Make trust visible: every report carries its verification state, from submitted to officially confirmed, instead of treating all reports equally.",
+      "Protect people by default: reporter locations are never shown, and sensitive incidents use approximate locations.",
+      "Keep reporting short and calm: four guided steps that end on “Report sent.”, designed for phones first.",
+    ],
+    build: "A responsive web prototype in HTML, CSS and JavaScript, built in the brand's own design language. It works on phones, with a keyboard, and with reduced motion, and is live at safeng.vercel.app.",
+    outcome: "A concept MVP: a working prototype and a full brand identity system with guidelines and a brand film. It hasn't been launched to the public, so there are no usage figures.",
+  },
   film: {
     src: "/videos/safeng-film.mp4",
     poster: "/videos/safeng-film.jpg",

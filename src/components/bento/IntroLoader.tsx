@@ -12,7 +12,7 @@ import { INTRO_KEY } from "@/components/layout/ThemeScript";
  * inline script in ThemeScript sets before first paint (home page, first
  * visit this session, motion allowed), so without JavaScript nothing shows.
  */
-const DURATION = 2700;
+const DURATION = 1700;
 
 export function IntroLoader() {
   const [armed, setArmed] = useState(false);
@@ -28,7 +28,7 @@ export function IntroLoader() {
     let raf = 0;
     const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / (DURATION - 900));
+      const p = Math.min(1, (now - start) / (DURATION - 600));
       setZoom(Math.round(640 - 540 * ease(p)));
       if (p < 1) raf = requestAnimationFrame(tick);
       else setPhase("settle");

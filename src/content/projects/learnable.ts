@@ -37,10 +37,10 @@ export const learnable: Project = {
     1500,
   ),
   results: [
-    { value: "25", label: "Activities across four kinds of learning" },
-    { value: "0", label: "Timers, penalties or buzzers: built for children who learn differently" },
-    { value: "100%", label: "Instructions that can be heard aloud" },
-    { value: "Live", label: "MVP with accounts, child profiles and a parent dashboard" },
+    { value: "25", label: "Activities across four kinds of learning", kind: "scope" },
+    { value: "0", label: "Timers, penalties or buzzers: built for children who learn differently", kind: "spec" },
+    { value: "100%", label: "Instructions that can be heard aloud", kind: "spec" },
+    { value: "Live", label: "MVP with accounts, child profiles and a parent dashboard", kind: "status" },
   ],
   repoUrl: "https://github.com/Kelvinsonybare/Kelvinsonybare-learnable",
   film: {

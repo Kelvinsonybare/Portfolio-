@@ -1,3 +1,5 @@
+import { CaseBrief } from "@/components/v2/CaseBrief";
+import { RESULT_KIND, statusLabel } from "@/lib/result-kind";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -54,7 +56,7 @@ export default async function CaseStudyPage({ params }: Props) {
     project.client && { label: "Client", value: project.client },
     { label: "Year", value: project.year },
     project.timeline && { label: "Timeline", value: project.timeline },
-    project.status && { label: "Status", value: project.status },
+    project.status && { label: "Status", value: statusLabel(project.status)! },
     project.team && { label: "Team", value: project.team, wide: true },
     project.stack && { label: "Stack", value: project.stack.join(" · "), wide: true },
   ].filter(Boolean) as { label: string; value: string; wide?: boolean }[];
@@ -111,12 +113,14 @@ export default async function CaseStudyPage({ params }: Props) {
             {project.results.map((r) => (
               <div key={r.label} className="bg-bg p-5 md:p-6">
                 <dt className="sr-only">{r.label}</dt>
+                {r.kind && <dd className="mb-3 inline-block rounded-full bg-surface px-2.5 py-0.5 text-[0.8125rem] text-muted">{RESULT_KIND[r.kind]}</dd>}
                 <dd className="text-h2 font-medium tracking-tight">{r.value}</dd>
                 <dd className="mt-2 text-[0.9375rem] leading-snug text-muted">{r.label}</dd>
               </div>
             ))}
           </dl>
         )}
+        {project.story && <CaseBrief story={project.story} />}
         {(project.liveUrl || project.repoUrl || project.guidelines || project.documents?.length) && (
           <div className="mt-10 flex flex-wrap gap-3">
             {project.liveUrl && (

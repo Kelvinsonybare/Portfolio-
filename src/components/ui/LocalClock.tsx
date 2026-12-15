@@ -42,7 +42,8 @@ export function LocalClock({ className }: { className?: string }) {
       <span>{site.clock.city}</span>
       <span aria-hidden>·</span>
       <time aria-label={`Local time in ${site.clock.city}`} className="tabular-nums" suppressHydrationWarning>
-        {time ?? "--:--:--"}
+        {/* Before the script runs (and for crawlers), show the time zone, not dashes. */}
+        {time ?? "GMT+1"}
       </time>
     </span>
   );

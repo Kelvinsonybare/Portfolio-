@@ -330,8 +330,10 @@ body::after {
 
 /* Route-change blur-fade (app/template.tsx) */
 @keyframes page-in {
+  /* Start partly visible: content that begins fully transparent isn't counted
+     as the page's largest paint, which hides real load times. */
   from {
-    opacity: 0;
+    opacity: 0.35;
     transform: translateY(10px);
     filter: blur(6px);
   }
@@ -1091,8 +1093,9 @@ body:has(.bento) > footer { margin-top: 0; }
 /* Process steps light up as the line reaches them. */
 .v2-step .v2-dot { transition: background-color 0.4s, border-color 0.4s, color 0.4s, transform 0.5s var(--ease-out-expo); }
 .v2-step[data-on="1"] .v2-dot { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); transform: scale(1.12); }
-.v2-step h3, .v2-step p { transition: opacity 0.5s; }
-.v2-step[data-on="0"] h3, .v2-step[data-on="0"] p { opacity: 0.45; }
+.v2-step h3 { transition: color 0.5s; }
+/* Steps the line hasn't reached are muted, but still readable. */
+.v2-step[data-on="0"] h3 { color: var(--fg-muted); }
 .v2-step .v2-sticker { transition: opacity 0.6s, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .v2-step[data-on="0"] .v2-sticker { opacity: 0; transform: translateY(-40%) scale(0.7) rotate(-10deg); }
 

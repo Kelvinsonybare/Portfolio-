@@ -14,7 +14,8 @@ export type StackItem = {
   year: string;
   categories: string[];
   tint: string;
-  results: { value: string; label: string }[];
+  status?: string;
+  results: { value: string; label: string; kind?: string }[];
   cover?: { src: string; alt: string };
   film?: { src: string; poster: string };
 };
@@ -120,7 +121,9 @@ export function WorkStack({ items }: { items: StackItem[] }) {
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.875rem]" style={{ color: ink.muted }}>
                     <span className="font-display text-[1rem] font-semibold" style={{ color: ink.fg }}>{String(i + 1).padStart(2, "0")}/{String(items.length).padStart(2, "0")}</span>
                     <span>{it.year}</span>
-                    <span>{it.categories.slice(0, 2).join(", ")}</span>
+                    {it.status && (
+                      <span className="rounded-full px-2.5 py-0.5 text-[0.8125rem] font-medium" style={{ background: ink.rule, color: ink.fg }}>{it.status}</span>
+                    )}
                   </p>
                   <div>
                     <h3 className="font-display text-[clamp(2.5rem,1.6rem+3.6vw,5rem)] font-[750] leading-[0.92] tracking-[-0.035em] [font-variation-settings:'wdth'_85]">{it.title}</h3>
@@ -130,7 +133,10 @@ export function WorkStack({ items }: { items: StackItem[] }) {
                     <dl className="mt-auto grid grid-cols-2 gap-x-6 gap-y-4 border-t pt-5 sm:grid-cols-3" style={{ borderColor: ink.rule }}>
                       {it.results.slice(0, 3).map((r) => (
                         <div key={r.label} className="flex flex-col-reverse gap-1">
-                          <dt className="text-[0.8125rem] leading-snug" style={{ color: ink.muted }}>{r.label}</dt>
+                          <dt className="text-[0.8125rem] leading-snug" style={{ color: ink.muted }}>
+                            {r.kind && <span className="mb-1 block text-[0.75rem] font-semibold" style={{ color: ink.fg }}>{r.kind}</span>}
+                            {r.label}
+                          </dt>
                           <dd className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.25rem)] font-bold leading-none tracking-[-0.03em]">{r.value}</dd>
                         </div>
                       ))}

@@ -93,10 +93,13 @@ export default function ResumePage() {
 
             <Block id="tools" title="Tools and technologies">
               <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-                {resume.tools.map((t) => (
+                {resume.tools.filter((t) => !t.includes("(in progress)")).map((t) => (
                   <li key={t} className="text-[1rem]">{t}</li>
                 ))}
               </ul>
+              <p className="mt-4 text-[0.9375rem] text-muted">
+                Currently learning: {resume.tools.filter((t) => t.includes("(in progress)")).map((t) => t.replace(" (in progress)", "")).join(", ")}
+              </p>
             </Block>
 
             <Block id="education" title="Education and certifications">

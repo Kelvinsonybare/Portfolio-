@@ -43,7 +43,7 @@ export function ProjectFilm({ film, title, tint }: { film: Film; title: string; 
               type="button"
               onClick={play}
               className="group absolute inset-0 flex items-end justify-center rounded-[18px] pb-[9%] focus-visible:outline-4 focus-visible:outline-offset-4"
-              aria-label={`Play the ${title} brand film, with sound`}
+              aria-label={`Play film · sound on: the ${title} brand film`}
             >
               <span className="flex items-center gap-3 rounded-full bg-[#111]/85 px-6 py-4 text-base font-medium text-white shadow-lg transition-transform group-hover:scale-105">
                 <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-current"><path d="M8 5.5v13l10.5-6.5z" /></svg>

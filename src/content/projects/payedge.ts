@@ -28,11 +28,25 @@ export const payedge: Project = {
     height: 1500,
   },
   results: [
-    { value: "3", label: "Audiences served in one platform: buyers, suppliers and funders" },
-    { value: "60–120", label: "Days small businesses wait to be paid, the gap PayEdge closes" },
-    { value: "Lead", label: "Design lead across product, brand and website" },
-    { value: "Live", label: "Shipped and running at payedge.co" },
+    { value: "3", label: "Audiences served in one platform: buyers, suppliers and funders", kind: "scope" },
+    { value: "60–120", label: "Days small businesses wait to be paid, the gap PayEdge closes", kind: "context" },
+    { value: "Lead", label: "Design lead across product, brand and website", kind: "role" },
+    { value: "Live", label: "Shipped and running at payedge.co", kind: "status" },
   ],
+  story: {
+    problem:
+      "Small and medium businesses across Nigeria wait 60 to 120 days to be paid. Corporates face strained working capital, and banks find lending to small businesses too risky.",
+    challenge:
+      "One platform had to work for three very different customers: procurement leaders, small suppliers and banks. Supply chain finance is unfamiliar to many of the people it helps, and nothing works unless people trust a platform that moves money between companies and banks.",
+    role: "As Creative Lead at Activedge Technologies, I directed PayEdge's design across the product, the brand and the website, leading the Activedge design team.",
+    approach: [
+      "Give each audience its own way in: the homepage hero rotates through a message for buyers, suppliers and funders, and each has a solutions page written around its own problem.",
+      "Put trust up front: security and compliance (GDPR and PCI DSS, two-factor authentication, role-based access) sit in the main story, not a footer.",
+      "Explain before asking: the site is organised around the questions each visitor brings, and every path ends at one action, book a demo.",
+    ],
+    build: "The product, brand and website shipped. The website is live at payedge.co, presenting the platform's features, seven industries and the three audience journeys.",
+    outcome: "A live platform and website that a strategic partner describes as enabling a new model of partnership between banks, corporates and SMEs. I don't have usage or revenue figures to share for PayEdge, so none are shown.",
+  },
   featured: true,
   order: 1,
   published: true,

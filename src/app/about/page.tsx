@@ -25,8 +25,15 @@ const STICKERS = [
   { text: "Mentor", bg: "#ffffff", fg: "#0d1b2a", x: 74, y: 30, r: 7 },
 ];
 
+/** How Kelvin is positioned: the job, and what supports it. */
+const PRIMARY = ["Product design", "UX/UI design", "Design engineering", "Product thinking"];
+const SUPPORTING = ["Brand identity", "Visual communication", "Front-end development", "Design systems"];
+
 export default function AboutPage() {
   const headline = plain(about.headline);
+  const isLearning = (t: string) => /\((learning|in progress)\)/i.test(t);
+  const tools = about.tools.filter((t) => !isLearning(t));
+  const learning = about.tools.filter(isLearning);
   return (
     <div className="v2">
       {/* Hero: headline beside the sticker board */}
@@ -120,23 +127,41 @@ export default function AboutPage() {
         <ExperienceOpen items={resume.experience} />
       </section>
 
-      {/* Expertise and tools */}
+      {/* What I'm hired for, what supports it, and the tools */}
       <section aria-labelledby="skills-heading" className="container-page pt-24 md:pt-36">
-        <SectionTitle id="skills-heading" title={<>Skills and<br />tools</>} />
-        <div className="grid gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-16">
-          <ul className="grid gap-x-8 sm:grid-cols-2">
-            {about.expertise.map((e) => (
-              <li key={e} className="flex items-center gap-3 border-b border-line py-4 text-[1.0625rem]">
-                <span aria-hidden className="size-2 shrink-0 rounded-[3px] bg-accent" />
-                {e}
-              </li>
-            ))}
-          </ul>
+        <SectionTitle id="skills-heading" title={<>What I&apos;m<br />hired for</>} note="Product design is the job. Brand, systems and front-end work are what let me take a product further than the mockup." />
+        <div className="grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          <div className="bg-fg p-7 text-bg md:p-10">
+            <h3 className="text-[0.9375rem] opacity-80">Primary</h3>
+            <ul className="mt-4 space-y-1">
+              {PRIMARY.map((x) => (
+                <li key={x} className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,3rem)] font-[780] leading-[1.05] tracking-[-0.035em]">{x}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-card p-7 md:p-10">
+            <h3 className="text-[0.9375rem] text-muted">Supporting</h3>
+            <ul className="mt-4 space-y-2">
+              {SUPPORTING.map((x) => (
+                <li key={x} className="font-display text-[1.5rem] font-bold leading-tight tracking-[-0.02em]">{x}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-16">
           <div>
             <h3 className="text-[0.9375rem] text-muted">Tools I use</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {about.tools.map((t) => (
+              {tools.map((t) => (
                 <li key={t} className="rounded-full border border-line-strong bg-card px-4 py-2 text-[0.9375rem]">{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-[0.9375rem] text-muted">Currently learning</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {learning.map((t) => (
+                <li key={t} className="rounded-full border border-dashed border-line-strong px-4 py-2 text-[0.9375rem]">{t.replace(/\s*\((learning|in progress)\)/i, "")}</li>
               ))}
             </ul>
           </div>
