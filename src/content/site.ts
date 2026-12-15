@@ -59,7 +59,7 @@ export const liveSites: string[] = [
 export const navItems: { label: string; href: string; download?: boolean }[] = [
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Resume", href: "/resume/kelvin-sonybare-resume.pdf", download: true },
+  { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
 

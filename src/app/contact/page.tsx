@@ -1,7 +1,12 @@
-import { ArrowUpRight, MessageCircle, FileText } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, FileText } from "lucide-react";
+import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { site, socials } from "@/content/site";
 import { CopyEmail } from "@/components/ui/CopyEmail";
+import { LocalClock } from "@/components/ui/LocalClock";
+import { PageHero } from "@/components/v2/PageHero";
+import { Composer } from "@/components/v2/Composer";
 
 export const metadata = createMetadata({
   title: "Contact",
@@ -9,77 +14,59 @@ export const metadata = createMetadata({
   path: "/contact",
 });
 
-// Opens a WhatsApp chat with a short inquiry template already typed.
-const whatsappInquiry = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-  "Hi Kelvin, I'd like to talk about a project.\n\nA bit about the project:\n\nTimeline:\n\nBudget range (optional):\n\nLinks:",
-)}`;
-
 export default function ContactPage() {
   return (
-    <section aria-labelledby="contact-title" className="container-page pt-12 md:pt-24">
-      <p className="label mb-6 text-muted">Contact</p>
-      <h1 id="contact-title" className="max-w-5xl text-h1 font-medium text-balance">
-        Let&apos;s talk about what you&apos;re building.
-      </h1>
-      <p className="mt-8 max-w-2xl text-lead text-muted">
-        Whether it&apos;s a role, a project or an idea that needs shaping, email is the best way to reach me. {site.availability}
-      </p>
-
-      <div className="mt-16 grid gap-16 md:mt-24 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-7">
-          <h2 className="label mb-4 text-muted">Email</h2>
-          <a
-            href={`mailto:${site.email}`}
-            className="group inline-flex items-center gap-3 break-all text-h2 font-medium transition-colors hover:text-accent"
-          >
-            {site.email}
-            <ArrowUpRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-          </a>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={whatsappInquiry}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fg px-5 py-3 text-[0.9375rem] font-medium text-bg transition-colors hover:bg-accent hover:text-accent-fg"
-            >
-              <MessageCircle aria-hidden className="size-4" />
-              Start a project inquiry
-              <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
-            </a>
-            <CopyEmail email={site.email} />
+    <div className="v2">
+      <PageHero
+        id="contact-title"
+        word="Hello"
+        lead={<>Hiring, starting a project, or curious about something in my work? Write it below and send it from your own email or WhatsApp. {site.availability}</>}
+        aside={
+          <div className="flex items-end gap-4">
+            <div className="text-right text-[0.9375rem] text-muted">
+              <p>It&apos;s now</p>
+              <LocalClock />
+            </div>
+            <Image src="/images/kelvin-thumbs.webp" alt="" width={418} height={414} sizes="8rem" className="v2-float w-28 md:w-32" />
           </div>
-        </div>
+        }
+      />
 
-        <div className="md:col-span-4 md:col-start-9">
-          <h2 className="label mb-4 text-muted">Elsewhere</h2>
-          <ul className="border-b border-line">
+      <section aria-label="Write to me" className="container-page">
+        <Composer email={site.email} whatsapp={site.whatsapp} />
+      </section>
+
+      <section aria-labelledby="direct-heading" className="container-page pt-20 md:pt-28">
+        <h2 id="direct-heading" className="font-display text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] font-[780] leading-none tracking-[-0.04em]">Or reach me directly</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div className="flex flex-col justify-between gap-6 rounded-[1.75rem] bg-fg p-6 text-bg md:p-8">
+            <p className="text-[0.9375rem] opacity-80">Email</p>
+            <a href={`mailto:${site.email}`} className="break-all font-display text-[clamp(1.5rem,1rem+2vw,2.75rem)] font-bold leading-tight tracking-[-0.03em] underline-offset-4 hover:underline">
+              {site.email}
+            </a>
+            <div className="[&_button]:border-bg/40 [&_button]:text-bg [&_button:hover]:border-bg">
+              <CopyEmail email={site.email} />
+            </div>
+          </div>
+          <ul className="grid gap-2">
             {socials.map((s) => (
               <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between border-t border-line py-4 text-lg transition-colors hover:text-accent"
-                >
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between rounded-[1.25rem] bg-card px-5 py-4 text-[1.0625rem] font-medium transition-colors hover:bg-fg hover:text-bg">
                   {s.label}
-                  <ArrowUpRight aria-hidden className="size-5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                  <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}
             <li>
-              <a
-                href={site.resume.href}
-                download={site.resume.filename}
-                className="group flex items-center justify-between border-t border-line py-4 text-lg transition-colors hover:text-accent"
-              >
-                Resume (PDF)
-                <FileText aria-hidden className="size-5 text-muted group-hover:text-accent" />
-              </a>
+              <Link href="/resume" className="group flex items-center justify-between rounded-[1.25rem] bg-card px-5 py-4 text-[1.0625rem] font-medium transition-colors hover:bg-fg hover:text-bg">
+                Resume
+                <FileText aria-hidden className="size-5" />
+              </Link>
             </li>
           </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

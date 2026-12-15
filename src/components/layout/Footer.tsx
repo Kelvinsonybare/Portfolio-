@@ -31,7 +31,7 @@ export function Footer() {
             ))}
             <li>
               <a href={site.resume.href} download={site.resume.filename} className="link-underline">
-                Resume
+                Resume (PDF)
               </a>
             </li>
           </ul>

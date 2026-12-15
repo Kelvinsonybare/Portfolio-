@@ -1107,3 +1107,23 @@ body:has(.bento) > footer { margin-top: 0; }
 /* Quote words: muted until read, then full ink. Both states stay legible. */
 .v2-word { color: var(--fg-muted); transition: color 0.35s; }
 .v2-word[data-lit="1"] { color: var(--fg); }
+
+/* Items arriving after a filter or view change. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-in { animation: v2-fade-up 0.7s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 0.05s); }
+}
+.v2-drag { cursor: grab; }
+.v2-drag[data-dragging] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+
+/* The resume sheet slides up once, like paper out of a printer. */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-sheet { animation: v2-sheet 1s var(--ease-out-expo) both 0.1s; }
+}
+@keyframes v2-sheet { from { opacity: 0; transform: translateY(48px) rotate(-0.6deg); } to { opacity: 1; transform: none; } }
+
+@media print {
+  body > header, body > footer, .v2-noprint, .intro, [aria-label*="usic"] { display: none !important; }
+  body { background: #fff !important; }
+  .v2-sheet { box-shadow: none !important; padding: 0 !important; max-width: none !important; animation: none !important; }
+  .v2-sheet a { text-decoration: none; }
+}

@@ -1,13 +1,12 @@
+import { Download } from "lucide-react";
+import Link from "next/link";
 import { createMetadata } from "@/lib/metadata";
 import { about, site } from "@/content/site";
-import { accent, plain } from "@/lib/accent";
-import { Experience } from "@/components/sections/Experience";
-import { ContactCta } from "@/components/sections/ContactCta";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { ContentText } from "@/components/ui/ContentText";
+import { resume } from "@/content/resume";
+import { plain } from "@/lib/accent";
 import { LocalClock } from "@/components/ui/LocalClock";
+import { StickerBoard, ExperienceOpen, DragRow } from "@/components/v2/AboutBits";
+import { SectionTitle, Contact } from "@/components/v2/Sections";
 
 export const metadata = createMetadata({
   title: "About",
@@ -15,147 +14,138 @@ export const metadata = createMetadata({
   path: "/about",
 });
 
+/** Facts from the CV and this site, as stickers around the avatar. */
+const STICKERS = [
+  { text: "Lagos, Nigeria", bg: "#ffc83d", fg: "#0d1b2a", x: 6, y: 10, r: -6 },
+  { text: "6+ years", bg: "#0d1b2a", fg: "#ffffff", x: 66, y: 8, r: 5 },
+  { text: "Creative Lead, Activedge", bg: "#ffffff", fg: "#0d1b2a", x: 40, y: 82, r: -3 },
+  { text: "Fintech", bg: "#bef264", fg: "#0d1b2a", x: 4, y: 48, r: 4 },
+  { text: "SaaS", bg: "#f9a8d4", fg: "#0d1b2a", x: 80, y: 50, r: -8 },
+  { text: "Designs and codes", bg: "#7dd3fc", fg: "#0d1b2a", x: 6, y: 70, r: 3 },
+  { text: "Mentor", bg: "#ffffff", fg: "#0d1b2a", x: 74, y: 30, r: 7 },
+];
+
 export default function AboutPage() {
+  const headline = plain(about.headline);
   return (
-    <>
-      {/* Intro */}
-      <section aria-labelledby="about-title" className="container-page pb-16 pt-12 md:pb-24 md:pt-24">
-        <div className="label mb-6 flex flex-wrap items-center justify-between gap-2 text-muted">
-          <span>About</span>
-          <LocalClock />
-        </div>
-        <h1 id="about-title" className="max-w-6xl text-h1 font-medium text-balance">
-          {accent(about.headline)}
-        </h1>
-        <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
-          <div className="space-y-6 text-lead md:col-span-7">
-            {about.intro.map((p, i) => (
-              <p key={i} className={i > 0 ? "text-muted" : undefined}>
-                <ContentText>{p}</ContentText>
-              </p>
-            ))}
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <dl className="space-y-5">
-              <div className="border-t border-line pt-3">
-                <dt className="label text-muted">Focus</dt>
-                <dd className="mt-1.5">{site.role}</dd>
-              </div>
-              <div className="border-t border-line pt-3">
-                <dt className="label text-muted">Interested in</dt>
-                <dd className="mt-1.5">{about.direction.interests.join(", ")}</dd>
-              </div>
-              <div className="border-t border-line pt-3">
-                <dt className="label text-muted">Based in</dt>
-                <dd className="mt-1.5">
-                  <ContentText>{site.location}</ContentText>
-                </dd>
-              </div>
-              <div className="border-t border-line pt-3">
-                <dt className="label text-muted">Availability</dt>
-                <dd className="mt-1.5">{site.availability}</dd>
-              </div>
-            </dl>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={site.resume.href} download={site.resume.filename} icon="download">
-                Download resume
-              </ButtonLink>
+    <div className="v2">
+      {/* Hero: headline beside the sticker board */}
+      <section aria-labelledby="about-title" className="container-page pb-16 pt-10 md:pb-24 md:pt-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
+          <div>
+            <p className="v2-rise flex flex-wrap items-center gap-3 text-[0.9375rem] text-muted" style={{ ["--d" as string]: "0.1s" }}>
+              <span className="font-medium text-fg">About Kelvin</span>
+              <LocalClock />
+            </p>
+            <h1 id="about-title" className="v2-rise mt-6 font-display text-[clamp(2.5rem,1.4rem+4.4vw,5.5rem)] font-[780] leading-[0.95] tracking-[-0.04em] [font-variation-settings:'wdth'_84]" style={{ ["--d" as string]: "0.2s" }}>
+              {headline}
+            </h1>
+            <div className="v2-rise mt-8 flex flex-wrap gap-2" style={{ ["--d" as string]: "0.35s" }}>
+              <Link href="/resume" className="v2-btn bg-fg text-bg">Read my resume</Link>
+              <a href={site.resume.href} download={site.resume.filename} className="v2-btn border border-line-strong bg-card text-fg">
+                PDF <Download aria-hidden className="size-4" />
+              </a>
             </div>
           </div>
+          <StickerBoard stickers={STICKERS} />
         </div>
       </section>
 
-      {/* How I work */}
-      <section aria-labelledby="process-heading" className="container-page py-16 md:py-24">
-        <SectionHeader
-          index="01"
-          eyebrow="How I work"
-          id="process-heading"
-          title={accent("From the problem to a working product, *one step at a time.*")}
-        />
-        <ol className="grid gap-x-8 border-b border-line sm:grid-cols-2 lg:grid-cols-4">
-          {about.process.map((step, i) => (
-            <Reveal as="li" key={step.title} delay={(i % 4) * 70} className="border-t border-line py-6 md:py-8">
-              <span className="label text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 text-lg font-medium">{step.title}</h3>
-              <p className="mt-2 text-muted">{step.body}</p>
-            </Reveal>
+      {/* The story and the facts */}
+      <section aria-label="Background" className="container-page">
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_22rem] md:gap-16">
+          <div className="max-w-[40rem] space-y-6 text-[1.1875rem] leading-[1.65] md:text-[1.3125rem]">
+            {about.intro.map((p, i) => (
+              <p key={i} className={i > 0 ? "text-muted" : undefined}>{p}</p>
+            ))}
+          </div>
+          <dl className="self-start rounded-[1.5rem] bg-card p-6 shadow-[0_1px_0_var(--line)]">
+            {[
+              ["Focus", site.role],
+              ["Interested in", about.direction.interests.join(", ")],
+              ["Based in", site.location],
+              ["Availability", site.availability],
+            ].map(([k, v]) => (
+              <div key={k} className="border-b border-line py-4 first:pt-0 last:border-0 last:pb-0">
+                <dt className="text-[0.875rem] text-muted">{k}</dt>
+                <dd className="mt-1 text-[1rem] font-medium leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Principles: a row you can swipe */}
+      <section aria-labelledby="believe-heading" className="container-page pt-24 md:pt-36">
+        <SectionTitle id="believe-heading" title={<>What I<br />believe</>} note={about.direction.body} />
+        <DragRow label="Principles">
+          {about.principles.map((p, i) => (
+            <article
+              key={p.title}
+              className="flex min-h-[20rem] w-[min(22rem,82vw)] shrink-0 snap-start flex-col justify-between rounded-[1.75rem] p-7 md:min-h-[24rem]"
+              style={{ background: ["#0d1b2a", "#0a6fc7", "#ffc83d", "#dde2e7"][i % 4], color: i % 4 < 2 ? "#ffffff" : "#0d1b2a" }}
+            >
+              <h3 className="font-display text-[clamp(1.875rem,1.5rem+1.4vw,2.75rem)] font-[780] leading-[0.95] tracking-[-0.035em]">{p.title}</h3>
+              <p className="text-[1.0625rem] leading-relaxed">{p.body}</p>
+            </article>
           ))}
+        </DragRow>
+      </section>
+
+      {/* Process */}
+      <section aria-labelledby="process-heading" className="container-page pt-24 md:pt-36">
+        <SectionTitle id="process-heading" title={<>From problem<br />to product</>} note="The order I work in, whatever the size of the project." />
+        <ol className="grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {about.process.map((s, i) => (
+            <li key={s.title} className="group bg-bg p-6 transition-colors hover:bg-card md:p-7">
+              <span className="flex size-10 items-center justify-center rounded-full bg-fg font-display text-[0.9375rem] font-bold text-bg transition-transform duration-500 ease-out-expo group-hover:rotate-[-8deg] group-hover:scale-110">{i + 1}</span>
+              <h3 className="mt-6 font-display text-[1.375rem] font-bold leading-tight tracking-[-0.02em]">{s.title}</h3>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))}
+          <li className="flex flex-col justify-end bg-[#0a6fc7] p-6 text-white md:p-7">
+            <p className="font-display text-[1.375rem] font-bold leading-tight tracking-[-0.02em]">{about.direction.ambition}</p>
+          </li>
         </ol>
       </section>
 
-      {/* Expertise & tools */}
-      <section aria-labelledby="expertise-heading" className="container-page py-16 md:py-24">
-        <SectionHeader
-          index="02"
-          eyebrow="Expertise & tools"
-          id="expertise-heading"
-          title={accent("Creative thinking, technology and *business sense.*")}
+      {/* Experience */}
+      <section aria-labelledby="exp-heading" className="container-page pt-24 md:pt-36">
+        <SectionTitle
+          id="exp-heading"
+          title={<>Where I&apos;ve<br />worked</>}
+          note="Open a role to see what I did there. The full version is on my resume."
+          action={<Link href="/resume" className="font-medium link-underline">Read the resume</Link>}
         />
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7">
-            <h3 className="label mb-2 text-muted">Core expertise</h3>
-            <ul className="grid border-b border-line sm:grid-cols-2 sm:gap-x-8">
-              {about.expertise.map((e) => (
-                <li key={e} className="flex items-center gap-3 border-t border-line py-4">
-                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
-                  {e}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <h3 className="label mb-5 text-muted">Tools & technologies</h3>
-            <ul className="flex flex-wrap gap-2">
-              {about.tools.map((t) => (
-                <li key={t} className="rounded-full border border-line-strong px-4 py-2 text-sm">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ExperienceOpen items={resume.experience} />
       </section>
 
-      <Experience index="03" showResume={false} />
-
-      {/* Philosophy & direction */}
-      <section aria-labelledby="direction-heading" className="container-page py-16 md:py-24">
-        <SectionHeader
-          index="04"
-          eyebrow="What I believe & where I'm headed"
-          id="direction-heading"
-          title={accent("Design as a *problem-solving tool,* not decoration.")}
-        />
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <Reveal className="md:col-span-6">
-            <p className="text-lead">{about.direction.body}</p>
-            <blockquote className="mt-8 border-l-2 border-accent pl-6 text-h3 font-medium text-balance">
-              {about.direction.ambition}
-            </blockquote>
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Areas of interest">
-              {about.direction.interests.map((i) => (
-                <li key={i} className="rounded-full bg-accent-soft px-4 py-2 text-sm">
-                  {i}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <ol className="md:col-span-5 md:col-start-8">
-            {about.principles.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 60} className="border-t border-line py-5 last:border-b">
-                <h3 className="flex gap-4 font-medium">
-                  <span className="label mt-1 text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  {p.title}
-                </h3>
-                <p className="mt-1.5 pl-10 text-muted">{p.body}</p>
-              </Reveal>
+      {/* Expertise and tools */}
+      <section aria-labelledby="skills-heading" className="container-page pt-24 md:pt-36">
+        <SectionTitle id="skills-heading" title={<>Skills and<br />tools</>} />
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-16">
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {about.expertise.map((e) => (
+              <li key={e} className="flex items-center gap-3 border-b border-line py-4 text-[1.0625rem]">
+                <span aria-hidden className="size-2 shrink-0 rounded-[3px] bg-accent" />
+                {e}
+              </li>
             ))}
-          </ol>
+          </ul>
+          <div>
+            <h3 className="text-[0.9375rem] text-muted">Tools I use</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {about.tools.map((t) => (
+                <li key={t} className="rounded-full border border-line-strong bg-card px-4 py-2 text-[0.9375rem]">{t}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <ContactCta />
-    </>
+      <div className="container-page pt-24 md:pt-36">
+        <Contact />
+      </div>
+    </div>
   );
 }
