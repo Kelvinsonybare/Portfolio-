@@ -45,14 +45,27 @@ function Corner({ className, children }: { className: string; children: ReactNod
 /* ---------------- Hero, left column ---------------- */
 export function HeroMark() {
   return (
-    <div className="dotgrid relative min-h-[30rem] overflow-hidden sm:min-h-[26rem] md:min-h-[24rem] md:flex-1">
+    <div className="dotgrid relative min-h-[31rem] overflow-hidden sm:min-h-[28rem] md:min-h-[28rem] md:flex-1">
       <Corner className="left-4 top-4">Fig. 01</Corner>
       <Corner className="right-4 top-4">Sonybare</Corner>
       <Corner className="bottom-4 left-4 text-fg">Kelvin Sonybare</Corner>
       <Corner className="bottom-4 right-4">Product designer</Corner>
-      <span aria-hidden className="halftone absolute inset-x-[8%] top-[4%] h-[62%]" />
-      <div className="absolute inset-x-0 top-[17%] flex justify-center sm:top-[14%] md:top-[12%] md:justify-end md:pr-[12%]">
-        <KsMark className="h-[clamp(4.5rem,9vw,7.5rem)] w-auto text-fg" />
+      <span aria-hidden className="halftone absolute inset-x-[8%] top-[4%] h-[66%]" />
+      <div className="absolute inset-x-0 top-[9%] flex justify-center sm:top-[8%] md:justify-end md:pr-[9%]">
+        <div className="bob relative w-[min(15rem,62%)] sm:w-[min(16rem,48%)] md:w-[min(17rem,58%)]">
+          <Image
+            src="/images/kelvin-avatar.webp"
+            alt="Kelvin's avatar: a smiling bearded man in blue glasses and silver headphones."
+            width={817}
+            height={900}
+            priority
+            sizes="(min-width:768px) 17rem, 62vw"
+            className="h-auto w-full drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+          />
+          <span aria-hidden className="absolute -right-[6%] -top-[3%] rotate-[8deg] rounded-full bg-bg md:-left-[38%] md:right-auto md:top-[14%] md:-rotate-[10deg] md:bg-transparent border-2 border-accent px-3 py-1 font-serif text-[1.25rem] italic leading-none text-accent">
+            that&apos;s me!
+          </span>
+        </div>
       </div>
       <div className="absolute bottom-12 left-4 flex max-w-[17rem] flex-col items-start gap-1.5 sm:left-8">
         <p className="rounded-2xl rounded-bl-md bg-accent px-3.5 py-2 text-[0.875rem] font-medium text-accent-fg">Hey, I&apos;m Kelvin</p>
@@ -91,6 +104,11 @@ export function HeroIntro() {
 }
 
 /* ---------------- How I work ---------------- */
+const TRIO = [
+  { src: "/images/kelvin-thumbs.webp", alt: "Kelvin's avatar giving two thumbs up." },
+  { src: "/images/kelvin-ok.webp", alt: "Kelvin's avatar winking with an OK hand." },
+  { src: "/images/kelvin-laptop.webp", alt: "Kelvin's avatar working on a laptop." },
+];
 const STEP_ICONS = [Search, Users, LayoutTemplate, PenTool, MousePointerClick, CodeXml];
 
 export function HowIWork() {
@@ -101,7 +119,22 @@ export function HowIWork() {
       <div className="hair md:grid-cols-2">
         <div className="relative min-h-[22rem] overflow-hidden bg-[linear-gradient(180deg,#0A6FC7,#5fb4f5)] md:min-h-[28rem]">
           <span aria-hidden className="absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.7)_1px,transparent_1.4px)] [background-size:14px_14px]" />
-          <Image src={w.image.src} alt={w.image.alt} width={600} height={1200} sizes="(min-width:768px) 22rem, 70vw" className="absolute left-1/2 top-10 w-[min(20rem,68%)] -translate-x-1/2 rounded-t-[2rem] shadow-2xl md:top-14" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            {TRIO.map((t, i) => (
+              <span
+                key={t.src}
+                className={cn(
+                  "relative -mx-[3%] block aspect-square overflow-hidden rounded-full border border-white/50 bg-white/15 shadow-[0_20px_40px_-18px_rgba(3,30,60,0.7)] backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-2",
+                  i === 1 ? "z-10 w-[38%] max-w-[13rem]" : "w-[30%] max-w-[10rem]",
+                )}
+              >
+                <Image src={t.src} alt={t.alt} width={418} height={414} sizes="(min-width:768px) 13rem, 38vw" className="absolute inset-x-0 bottom-0 h-[96%] w-full object-cover object-top" />
+              </span>
+            ))}
+          </div>
+          <span aria-hidden className="absolute right-[7%] top-[12%] rotate-[8deg] rounded-full border-2 border-white px-3 py-1 font-serif text-[1.25rem] italic leading-none text-white">
+            Hire me!
+          </span>
         </div>
         <div className="flex flex-col justify-center gap-6 p-6 md:p-10">
           <p className="tiny text-muted">Why me</p>
@@ -322,7 +355,7 @@ export function CtaCell() {
       <span className="sticker float-c absolute bottom-[16%] left-[10%] hidden bg-[#f9a8d4] text-[#111] md:inline-flex" style={{ ["--r" as string]: "4deg" }}>Selected freelance</span>
       <span className="sticker float-a absolute bottom-[14%] right-[9%] hidden bg-[#fcd34d] text-[#111] md:inline-flex" style={{ ["--r" as string]: "-3deg" }}>{site.location}</span>
       <div className="relative mx-auto flex max-w-[44rem] flex-col items-center text-center">
-        <KsMark title={null} className="h-8 w-auto text-white/90" />
+        <Image src="/images/kelvin-avatar.webp" alt="" width={817} height={900} sizes="6rem" className="h-auto w-24 drop-shadow-[0_16px_28px_rgba(0,0,0,0.4)]" />
         <h2 id="cta-heading" className="mt-6 text-[clamp(2.25rem,1.4rem+3.6vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">{headline}</h2>
         <p className="mt-5 max-w-[34rem] text-[1rem] leading-relaxed text-white/80">{contactCta.body}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
