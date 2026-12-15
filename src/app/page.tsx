@@ -12,9 +12,9 @@ import { WorkStack, type StackItem } from "@/components/v2/WorkStack";
 import { DesignCode } from "@/components/v2/DesignCode";
 import { ProfileCard } from "@/components/v2/ProfileCard";
 import { ProcessLine } from "@/components/v2/Motion";
-import { SectionTitle, TeamsMarquee, IdentityStrip, Quote, ExperienceRows, Contact } from "@/components/v2/Sections";
+import { SectionTitle, TeamsMarquee, IdentityStrip, Quote, ExperienceRows } from "@/components/v2/Sections";
 import { ToolsPalette } from "@/components/bento/ToolsPalette";
-import { KeycapName } from "@/components/bento/KeycapName";
+import { SignOff } from "@/components/v2/SignOff";
 
 export const metadata = createMetadata({ path: "/" });
 
@@ -117,11 +117,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="container-page pt-24 md:pt-36">
-        <Contact />
-      </div>
-      <div className="container-page">
-        <KeycapName />
+      <div className="container-page pt-12 md:pt-20">
+        <SignOff />
       </div>
     </div>
   );
