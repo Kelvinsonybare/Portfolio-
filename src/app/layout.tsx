@@ -18,6 +18,7 @@ import { Header } from "@/components/navigation/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { MiniPlayer } from "@/components/layout/MiniPlayer";
+import { IntroLoader } from "@/components/bento/IntroLoader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,10 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f3ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e0e0d" },
-  ],
+  themeColor: "#0e0e0d",
   width: "device-width",
   initialScale: 1,
 };
@@ -67,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <IntroLoader />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

@@ -804,3 +804,230 @@ body::after {
     transition: none;
   }
 }
+
+/* ======================================================================
+   Bento homepage: hairline grid, status strip, intro, keycaps
+   ====================================================================== */
+
+@layer components {
+/* The frame the whole home page sits in: one column of hairline cells. */
+.bento {
+  max-width: 88rem;
+  margin-inline: auto;
+  border-inline: 1px solid var(--line);
+}
+/* Cells share 1px hairlines: the grid's own background shows through the gaps. */
+.hair {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.hair > * {
+  background: var(--bg);
+  min-width: 0;
+}
+.tiny {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dotgrid {
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 16%, transparent) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+.halftone {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 55%, transparent) 1.1px, transparent 1.6px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 10%, transparent 75%);
+}
+/* Drafting grid in blue: 8px minor lines, 64px major lines. */
+.blueprint {
+  background-color: #062038;
+  background-image:
+    linear-gradient(rgba(120, 190, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 190, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(rgba(120, 190, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 190, 255, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+  background-position: -1px -1px;
+}
+}
+
+.grad-word {
+  background: linear-gradient(90deg, var(--accent), #8b5cf6 55%, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme="light"] .grad-word {
+  background: linear-gradient(90deg, #0A6FC7, #6d28d9 55%, #be185d);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.blink-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@layer components {
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+}
+.float-a { animation: floaty 6s ease-in-out infinite; }
+.float-b { animation: floaty 7.5s ease-in-out -2s infinite; }
+.float-c { animation: floaty 6.8s ease-in-out -4s infinite; }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+
+/* ---------- Intro: zoom from 640% to 100% on a drafting grid ---------- */
+.intro { display: none; }
+:root[data-intro="on"] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #eaf4ff;
+  background: #04121f;
+  transition: background-color 0.25s ease, opacity 0.4s ease 0.25s;
+}
+.intro__grid { position: absolute; inset: 0; }
+.intro__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(140, 200, 255, 0.5) 1px, transparent 1.5px);
+  background-size: 10px 10px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 38%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0, transparent 38%);
+  opacity: 0.6;
+}
+.intro__corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  color: rgba(200, 228, 255, 0.75);
+}
+.intro__mark {
+  position: relative;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+.intro__select {
+  position: absolute;
+  inset: -14px -18px;
+  border: 1px solid #38bdf8;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.intro__select::before,
+.intro__select::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid #38bdf8;
+}
+.intro__select::before { left: -4px; top: -4px; box-shadow: calc(100% + 0px) 0 0 0 transparent; }
+.intro__select::after { right: -4px; bottom: -4px; }
+.intro.is-settle .intro__select { opacity: 1; }
+.intro.is-out { background-color: #000; opacity: 0; }
+.intro.is-out .intro__grid,
+.intro.is-out .intro__dots,
+.intro.is-out .intro__corner,
+.intro.is-out .intro__mark { opacity: 0; transition: opacity 0.2s ease; }
+
+/* ---------- Keycaps ---------- */
+.keycap {
+  --cap: #1d1d1b;
+  --cap-top: #2a2a27;
+  --cap-edge: #090908;
+  --cap-ink: #f1f0ea;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3rem, 12vw, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: 18%;
+  background: linear-gradient(180deg, var(--cap-top), var(--cap));
+  color: var(--cap-ink);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 6vw, 4.25rem);
+  letter-spacing: -0.04em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.25),
+    0 clamp(5px, 1vw, 10px) 0 var(--cap-edge),
+    0 clamp(10px, 2vw, 22px) clamp(14px, 3vw, 30px) rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+.keycap::before {
+  content: "";
+  position: absolute;
+  inset: 9% 11% 16%;
+  border-radius: 14%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08));
+  pointer-events: none;
+}
+.keycap.is-accent {
+  --cap: #0a5ea8;
+  --cap-top: #1683de;
+  --cap-edge: #063a69;
+  --cap-ink: #ffffff;
+}
+:root[data-theme="light"] .keycap:not(.is-accent) {
+  --cap: #ecebe5;
+  --cap-top: #ffffff;
+  --cap-edge: #b9b6ac;
+  --cap-ink: #111110;
+}
+:root[data-theme="light"] .keycap {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.06),
+    0 clamp(5px, 1vw, 10px) 0 var(--cap-edge),
+    0 clamp(10px, 2vw, 22px) clamp(14px, 3vw, 30px) rgba(0, 0, 0, 0.15);
+}
+.keycap.is-down,
+.keycap:active {
+  transform: translateY(clamp(4px, 0.8vw, 8px));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.25),
+    0 2px 0 var(--cap-edge),
+    0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-a, .float-b, .float-c, .blink-caret { animation: none; }
+}
+
+/* On the home page the bento frame runs straight into the footer. */
+body:has(.bento) > footer { margin-top: 0; }

@@ -7,6 +7,7 @@ import { navItems, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import { ArrowRight } from "lucide-react";
+import { KsMark } from "@/components/brand/KsMark";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -69,9 +70,8 @@ export function Header() {
         Skip to content
       </a>
       <div className="container-page relative flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="group flex items-baseline gap-2 text-[0.9375rem] font-semibold tracking-tight" aria-label={`${site.name}, home`}>
-          <span className="inline-block size-2 translate-y-[-1px] rounded-full bg-accent transition-transform duration-500 group-hover:scale-150" aria-hidden />
-          {site.name}
+        <Link href="/" className="group flex items-center py-2 text-fg" aria-label={`${site.name}, home`}>
+          <KsMark title={null} className="h-[1.375rem] w-auto transition-transform duration-500 ease-out-expo group-hover:-rotate-3 group-hover:scale-105 md:h-6" />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:absolute md:left-1/2 md:flex md:-translate-x-1/2">

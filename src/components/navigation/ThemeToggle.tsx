@@ -5,52 +5,38 @@ import { Moon, Sun } from "lucide-react";
 import { THEME_STORAGE_KEY } from "@/components/layout/ThemeScript";
 import { cn } from "@/lib/utils";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 function readTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme | null>(null);
+const EVENT = "ks-theme-change";
 
-  useEffect(() => {
-    setTheme(readTheme());
+/**
+ * Switch the site theme, with a circular reveal from `origin` (the control the
+ * visitor pressed). Every theme control on the page stays in sync through a
+ * window event.
+ */
+export function setSiteTheme(next: Theme, origin?: HTMLElement | null) {
+  if (readTheme() === next) return;
+  const apply = () => {
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {}
+    window.dispatchEvent(new CustomEvent(EVENT, { detail: next }));
+  };
 
-    // Follow the system while the visitor hasn't made an explicit choice.
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      let stored: string | null = null;
-      try {
-        stored = localStorage.getItem(THEME_STORAGE_KEY);
-      } catch {}
-      if (stored) return;
-      const next: Theme = e.matches ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      setTheme(next);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const next: Theme = readTheme() === "dark" ? "light" : "dark";
-    const apply = () => {
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {}
-      setTheme(next);
-    };
-
-    // Circular reveal from the button (View Transitions API). Falls back to an
-    // instant switch where unsupported or when reduced motion is preferred.
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || typeof document.startViewTransition !== "function") {
-      apply();
-      return;
-    }
-    const rect = event.currentTarget.getBoundingClientRect();
+  // Circular reveal from the control (View Transitions API). Falls back to an
+  // instant switch where unsupported or when reduced motion is preferred.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!origin || reduce || typeof document.startViewTransition !== "function") {
+    apply();
+    return;
+  }
+  {
+    const rect = origin.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
@@ -63,6 +49,25 @@ export function ThemeToggle({ className }: { className?: string }) {
         );
       })
       .catch(() => {});
+  }
+}
+
+/** Keeps a component's idea of the theme in step with the page. */
+export function useSiteTheme(): Theme | null {
+  const [theme, setTheme] = useState<Theme | null>(null);
+  useEffect(() => {
+    setTheme(readTheme());
+    const on = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
+    window.addEventListener(EVENT, on);
+    return () => window.removeEventListener(EVENT, on);
+  }, []);
+  return theme;
+}
+
+export function ThemeToggle({ className }: { className?: string }) {
+  const theme = useSiteTheme();
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setSiteTheme(readTheme() === "dark" ? "light" : "dark", event.currentTarget);
   };
 
   const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
