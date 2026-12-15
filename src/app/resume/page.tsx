@@ -40,7 +40,7 @@ export default function ResumePage() {
         <article className="v2-sheet relative mx-auto w-full max-w-[54rem] rounded-[1.75rem] bg-card px-6 py-10 shadow-[0_40px_80px_-40px_rgba(13,27,42,0.45)] sm:px-10 md:px-16 md:py-16">
           <header className="flex flex-wrap items-start justify-between gap-6">
             <div>
-              <h1 className="font-display text-[clamp(2.75rem,1.8rem+4vw,5rem)] font-[800] leading-[0.9] tracking-[-0.045em] [font-variation-settings:'wdth'_80]">
+              <h1 className="font-display text-[clamp(2.5rem,1.8rem+3vw,4.25rem)] font-[600] leading-[0.95] tracking-[-0.035em] [font-variation-settings:'wdth'_90,'opsz'_96]">
                 {site.name}
               </h1>
               <p className="mt-3 text-[1.125rem] text-muted">{resume.headline}</p>

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { site } from "@/content/site";
 import { LocalClock } from "@/components/ui/LocalClock";
+import { GrainGlow } from "@/components/ui/GrainGlow";
 
 const LINES = ["Kelvin", "Sonybare"];
 
@@ -92,7 +93,8 @@ export function Hero() {
 
   let n = 0;
   return (
-    <section ref={root} aria-labelledby="hero-name" className="v2-hero relative overflow-hidden">
+    <section ref={root} aria-labelledby="hero-name" className="v2-hero v2-glow relative isolate overflow-hidden">
+      <GrainGlow x="86%" />
       <div className="container-page flex flex-col pb-10 pt-6 md:min-h-[calc(100svh-5rem)] md:pb-10">
         <div className="v2-rise flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]" style={{ ["--d" as string]: "0.9s" }}>
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-3.5 py-1.5 shadow-[0_1px_0_var(--line)]">

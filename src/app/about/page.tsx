@@ -44,7 +44,7 @@ export default function AboutPage() {
               <span className="font-medium text-fg">About Kelvin</span>
               <LocalClock />
             </p>
-            <h1 id="about-title" className="v2-rise mt-6 font-display text-[clamp(2.5rem,1.4rem+4.4vw,5.5rem)] font-[780] leading-[0.95] tracking-[-0.04em] [font-variation-settings:'wdth'_84]" style={{ ["--d" as string]: "0.2s" }}>
+            <h1 id="about-title" className="v2-rise mt-6 max-w-[18ch] text-balance font-display text-[clamp(2.25rem,1.5rem+2.8vw,4.25rem)] font-[380] leading-[1.04] tracking-[-0.03em] [font-variation-settings:'wdth'_100,'opsz'_96]" style={{ ["--d" as string]: "0.2s" }}>
               {headline}
             </h1>
             <div className="v2-rise mt-8 flex flex-wrap gap-2" style={{ ["--d" as string]: "0.35s" }}>
@@ -92,7 +92,7 @@ export default function AboutPage() {
               className="flex min-h-[20rem] w-[min(22rem,82vw)] shrink-0 snap-start flex-col justify-between rounded-[1.75rem] p-7 md:min-h-[24rem]"
               style={{ background: ["#0d1b2a", "#0a6fc7", "#ffc83d", "#dde2e7"][i % 4], color: i % 4 < 2 ? "#ffffff" : "#0d1b2a" }}
             >
-              <h3 className="font-display text-[clamp(1.875rem,1.5rem+1.4vw,2.75rem)] font-[780] leading-[0.95] tracking-[-0.035em]">{p.title}</h3>
+              <h3 className="font-display text-[clamp(1.875rem,1.5rem+1.4vw,2.75rem)] font-[650] leading-[0.98] tracking-[-0.03em]">{p.title}</h3>
               <p className="text-[1.0625rem] leading-relaxed">{p.body}</p>
             </article>
           ))}
@@ -135,7 +135,7 @@ export default function AboutPage() {
             <h3 className="text-[0.9375rem] opacity-80">Primary</h3>
             <ul className="mt-4 space-y-1">
               {PRIMARY.map((x) => (
-                <li key={x} className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,3rem)] font-[780] leading-[1.05] tracking-[-0.035em]">{x}</li>
+                <li key={x} className="font-display text-[clamp(1.75rem,1.3rem+1.8vw,3rem)] font-[500] leading-[1.08] tracking-[-0.03em]">{x}</li>
               ))}
             </ul>
           </div>

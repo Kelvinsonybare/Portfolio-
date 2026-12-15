@@ -10,7 +10,7 @@ import { Magnetic, LitQuote } from "./Motion";
 export function SectionTitle({ id, title, note, action }: { id: string; title: ReactNode; note?: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-10 grid gap-5 md:mb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] md:items-end">
-      <h2 id={id} className="font-display text-[clamp(2.75rem,1.6rem+5vw,6.5rem)] font-[780] leading-[0.88] tracking-[-0.045em] [font-variation-settings:'wdth'_82]">
+      <h2 id={id} className="font-display text-[clamp(2.5rem,1.6rem+4vw,5.25rem)] font-[600] leading-[0.92] tracking-[-0.04em] [font-variation-settings:'wdth'_90,'opsz'_96]">
         {title}
       </h2>
       <div className="flex flex-col items-start gap-4 md:pb-2">
@@ -68,16 +68,31 @@ export function IdentityStrip() {
 /* ---------------- Testimonial ---------------- */
 export function Quote() {
   const t = testimonials[0];
+  const initials = t.name.split(" ").slice(0, 2).map((n) => n[0]).join("");
   return (
-    <LitQuote text={`“${t.lead} ${t.rest}”`}>
-      <p className="mt-8 flex items-center gap-4">
-        <span aria-hidden className="flex size-12 items-center justify-center rounded-full bg-[#167A50] font-semibold text-white">SA</span>
-        <span>
-          <span className="block font-semibold">{t.name}</span>
-          <span className="block text-[0.9375rem] text-muted">{t.title}, {t.source.toLowerCase()}, {t.date}</span>
-        </span>
-      </p>
-    </LitQuote>
+    <figure className="relative grid gap-x-10 md:grid-cols-[5rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1fr)]">
+      {/* A hanging quote mark, drawn in the light cut of the display face. */}
+      <span aria-hidden className="pointer-events-none -mb-8 block select-none font-display text-[9rem] font-[200] leading-[0.75] text-accent md:-mb-0 md:text-right md:text-[12rem] lg:text-[15rem]">
+        &ldquo;
+      </span>
+      <div>
+        <blockquote>
+          <LitQuote
+            text={t.lead}
+            className="max-w-[22ch] font-display text-[clamp(1.875rem,1.2rem+2.6vw,3.5rem)] font-[420] leading-[1.1] tracking-[-0.025em] [font-variation-settings:'wdth'_100,'opsz'_96]"
+          />
+          <p className="mt-8 max-w-[34rem] text-[1.0625rem] leading-[1.7] text-muted md:ml-[18%] md:mt-10 md:text-[1.125rem]">{t.rest}</p>
+        </blockquote>
+        <figcaption className="mt-8 flex items-center gap-4 border-t border-line pt-6 md:ml-[18%] md:max-w-[34rem]">
+          <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#167A50] font-semibold text-white">{initials}</span>
+          <span>
+            <span className="block font-semibold">{t.name}</span>
+            <span className="block text-[0.9375rem] text-muted">{t.title}</span>
+            <span className="block text-[0.875rem] text-muted">{t.source}, {t.date}</span>
+          </span>
+        </figcaption>
+      </div>
+    </figure>
   );
 }
 
@@ -105,7 +120,7 @@ export function Contact() {
       <span aria-hidden className="absolute inset-0 opacity-20 [background-image:radial-gradient(rgba(255,255,255,0.9)_1px,transparent_1.5px)] [background-size:18px_18px]" />
       <Image src="/images/kelvin-ok.webp" alt="" width={418} height={414} sizes="16rem" className="v2-float pointer-events-none absolute -bottom-4 right-[4%] hidden w-[clamp(10rem,18vw,16rem)] md:block" />
       <div className="relative max-w-[52rem]">
-        <h2 id="contact-heading" className="font-display text-[clamp(3rem,1.8rem+5.4vw,7rem)] font-[780] leading-[0.88] tracking-[-0.045em] [font-variation-settings:'wdth'_82]">
+        <h2 id="contact-heading" className="font-display text-[clamp(2.75rem,1.8rem+4.4vw,6rem)] font-[600] leading-[0.92] tracking-[-0.04em] [font-variation-settings:'wdth'_90,'opsz'_96]">
           {headline}
         </h2>
         <p className="mt-6 max-w-[34rem] text-[1.125rem] leading-relaxed text-white/90">{contactCta.body} {site.availability}</p>

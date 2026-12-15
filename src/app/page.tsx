@@ -95,9 +95,7 @@ export default function HomePage() {
       </section>
 
       <section aria-label="Testimonial" className="container-page pt-24 md:pt-36">
-        <div className="max-w-[64rem]">
-          <Quote />
-        </div>
+        <Quote />
       </section>
 
       <section aria-labelledby="exp-heading" className="container-page pt-24 md:pt-36">

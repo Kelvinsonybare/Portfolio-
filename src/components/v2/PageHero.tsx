@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { GrainGlow } from "@/components/ui/GrainGlow";
 
 /**
  * The opening of an inner page: one big word set in the display face, rising
@@ -7,7 +8,9 @@ import type { ReactNode } from "react";
  */
 export function PageHero({ id, word, count, lead, aside }: { id: string; word: string; count?: number; lead: ReactNode; aside?: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="container-page pb-12 pt-10 md:pb-16 md:pt-16">
+    <section aria-labelledby={id} className="v2-glow relative isolate overflow-hidden">
+      <GrainGlow x="88%" />
+      <div className="container-page pb-12 pt-10 md:pb-16 md:pt-16">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <h1 id={id} aria-label={word} className="relative font-display leading-[0.8] tracking-[-0.03em]">
           <span aria-hidden className="-mb-[0.1em] block overflow-hidden pb-[0.14em]">
@@ -31,6 +34,7 @@ export function PageHero({ id, word, count, lead, aside }: { id: string; word: s
       </div>
       <div className="v2-rise mt-6 max-w-[40rem] text-[1.125rem] leading-relaxed text-muted md:text-[1.25rem]" style={{ ["--d" as string]: "0.6s" }}>
         {lead}
+      </div>
       </div>
     </section>
   );

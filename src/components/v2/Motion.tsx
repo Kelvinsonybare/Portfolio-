@@ -79,24 +79,19 @@ export function ProcessLine({ steps }: { steps: { chip: string; text: string }[]
 }
 
 /* ---------------- A quote whose words light up as you read ---------------- */
-export function LitQuote({ text, children }: { text: string; children?: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
+export function LitQuote({ text, className }: { text: string; className?: string }) {
+  const box = useRef<HTMLParagraphElement>(null);
   const words = text.split(" ");
   useScrollProgress(box, (p) => {
     const lit = Math.round(p * words.length);
     box.current?.querySelectorAll<HTMLElement>("[data-w]").forEach((w, i) => (w.dataset.lit = i < lit ? "1" : "0"));
-  }, 0.85, 0.4);
+  }, 0.85, 0.45);
   return (
-    <div ref={box}>
-      <blockquote className="font-display text-[clamp(1.75rem,1.1rem+2.6vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
-        <p>
-          {words.map((w, i) => (
-            <span key={i} data-w data-lit="0" className="v2-word">{w} </span>
-          ))}
-        </p>
-      </blockquote>
-      {children}
-    </div>
+    <p ref={box} className={className}>
+      {words.map((w, i) => (
+        <span key={i} data-w data-lit="0" className="v2-word">{w} </span>
+      ))}
+    </p>
   );
 }
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Mail, MessageCircle } from "lucide-react";
 import { site } from "@/content/site";
+import { GrainGlow } from "@/components/ui/GrainGlow";
 import { SIGNATURE_PATH, SIGNATURE_VIEWBOX } from "./signature";
 
 const lagos = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: site.clock.timeZone, ...opts }).format(new Date());
@@ -42,7 +43,11 @@ export function SignOff() {
   }, []);
 
   return (
-    <section ref={box} aria-labelledby="signoff-heading" data-play={play ? "1" : "0"} className="v2-signoff relative overflow-hidden py-20 md:py-28">
+    <section ref={box} aria-labelledby="signoff-heading" data-play={play ? "1" : "0"} className="v2-signoff relative isolate overflow-hidden py-20 md:py-28">
+      {/* A low glow rising under the buttons: the last light on the page. */}
+      <div aria-hidden className="v2-glow pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[30%]">
+        <GrainGlow x="50%" />
+      </div>
       <div className="relative mx-auto max-w-[60rem]">
         <p className="hidden text-center text-[1rem] text-muted md:block">Signed, and open to the next brief</p>
 
@@ -101,7 +106,7 @@ export function SignOff() {
         </div>
 
         <div className="mt-16 text-center md:mt-20">
-          <h2 id="signoff-heading" className="font-display text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] font-[780] leading-[1] tracking-[-0.04em]">
+          <h2 id="signoff-heading" className="font-display text-[clamp(2rem,1.4rem+2.6vw,3.5rem)] font-[600] leading-[1] tracking-[-0.035em]">
             Read this far? Let&apos;s talk.
           </h2>
           <p className="mx-auto mt-4 max-w-[34rem] text-[1.0625rem] leading-relaxed text-muted md:text-[1.125rem]">

@@ -37,7 +37,7 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="direct-heading" className="container-page pt-20 md:pt-28">
-        <h2 id="direct-heading" className="font-display text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] font-[780] leading-none tracking-[-0.04em]">Or reach me directly</h2>
+        <h2 id="direct-heading" className="font-display text-[clamp(2rem,1.4rem+2.4vw,3.5rem)] font-[600] leading-none tracking-[-0.035em]">Or reach me directly</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <div className="flex flex-col justify-between gap-6 rounded-[1.75rem] bg-fg p-6 text-bg md:p-8">
             <p className="text-[0.9375rem] opacity-80">Email</p>

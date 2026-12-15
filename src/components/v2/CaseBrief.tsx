@@ -10,7 +10,7 @@ export function CaseBrief({ story }: { story: ProjectStory }) {
   const p = "mt-3 text-[1rem] leading-relaxed text-muted";
   return (
     <section aria-labelledby="brief-heading" className="mt-14 md:mt-20">
-      <h2 id="brief-heading" className="font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-[780] leading-none tracking-[-0.035em]">
+      <h2 id="brief-heading" className="font-display text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-[600] leading-none tracking-[-0.03em]">
         The case in brief
       </h2>
       <div className="mt-6 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
