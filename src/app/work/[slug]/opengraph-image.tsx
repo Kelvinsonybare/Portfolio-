@@ -13,7 +13,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   return renderOgImage({
-    eyebrow: project ? project.categories[0] : "Case study",
-    title: project ? `${project.title}: ${project.description}` : "Case study",
+    eyebrow: project ? `Case study, ${project.categories[0]}` : "Case study",
+    title: project?.title ?? "Case study",
+    line: project?.subtitle ?? project?.description,
+    cover: project?.cover?.src,
+    tint: project?.tint,
   });
 }
