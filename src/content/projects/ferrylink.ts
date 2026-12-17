@@ -50,6 +50,17 @@ export const ferrylink: Project = {
       "A grid of navy, lagoon-green and amber squares breaks apart around the FerryLink NG logo, panels carry the line “Cross the lagoon. Skip the traffic.”, and the film settles on the logo on white.",
     caption: "Motion identity · 26 s · 4:5 · sound on",
   },
+  loops: [
+    {
+      src: "/videos/ferrylink-logo-intro.mp4",
+      poster: "/videos/ferrylink-logo-intro.jpg",
+      width: 1920,
+      height: 1080,
+      description:
+        "FerryLink NG logo intro on Deep Water: squares in the brand colours scatter, a Buoy Amber keel line draws across, the hull rises out of it, the wordmark wipes in and “Lagos ferries, made clear.” rises beneath.",
+      caption: "Logo intro · 4 s · keel line, hull, name",
+    },
+  ],
   featured: true,
   order: 4.5,
   published: true,
