@@ -41,6 +41,22 @@ export const ferrylink: Project = {
     { value: "5", label: "Colours, each with a set share", kind: "spec" },
     { value: "3", label: "Questions the brand answers: route, fare, operator", kind: "spec" },
   ],
+  story: {
+    problem:
+      "Lagos has a lagoon full of ferries, but knowing which boat goes where, what it costs and who runs it is still hard.",
+    challenge:
+      "A new service had to look trustworthy before there was an app. The mark had to read as small as a map pin and still stand alone as an app icon, and the pilot page had to explain the service and sign people up without showing fares nobody had confirmed.",
+    role: "I designed the identity (mark, wordmark, colour system, patterns, journey tracker and social profile), the 26-second motion identity, and the landing page for the Lagos pilot.",
+    approach: [
+      "One mark that works everywhere: a ferry's bow seen from above, drawn from two circles, simple enough for a map pin and reused as the boat moving along the journey tracker.",
+      "Rebuild what doesn't work: the first landing page draft read like a template, so I rebuilt it around pictures, with the lagoon at dawn, a map you tap to plan a crossing, and a phone that walks through the trip.",
+      "Honest by default: a fare no one has confirmed says “Fare not confirmed”, and every sample fare, time and operator is labelled as a sample.",
+    ],
+    build:
+      "The identity, and a 26-second film in 4:5 and 9:16 with an original score. The landing page is live on this site: the crossing planner works with labelled sample data, and the sign-up form is a design demo that sends nothing.",
+    outcome:
+      "A brand ready for the Lagos pilot: identity, motion and a working landing page. The service hasn't launched, so there are no ferry, fare or sign-up figures yet.",
+  },
   film: {
     src: "/videos/ferrylink-film.mp4",
     poster: "/videos/ferrylink-film.jpg",
