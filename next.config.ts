@@ -13,9 +13,14 @@ const nextConfig: NextConfig = {
       { source: "/work/nigeria-emergency-alert/:path*", destination: "/work/safeng/:path*", permanent: true },
     ];
   },
-  // Interactive motion-system pages live in /public/motion as standalone HTML.
+  // Interactive motion-system pages live in /public/motion as standalone HTML,
+  // and standalone demo pages in their own /public folders.
   async rewrites() {
-    return [{ source: "/motion/:name", destination: "/motion/:name.html" }];
+    return [
+      { source: "/motion/:name", destination: "/motion/:name.html" },
+      // The FerryLink NG landing page, a standalone demo in /public/ferrylink-landing.
+      { source: "/ferrylink", destination: "/ferrylink-landing/index.html" },
+    ];
   },
   async headers() {
     return [

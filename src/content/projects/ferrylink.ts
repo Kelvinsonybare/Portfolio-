@@ -27,17 +27,19 @@ export const ferrylink: Project = {
   status: "Pre-launch",
   disciplines: ["Logo design", "Wordmark", "Colour system", "Pattern", "Brand applications", "Motion design", "Landing page"],
   tint: "#0A2230",
+  liveUrl: "https://kelvinsonybare.vercel.app/ferrylink",
+  liveLabel: "View live landing page",
   cover: img(
-    "cover",
-    "FerryLink NG: the white logo on Deep Water navy, beside the brand's social profile on lagoon green with the line “Know your route. Know your fare. Know your operator. Lagos ferries, made clear.”",
+    "cover-2026",
+    "FerryLink NG feature banner: the logo and “Cross Lagos by water.” beside the live landing page in a browser, with the illustrated Lagos lagoon at dawn, and a phone showing the crossing planner.",
     2400,
     1500,
   ),
   results: [
     { value: "1", label: "Mark: a ferry's bow, seen from above", kind: "spec" },
+    { value: "26 s", label: "Motion identity, cut in 4:5 and 9:16", kind: "spec" },
     { value: "5", label: "Colours, each with a set share", kind: "spec" },
     { value: "3", label: "Questions the brand answers: route, fare, operator", kind: "spec" },
-    { value: "26 s", label: "Motion identity, cut in 4:5 and 9:16", kind: "spec" },
   ],
   film: {
     src: "/videos/ferrylink-film.mp4",
@@ -48,7 +50,7 @@ export const ferrylink: Project = {
       "A grid of navy, lagoon-green and amber squares breaks apart around the FerryLink NG logo, panels carry the line “Cross the lagoon. Skip the traffic.”, and the film settles on the logo on white.",
     caption: "Motion identity · 26 s · 4:5 · sound on",
   },
-  featured: false,
+  featured: true,
   order: 4.5,
   published: true,
   sections: [
