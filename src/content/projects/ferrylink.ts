@@ -3,7 +3,9 @@ import type { Project } from "@/lib/types";
 // Source: the FerryLink NG identity file Kelvin supplied (9 artboards, December
 // 2026): logo and colour versions, construction, palette with shares, journey
 // tracker, patterns and a social profile. Copy describes only what is drawn;
-// the brand line is quoted from the profile artwork.
+// the brand line is quoted from the profile artwork. The motion identity (26 s,
+// 4:5 and 9:16) and the pilot landing page were added later the same month;
+// landing-page figures are the page's own labelled sample data, not live fares.
 const img = (name: string, alt: string, width = 1600, height = 1600) => ({
   src: `/images/projects/ferrylink/${name}.jpg`,
   alt,
@@ -14,15 +16,16 @@ const img = (name: string, alt: string, width = 1600, height = 1600) => ({
 export const ferrylink: Project = {
   slug: "ferrylink-ng",
   title: "FerryLink NG",
-  subtitle: "Brand identity for Lagos ferries",
+  subtitle: "Brand identity, motion and landing page for Lagos ferries",
   description:
-    "An identity for Lagos ferry travel: a ferry's bow drawn as a single mark, a palette taken from the lagoon, and a system that makes routes, fares and operators clear.",
+    "An identity for Lagos ferry travel: a ferry's bow drawn as a single mark, a palette taken from the lagoon, a 26-second motion identity, and a landing page that opens the pilot.",
   intro:
-    "Lagos has a lagoon full of ferries, but knowing which boat goes where, what it costs and who runs it is still hard. FerryLink NG sets out to make that clear, in its own words: “Know your route. Know your fare. Know your operator. Lagos ferries, made clear.” I designed the identity: the mark, the wordmark, the colour system, patterns, and how the brand shows up in a journey tracker and on social.",
-  categories: ["Brand Identity"],
+    "Lagos has a lagoon full of ferries, but knowing which boat goes where, what it costs and who runs it is still hard. FerryLink NG sets out to make that clear, in its own words: “Know your route. Know your fare. Know your operator. Lagos ferries, made clear.” I designed the identity: the mark, the wordmark, the colour system, patterns, and how the brand shows up in a journey tracker and on social. Then I put it to work: a short motion identity for social, and an illustrated landing page for the Lagos pilot.",
+  categories: ["Brand Identity", "Web Design"],
   year: "2026",
-  role: "Brand identity designer",
-  disciplines: ["Logo design", "Wordmark", "Colour system", "Pattern", "Brand applications"],
+  role: "Brand identity · Motion design · Web design",
+  status: "Pre-launch",
+  disciplines: ["Logo design", "Wordmark", "Colour system", "Pattern", "Brand applications", "Motion design", "Landing page"],
   tint: "#0A2230",
   cover: img(
     "cover",
@@ -34,8 +37,17 @@ export const ferrylink: Project = {
     { value: "1", label: "Mark: a ferry's bow, seen from above", kind: "spec" },
     { value: "5", label: "Colours, each with a set share", kind: "spec" },
     { value: "3", label: "Questions the brand answers: route, fare, operator", kind: "spec" },
-    { value: "4", label: "Entry points on social: Routes, Fares, Safety, Report", kind: "spec" },
+    { value: "26 s", label: "Motion identity, cut in 4:5 and 9:16", kind: "spec" },
   ],
+  film: {
+    src: "/videos/ferrylink-film.mp4",
+    poster: "/videos/ferrylink-film.jpg",
+    width: 1080,
+    height: 1350,
+    description:
+      "A grid of navy, lagoon-green and amber squares breaks apart around the FerryLink NG logo, panels carry the line “Cross the lagoon. Skip the traffic.”, and the film settles on the logo on white.",
+    caption: "Motion identity · 26 s · 4:5 · sound on",
+  },
   featured: false,
   order: 4.5,
   published: true,
@@ -119,6 +131,42 @@ export const ferrylink: Project = {
       ],
       images: [img("social-profile", "The FerryLink NG social profile on Lagoon green: the pattern banner, an amber hull avatar, the handle @ferrylinkng, the line “Know your route. Know your fare. Know your operator. Lagos ferries, made clear.”, four icons for Routes, Fares, Safety and Report, and ferrylink.ng.")],
       callout: "Lagos ferries, made clear.",
+    },
+    {
+      id: "motion",
+      eyebrow: "Motion",
+      heading: "A 26-second motion identity",
+      body: [
+        "The film at the top of this page is the brand in motion. Squares in the three brand colours scatter and settle around the logo, panels slide in with the line “Cross the lagoon. Skip the traffic.”, and it ends on the logo, the way it will sign off every post.",
+        "It uses only the palette and the real logo artwork, cut beat for beat to a reference reel, with an original score timed to each cut. It's made in two sizes: 4:5 for the feed and 9:16 for Reels and Status.",
+      ],
+    },
+    {
+      id: "landing",
+      eyebrow: "Landing page",
+      heading: "A landing page for the Lagos pilot",
+      body: [
+        "Before the app, a landing page to explain the service and sign people up for the pilot. The first draft read like a template, so I rebuilt it around pictures: the lagoon at dawn with a ferry crossing it, a map you tap to plan a crossing, and a phone that walks through the trip from fare to ticket.",
+      ],
+      images: [
+        img("landing-hero", "FerryLink NG landing page: an illustrated Lagos skyline at dawn with a white ferry crossing the lagoon, and the headline “Cross Lagos by water. Know the fare first.” with buttons to plan a crossing or join the pilot.", 1600, 1000),
+        img("landing-planner", "The crossing planner: a lagoon map with a route drawn from Ikorodu Terminal to Falomo, beside a navy panel showing a sample fare of ₦1,500, the operator's checked documents and the next departures.", 1600, 1169),
+        img("landing-mobile", "Three phone screens from the landing page: the lagoon hero, the crossing planner, and a ticket with a QR code and the reference FL-7Q4K-2M.", 2400, 1500),
+      ],
+      items: [
+        {
+          title: "Plan before you read",
+          body: "Tap two jetties and the route draws itself, with the fare, the operator and the next departures beside it.",
+        },
+        {
+          title: "Honest by default",
+          body: "A fare no one has confirmed says “Fare not confirmed”, and every sample fare, time and operator is labelled as a sample.",
+        },
+        {
+          title: "Phone first",
+          body: "On a phone the scene sits above the text, the map labels grow, and the routes become a row you swipe.",
+        },
+      ],
     },
   ],
 };
