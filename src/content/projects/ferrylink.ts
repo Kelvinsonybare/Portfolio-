@@ -31,7 +31,7 @@ export const ferrylink: Project = {
   liveLabel: "View live landing page",
   cover: img(
     "cover-2026",
-    "FerryLink NG feature banner: the logo and “Cross Lagos by water.” beside the live landing page in a browser, with the illustrated Lagos lagoon at dawn, and a phone showing the crossing planner.",
+    "FerryLink NG feature banner: the logo and “Cross the lagoon.” beside the live landing page in a browser, where the headline sits on a dusk horizon over the lagoon, and a phone showing the crossing planner.",
     2400,
     1500,
   ),
@@ -49,7 +49,7 @@ export const ferrylink: Project = {
     role: "I designed the identity (mark, wordmark, colour system, patterns, journey tracker and social profile), the 26-second motion identity, and the landing page for the Lagos pilot.",
     approach: [
       "One mark that works everywhere: a ferry's bow seen from above, drawn from two circles, simple enough for a map pin and reused as the boat moving along the journey tracker.",
-      "Rebuild what doesn't work: the first landing page draft read like a template, so I rebuilt it around pictures, with the lagoon at dawn, a map you tap to plan a crossing, and a phone that walks through the trip.",
+      "Rebuild what doesn't work: the early landing page drafts read like templates, so I rebuilt the page as one crossing at dusk, with the headline sitting on the horizon, a map you tap to plan a trip, and a slide for each route.",
       "Honest by default: a fare no one has confirmed says “Fare not confirmed”, and every sample fare, time and operator is labelled as a sample.",
     ],
     build:
@@ -175,12 +175,12 @@ export const ferrylink: Project = {
       eyebrow: "Landing page",
       heading: "A landing page for the Lagos pilot",
       body: [
-        "Before the app, a landing page to explain the service and sign people up for the pilot. The first draft read like a template, so I rebuilt it around pictures: the lagoon at dawn with a ferry crossing it, a map you tap to plan a crossing, and a phone that walks through the trip from fare to ticket.",
+        "Before the app, a landing page to explain the service and sign people up for the pilot. The early drafts read like templates, so I rebuilt the page as one crossing of the lagoon at dusk. The headline sits on the horizon, its reflection ripples in the water, and a ferry sails through it. Below that: a map you tap to plan a crossing, a slide for each route, and a phone that walks through the trip from fare to ticket. On wide screens, a line on the left tracks the trip from departure to arrival as you scroll.",
       ],
       images: [
-        img("landing-hero", "FerryLink NG landing page: an illustrated Lagos skyline at dawn with a white ferry crossing the lagoon, and the headline “Cross Lagos by water. Know the fare first.” with buttons to plan a crossing or join the pilot.", 1600, 1000),
-        img("landing-planner", "The crossing planner: a lagoon map with a route drawn from Ikorodu Terminal to Falomo, beside a navy panel showing a sample fare of ₦1,500, the operator's checked documents and the next departures.", 1600, 1169),
-        img("landing-mobile", "Three phone screens from the landing page: the lagoon hero, the crossing planner, and a ticket with a QR code and the reference FL-7Q4K-2M.", 2400, 1500),
+        img("landing-hero", "FerryLink NG landing page: the headline “Cross the lagoon.” sits on a dusk horizon with an amber sun and the Lagos skyline, its reflection rippling in the water as a white ferry crosses, with buttons to plan a crossing or join the pilot.", 1600, 1000),
+        img("landing-planner", "The crossing planner: a lagoon map with a route drawn from Ikorodu Terminal to Falomo, beside a sample fare of ₦1,500 in large type, the operator's and vessel's checked documents and the next departures.", 1600, 1220),
+        img("landing-mobile", "Three phone screens from the landing page: the dusk lagoon hero, the crossing planner with a sample fare, and a ticket with a QR code and the reference FL-7Q4K-2M.", 2400, 1500),
       ],
       items: [
         {
