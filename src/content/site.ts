@@ -272,7 +272,7 @@ export const home = {
     { slug: "cutting-edge-technologies", label: "CuttingEdge", tag: "Brand", src: "/images/projects/cedge/logo-on-green.jpg", kind: "square" },
   ],
   /** Selected work carousel, in order. */
-  selected: ["payedge", "safeng", "ferrylink-ng", "movex", "learnable", "hris", "alo"],
+  selected: ["payedge", "safeng", "ferrylink-ng", "arova", "movex", "learnable", "hris", "alo"],
   whyMe: {
     statement:
       "My strength is the space between design and engineering. I take a messy problem, find its structure, and turn it into an interface that feels obvious, then build it so it holds up.",

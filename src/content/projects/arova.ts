@@ -32,8 +32,8 @@ export const arova: Project = {
   liveLabel: "View live website",
   guidelines: { href: "/brand/arova-brand-guidelines.pdf", size: "1 MB" },
   cover: img(
-    "cover",
-    "Arova feature banner: the Arova logo and the line “Pick a window.” beside the live website in a browser, showing the mint and blue building with its windows lit in lime, and the same page on a phone.",
+    "cover-centred",
+    "Arova feature banner: the Arova logo and the line “Pick a window.” above the live website in a browser, showing the mint and blue building with its windows lit in lime, and the same page on a phone.",
     2400,
     1500,
   ),
