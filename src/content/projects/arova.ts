@@ -230,6 +230,15 @@ export const arova: Project = {
       images: [img("ops-overview", "The operations overview for a manager: “Good afternoon, Demo”, then Today's money with room revenue tonight, outlet sales, cash collected and what guests in house owe, then arrivals, departures and guests in house.", 2400, 1500)],
     },
     {
+      id: "try",
+      eyebrow: "Try it",
+      heading: "Sign in as a visitor",
+      body: [
+        "Open arova-web-iota.vercel.app/ops and sign in with the email demo@arova.demo and the password ArovaDemo2026.",
+        "It's a read-only account. You can open the front desk, the room board, stock, vendors, the reports, the staff roster and the audit log, but nothing you do can change the hotel's records. Payroll and workplace complaints stay private, as they would for a real auditor.",
+      ],
+    },
+    {
       id: "staff-entrance",
       eyebrow: "Staff entrance",
       heading: "The building lets you in",
