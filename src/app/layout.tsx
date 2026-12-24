@@ -26,6 +26,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { MiniPlayer } from "@/components/layout/MiniPlayer";
 import { IntroLoader } from "@/components/bento/IntroLoader";
+import { Snowfall } from "@/components/seasonal/Snowfall";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <MiniPlayer />
+        <Snowfall />
       </body>
     </html>
   );

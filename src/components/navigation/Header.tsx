@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { navItems, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
+import { SnowToggle } from "@/components/seasonal/Snowfall";
 import { ArrowRight } from "lucide-react";
 import { KsMark } from "@/components/brand/KsMark";
 
@@ -107,6 +108,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
+          <SnowToggle />
           <ThemeToggle />
           <Link
             href="/contact"
@@ -118,6 +120,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <SnowToggle />
           <ThemeToggle />
           <button
             ref={menuButton}
